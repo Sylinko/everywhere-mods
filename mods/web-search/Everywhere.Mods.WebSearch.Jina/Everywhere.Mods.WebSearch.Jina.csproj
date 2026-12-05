@@ -1,0 +1,45 @@
+<Project>
+
+  <Import Project="../../../Everywhere/src/Everywhere.Modding.Sdk/Sdk/Sdk.props"/>
+
+  <PropertyGroup>
+    <Version>1.0.0</Version>
+    <EverywhereModId>everywhere.websearch.jina</EverywhereModId>
+    <EverywhereModCategory>search</EverywhereModCategory>
+    <EverywhereModDefaultEnabled>false</EverywhereModDefaultEnabled>
+    <EverywhereModEntryType>Everywhere.Mods.WebSearch.Jina.JinaWebSearchMod</EverywhereModEntryType>
+    <EverywhereModIcon>Assets/Jina.svg</EverywhereModIcon>
+    <EverywhereModRepositoryDirectory>mods/web-search/Everywhere.Mods.WebSearch.Jina</EverywhereModRepositoryDirectory>
+    <EverywhereEnableI18N>false</EverywhereEnableI18N>
+    <RootNamespace>Everywhere.Mods.WebSearch.Jina</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <EverywhereModLocalization Include="en">
+      <Name>Jina Web Search</Name>
+      <Description>Adds Jina Search as an optional web search engine provider.</Description>
+      <Readme>README.md</Readme>
+    </EverywhereModLocalization>
+    <EverywhereModLocalization Include="zh-hans">
+      <Name>Jina 网络搜索</Name>
+      <Description>将 Jina Search 添加为可选的网络搜索引擎提供商。</Description>
+      <Readme>README.zh-Hans.md</Readme>
+    </EverywhereModLocalization>
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference
+      Include="$(EverywhereRepoRoot)src/Everywhere.Modding.Sdk/Everywhere.Modding.Sdk.csproj"
+      ReferenceOutputAssembly="false"
+      Private="false"
+      ExcludeAssets="all"
+      GlobalPropertiesToRemove="$(_EverywhereHostPropertiesToRemove);TargetFramework"/>
+  </ItemGroup>
+
+  <ItemGroup>
+    <Content Include="../../../LICENSE" Link="LICENSE" CopyToOutputDirectory="PreserveNewest"/>
+  </ItemGroup>
+
+  <Import Project="../../../Everywhere/src/Everywhere.Modding.Sdk/Sdk/Sdk.targets"/>
+
+</Project>

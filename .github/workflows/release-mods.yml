@@ -1,0 +1,266 @@
+name: Release Official Mods
+
+on:
+  push:
+    tags:
+      - 'mod/*/v*'
+  workflow_dispatch:
+    inputs:
+      targets:
+        description: "'all', group name (e.g. 'web-search'), or comma-separated mod IDs"
+        required: true
+        default: 'all'
+        type: string
+      channel:
+        description: Release channel written to everywhere-mod-registry
+        required: true
+        default: 'stable'
+        type: choice
+        options:
+          - stable
+          - canary
+      run_tests:
+        description: Run mod integration tests before packing (off by default to save CI minutes)
+        required: true
+        default: false
+        type: boolean
+      open_registry_pr:
+        description: Automatically open a PR in Sylinko/everywhere-mod-registry
+        required: true
+        default: true
+        type: boolean
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-mods-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  plan:
+    name: Resolve release targets
+    runs-on: ubuntu-24.04
+    outputs:
+      registry_repo: ${{ steps.targets.outputs.registry_repo }}
+      runners: ${{ steps.targets.outputs.runners }}
+      mods: ${{ steps.targets.outputs.mods }}
+      test_projects: ${{ steps.targets.outputs.test_projects }}
+      channel: ${{ steps.options.outputs.channel }}
+      run_tests: ${{ steps.options.outputs.run_tests }}
+      open_registry_pr: ${{ steps.options.outputs.open_registry_pr }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+
+      - id: targets
+        shell: bash
+        run: |
+          if [[ "${{ github.ref_type }}" == "tag" ]]; then
+            node scripts/resolve-targets.mjs --tag "${{ github.ref_name }}" --github-output "$GITHUB_OUTPUT"
+          else
+            node scripts/resolve-targets.mjs --targets "${{ inputs.targets || 'all' }}" --github-output "$GITHUB_OUTPUT"
+          fi
+
+      - id: options
+        shell: bash
+        run: |
+          if [[ "${{ github.ref_type }}" == "tag" && "${{ github.ref_name }}" == *-* ]]; then
+            echo "channel=canary" >> "$GITHUB_OUTPUT"
+          else
+            echo "channel=${{ inputs.channel || 'stable' }}" >> "$GITHUB_OUTPUT"
+          fi
+          if [[ "${{ github.event_name }}" == "workflow_dispatch" ]]; then
+            echo "run_tests=${{ inputs.run_tests }}" >> "$GITHUB_OUTPUT"
+            echo "open_registry_pr=${{ inputs.open_registry_pr }}" >> "$GITHUB_OUTPUT"
+          else
+            echo "run_tests=false" >> "$GITHUB_OUTPUT"
+            echo "open_registry_pr=true" >> "$GITHUB_OUTPUT"
+          fi
+
+  build-and-pack:
+    name: Build and Pack (${{ matrix.runner }})
+    needs: plan
+    runs-on: ${{ matrix.runner }}
+    strategy:
+      fail-fast: true
+      matrix:
+        runner: ${{ fromJSON(needs.plan.outputs.runners) }}
+    steps:
+      - name: Prepare Windows build
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          git config --global core.longpaths true
+          "MSBuildEnableWorkloadResolver=false" >> $env:GITHUB_ENV
+
+      - uses: actions/checkout@v6
+        with:
+          submodules: recursive
+          fetch-depth: 1
+          persist-credentials: false
+
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+
+      - uses: actions/setup-dotnet@v5
+        with:
+          global-json-file: global.json
+
+      - name: Restore solution dependencies
+        shell: bash
+        run: dotnet restore Everywhere.Mods.slnx
+
+      - name: Run optional integration tests
+        if: needs.plan.outputs.run_tests == 'true'
+        shell: bash
+        env:
+          TEST_PROJECTS_JSON: ${{ needs.plan.outputs.test_projects }}
+          CURRENT_RUNNER: ${{ matrix.runner }}
+        run: |
+          set -euo pipefail
+          node -e '
+            const { execFileSync } = require("node:child_process");
+            const tests = JSON.parse(process.env.TEST_PROJECTS_JSON)
+              .filter(item => item.runner === process.env.CURRENT_RUNNER);
+            for (const item of tests) {
+              console.log(`==> Running tests: ${item.project}`);
+              execFileSync("dotnet", ["test", item.project, "-c", "Release"], { stdio: "inherit" });
+            }
+          '
+
+      - name: Pack target mods
+        shell: bash
+        env:
+          MODS_JSON: ${{ needs.plan.outputs.mods }}
+          CURRENT_RUNNER: ${{ matrix.runner }}
+        run: |
+          set -euo pipefail
+          node -e '
+            const { execFileSync } = require("node:child_process");
+            const mods = JSON.parse(process.env.MODS_JSON)
+              .filter(item => (item.runner || "ubuntu-24.04") === process.env.CURRENT_RUNNER);
+            for (const mod of mods) {
+              console.log(`==> Packing mod: ${mod.id}`);
+              execFileSync("node", [
+                "scripts/pack-and-verify.mjs",
+                "--project", mod.project,
+                "--output", "dist",
+                "--category", mod.category || "",
+                "--labels", (mod.labels || []).join(","),
+                "--keywords", (mod.keywords || []).join(","),
+              ], { stdio: "inherit" });
+            }
+          '
+
+      - name: Upload release artifacts
+        uses: actions/upload-artifact@v7
+        with:
+          name: release-mods-${{ matrix.runner }}
+          path: dist/
+          if-no-files-found: error
+
+  publish:
+    name: Create Immutable Releases & Open Registry PR
+    needs: [plan, build-and-pack]
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+
+      - uses: actions/download-artifact@v7
+        with:
+          pattern: release-mods-*
+          merge-multiple: true
+          path: dist
+
+      - name: Verify immutability and publish GitHub Releases
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO_SLUG: ${{ github.repository }}
+          REF_TYPE: ${{ github.ref_type }}
+        run: |
+          set -euo pipefail
+          for meta in dist/*.json; do
+            id=$(node -e 'console.log(JSON.parse(require("node:fs").readFileSync(process.argv[1], "utf8")).id)' "$meta")
+            version=$(node -e 'console.log(JSON.parse(require("node:fs").readFileSync(process.argv[1], "utf8")).version)' "$meta")
+            tag=$(node -e 'console.log(JSON.parse(require("node:fs").readFileSync(process.argv[1], "utf8")).releaseTag)' "$meta")
+            archive=$(node -e 'console.log(JSON.parse(require("node:fs").readFileSync(process.argv[1], "utf8")).archiveName)' "$meta")
+            sha=$(node -e 'console.log(JSON.parse(require("node:fs").readFileSync(process.argv[1], "utf8")).sha256)' "$meta")
+
+            if [[ "$REF_TYPE" == "tag" ]]; then
+              if gh release view "$tag" --repo "$REPO_SLUG" >/dev/null 2>&1; then
+                echo "::error::Release '$tag' already exists; refuse to mutate an immutable mod release."
+                exit 1
+              fi
+              gh release create "$tag" "dist/$archive" \
+                --repo "$REPO_SLUG" \
+                --verify-tag \
+                --title "$id $version" \
+                --notes "Official Everywhere mod package for \`$id\` v\`$version\`."$'\n\n'"SHA-256: \`$sha\`"
+            else
+              if git ls-remote --exit-code --tags "https://github.com/$REPO_SLUG.git" "refs/tags/$tag" >/dev/null 2>&1 \
+                 || gh release view "$tag" --repo "$REPO_SLUG" >/dev/null 2>&1; then
+                echo "::error::Tag or release '$tag' already exists; bump <Version> before releasing."
+                exit 1
+              fi
+              gh release create "$tag" "dist/$archive" \
+                --repo "$REPO_SLUG" \
+                --target "${{ github.sha }}" \
+                --title "$id $version" \
+                --notes "Official Everywhere mod package for \`$id\` v\`$version\`."$'\n\n'"SHA-256: \`$sha\`"
+            fi
+          done
+
+      - name: Open PR in everywhere-mod-registry
+        env:
+          MOD_REGISTRY_PR_TOKEN: ${{ secrets.MOD_REGISTRY_PR_TOKEN }}
+          OPEN_REGISTRY_PR: ${{ needs.plan.outputs.open_registry_pr }}
+          REGISTRY_REPO: ${{ needs.plan.outputs.registry_repo }}
+          CHANNEL: ${{ needs.plan.outputs.channel }}
+        run: |
+          set -euo pipefail
+          if [[ "$OPEN_REGISTRY_PR" != "true" ]]; then
+            echo "Registry PR creation disabled by workflow input."
+            exit 0
+          fi
+
+          if [[ -z "${MOD_REGISTRY_PR_TOKEN:-}" ]]; then
+            echo "::warning::Secret MOD_REGISTRY_PR_TOKEN is not configured; generating dry-run manifests into step summary instead."
+            node scripts/open-registry-pr.mjs \
+              --metadata-dir dist \
+              --repo-slug "${{ github.repository }}" \
+              --registry-repo "$REGISTRY_REPO" \
+              --channel "$CHANNEL" \
+              --dry-run \
+              --registry-dir dist/registry-preview
+            {
+              echo "### Registry Manifest Snippets (\`MOD_REGISTRY_PR_TOKEN\` not set)"
+              for manifest in dist/registry-preview/mods/*/mod.json; do
+                echo "#### \`$manifest\`"
+                echo '```json'
+                cat "$manifest"
+                echo '```'
+              done
+            } >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+
+          node scripts/open-registry-pr.mjs \
+            --metadata-dir dist \
+            --repo-slug "${{ github.repository }}" \
+            --registry-repo "$REGISTRY_REPO" \
+            --channel "$CHANNEL"

@@ -1,0 +1,65 @@
+{
+  "registryRepo": "Sylinko/everywhere-mod-registry",
+  "mods": [
+    {
+      "id": "everywhere.websearch.jina",
+      "group": "web-search",
+      "project": "mods/web-search/Everywhere.Mods.WebSearch.Jina/Everywhere.Mods.WebSearch.Jina.csproj",
+      "testProject": "mods/web-search/Everywhere.Mods.WebSearch.Tests/Everywhere.Mods.WebSearch.Tests.csproj",
+      "runner": "ubuntu-24.04",
+      "category": "search",
+      "labels": ["official"],
+      "keywords": ["web-search", "jina", "search"]
+    },
+    {
+      "id": "everywhere.websearch.keenable",
+      "group": "web-search",
+      "project": "mods/web-search/Everywhere.Mods.WebSearch.Keenable/Everywhere.Mods.WebSearch.Keenable.csproj",
+      "testProject": "mods/web-search/Everywhere.Mods.WebSearch.Tests/Everywhere.Mods.WebSearch.Tests.csproj",
+      "runner": "ubuntu-24.04",
+      "category": "search",
+      "labels": ["official"],
+      "keywords": ["web-search", "keenable", "search"]
+    },
+    {
+      "id": "everywhere.websearch.parallel",
+      "group": "web-search",
+      "project": "mods/web-search/Everywhere.Mods.WebSearch.Parallel/Everywhere.Mods.WebSearch.Parallel.csproj",
+      "testProject": "mods/web-search/Everywhere.Mods.WebSearch.Tests/Everywhere.Mods.WebSearch.Tests.csproj",
+      "runner": "ubuntu-24.04",
+      "category": "search",
+      "labels": ["official"],
+      "keywords": ["web-search", "parallel", "mcp", "search"]
+    },
+    {
+      "id": "everywhere.websearch.serply",
+      "group": "web-search",
+      "project": "mods/web-search/Everywhere.Mods.WebSearch.Serply/Everywhere.Mods.WebSearch.Serply.csproj",
+      "testProject": "mods/web-search/Everywhere.Mods.WebSearch.Tests/Everywhere.Mods.WebSearch.Tests.csproj",
+      "runner": "ubuntu-24.04",
+      "category": "search",
+      "labels": ["official"],
+      "keywords": ["web-search", "serply", "serp", "search"]
+    },
+    {
+      "id": "everywhere.websearch.sofya",
+      "group": "web-search",
+      "project": "mods/web-search/Everywhere.Mods.WebSearch.Sofya/Everywhere.Mods.WebSearch.Sofya.csproj",
+      "testProject": "mods/web-search/Everywhere.Mods.WebSearch.Tests/Everywhere.Mods.WebSearch.Tests.csproj",
+      "runner": "ubuntu-24.04",
+      "category": "search",
+      "labels": ["official"],
+      "keywords": ["web-search", "sofya", "search"]
+    },
+    {
+      "id": "everywhere.websearch.unifuncs",
+      "group": "web-search",
+      "project": "mods/web-search/Everywhere.Mods.WebSearch.UniFuncs/Everywhere.Mods.WebSearch.UniFuncs.csproj",
+      "testProject": "mods/web-search/Everywhere.Mods.WebSearch.Tests/Everywhere.Mods.WebSearch.Tests.csproj",
+      "runner": "ubuntu-24.04",
+      "category": "search",
+      "labels": ["official"],
+      "keywords": ["web-search", "unifuncs", "search"]
+    }
+  ]
+}

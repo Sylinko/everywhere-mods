@@ -1,0 +1,10 @@
+bin/
+obj/
+.cache/
+dist/
+.tmp-*/
+.vs/
+.idea/
+*.user
+Everywhere.local.props
+TestResults/

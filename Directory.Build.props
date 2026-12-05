@@ -1,0 +1,30 @@
+<Project>
+  <PropertyGroup>
+    <ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
+    <WarningsAsErrors>nullable</WarningsAsErrors>
+    <NoWarn>$(NoWarn),CS1591</NoWarn>
+    <EverywhereRepoRoot>$(MSBuildThisFileDirectory)Everywhere/</EverywhereRepoRoot>
+    <EverywhereModToolsDirectory Condition="'$(EverywhereModToolsDirectory)' == ''">$(EverywhereRepoRoot)src/Everywhere.Modding.Sdk/bin/$(Configuration)/net11.0</EverywhereModToolsDirectory>
+    <EverywhereHost Condition="'$(EverywhereHost)' == ''">$(EverywhereRepoRoot)src/Everywhere.Core/Everywhere.Core.csproj</EverywhereHost>
+
+    <!-- Shared official mod metadata defaults -->
+    <EverywhereModAuthor Condition="'$(EverywhereModAuthor)' == ''">Sylinko Inc.</EverywhereModAuthor>
+    <EverywhereModHomepage Condition="'$(EverywhereModHomepage)' == ''">https://everywhere.sylinko.com</EverywhereModHomepage>
+    <EverywhereModRepository Condition="'$(EverywhereModRepository)' == ''">https://github.com/Sylinko/everywhere-mods</EverywhereModRepository>
+    <EverywhereModLicense Condition="'$(EverywhereModLicense)' == ''">AGPL-3.0-only</EverywhereModLicense>
+    <EverywhereModLicenseFile Condition="'$(EverywhereModLicenseFile)' == ''">LICENSE</EverywhereModLicenseFile>
+    <EverywhereHostVersion Condition="'$(EverywhereHostVersion)' == ''">[1.0.0-0,)</EverywhereHostVersion>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="$([MSBuild]::IsOSPlatform('Windows'))">
+    <IsWindows>true</IsWindows>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="$([MSBuild]::IsOSPlatform('Linux'))">
+    <IsLinux>true</IsLinux>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="$([MSBuild]::IsOSPlatform('OSX'))">
+    <IsMacOS>true</IsMacOS>
+  </PropertyGroup>
+</Project>

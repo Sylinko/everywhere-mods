@@ -1,0 +1,160 @@
+import crypto from "node:crypto";
+import { execFileSync } from "node:child_process";
+import fs from "node:fs";
+import path from "node:path";
+
+const MAX_INLINE_ICON_BYTES = 32 * 1024;
+
+function parseArgs(argv) {
+  const options = {
+    project: null,
+    host: null,
+    output: "dist",
+    configuration: "Release",
+    category: null,
+    labels: [],
+    keywords: [],
+  };
+
+  for (let i = 0; i < argv.length; i++) {
+    const arg = argv[i];
+    switch (arg) {
+      case "--project":
+        options.project = argv[++i];
+        break;
+      case "--host":
+        options.host = argv[++i] || null;
+        break;
+      case "--output":
+        options.output = argv[++i];
+        break;
+      case "--configuration":
+        options.configuration = argv[++i];
+        break;
+      case "--category":
+        options.category = argv[++i] || null;
+        break;
+      case "--labels":
+        options.labels = (argv[++i] || "").split(",").map((v) => v.trim()).filter(Boolean);
+        break;
+      case "--keywords":
+        options.keywords = (argv[++i] || "").split(",").map((v) => v.trim()).filter(Boolean);
+        break;
+      default:
+        throw new Error(`Unknown argument '${arg}'.`);
+    }
+  }
+
+  if (!options.project) {
+    throw new Error("--project is required.");
+  }
+
+  return options;
+}
+
+function readTagValue(xml, tagName) {
+  const match = new RegExp(`<${tagName}[^>]*>\\s*([^<\\s][^<]*?)\\s*</${tagName}>`, "i").exec(xml);
+  return match ? match[1].trim() : null;
+}
+
+function sha256Hex(filePath) {
+  const hash = crypto.createHash("sha256");
+  hash.update(fs.readFileSync(filePath));
+  return hash.digest("hex");
+}
+
+function findPackageZip(projectDir, configuration, modId, version) {
+  const expectedFileName = `${modId}-${version}.zip`;
+  const binRoot = path.join(projectDir, "bin", configuration);
+  if (!fs.existsSync(binRoot)) {
+    throw new Error(`Build output directory not found: ${binRoot}`);
+  }
+
+  const stack = [binRoot];
+  while (stack.length > 0) {
+    const current = stack.pop();
+    for (const entry of fs.readdirSync(current, { withFileTypes: true })) {
+      const fullPath = path.join(current, entry.name);
+      if (entry.isDirectory()) {
+        stack.push(fullPath);
+      } else if (entry.isFile() && entry.name === expectedFileName) {
+        return fullPath;
+      }
+    }
+  }
+
+  throw new Error(`Could not locate packed archive '${expectedFileName}' under '${binRoot}'.`);
+}
+
+function main() {
+  const options = parseArgs(process.argv.slice(2));
+  const projectPath = path.resolve(options.project);
+  const projectDir = path.dirname(projectPath);
+  const outputDir = path.resolve(options.output);
+
+  const xml = fs.readFileSync(projectPath, "utf8");
+  const modId = readTagValue(xml, "EverywhereModId");
+  const version = readTagValue(xml, "Version");
+  const iconRelPath = readTagValue(xml, "EverywhereModIcon");
+  const category = options.category || readTagValue(xml, "EverywhereModCategory");
+
+  if (!modId || !version) {
+    throw new Error(`Project '${projectPath}' must define <EverywhereModId> and <Version>.`);
+  }
+
+  if (iconRelPath) {
+    const iconPath = path.resolve(projectDir, iconRelPath);
+    if (!fs.existsSync(iconPath)) {
+      throw new Error(`Declared <EverywhereModIcon> does not exist: ${iconPath}`);
+    }
+    const iconSize = fs.statSync(iconPath).size;
+    if (iconSize > MAX_INLINE_ICON_BYTES) {
+      throw new Error(
+        `Icon '${iconRelPath}' for '${modId}' is ${iconSize} bytes, exceeding the ${MAX_INLINE_ICON_BYTES}-byte inline registry limit.`,
+      );
+    }
+  }
+
+  const buildArgs = [
+    "build",
+    projectPath,
+    "-c",
+    options.configuration,
+    "-t:EverywherePack",
+  ];
+  if (options.host) {
+    const hostPath = path.resolve(options.host);
+    if (!fs.existsSync(path.join(hostPath, "mod-host.json"))) {
+      throw new Error(`Invalid host directory '${hostPath}': missing mod-host.json.`);
+    }
+    buildArgs.push(`-p:EverywhereHost=${hostPath}`);
+  }
+
+  execFileSync("dotnet", buildArgs, { stdio: "inherit" });
+
+  const packagePath = findPackageZip(projectDir, options.configuration, modId, version);
+  const sha256 = sha256Hex(packagePath);
+  const archiveName = path.basename(packagePath);
+
+  fs.mkdirSync(outputDir, { recursive: true });
+  const stagedZipPath = path.join(outputDir, archiveName);
+  fs.copyFileSync(packagePath, stagedZipPath);
+
+  const metadata = {
+    id: modId,
+    version,
+    releaseTag: `mod/${modId}/v${version}`,
+    archiveName,
+    sha256,
+    category: category || undefined,
+    labels: options.labels.length > 0 ? options.labels : undefined,
+    keywords: options.keywords.length > 0 ? options.keywords : undefined,
+    publishedAt: Math.floor(Date.now() / 1000),
+  };
+
+  const metadataPath = path.join(outputDir, `${modId}.json`);
+  fs.writeFileSync(metadataPath, `${JSON.stringify(metadata, null, 2)}\n`, "utf8");
+  console.log(`Packed ${archiveName} (sha256: ${sha256}) -> ${metadataPath}`);
+}
+
+main();

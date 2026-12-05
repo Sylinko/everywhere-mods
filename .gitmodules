@@ -1,0 +1,3 @@
+[submodule "Everywhere"]
+	path = Everywhere
+	url = https://github.com/Sylinko/Everywhere.git
