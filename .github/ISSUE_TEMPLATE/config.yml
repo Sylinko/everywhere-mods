@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Everywhere App Bug or Feature Request
+    url: https://github.com/Sylinko/Everywhere/issues/new/choose
+    about: Report issues or request features for the core Everywhere desktop application.
+  - name: Registry Submission (Independent Repos)
+    url: https://github.com/Sylinko/everywhere-mod-registry
+    about: Submit an independently hosted mod to the official Everywhere catalog.

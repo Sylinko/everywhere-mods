@@ -1,0 +1,36 @@
+name: Mod Bug Report
+description: Report a bug in a mod hosted in this repository.
+title: "[Bug] "
+labels:
+  - bug
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This form is for mods hosted in `Sylinko/everywhere-mods`.
+        For issues in the Everywhere desktop app itself, please report them in [`Sylinko/Everywhere`](https://github.com/Sylinko/Everywhere/issues).
+  - type: input
+    id: mod_id
+    attributes:
+      label: Mod ID & Version
+      placeholder: "e.g., everywhere.websearch.sofya 1.0.0"
+    validations:
+      required: true
+  - type: input
+    id: host_version
+    attributes:
+      label: Everywhere Version & OS
+      placeholder: "e.g., 1.0.0 on Windows 11 x64"
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to Reproduce & Expected vs. Actual Behavior
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Relevant Logs / Diagnostics
+      description: Paste any diagnostics shown on the Mods page or in logs (remove API keys or tokens).

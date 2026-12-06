@@ -1,0 +1,42 @@
+name: Mod Wishlist
+description: Suggest a new mod or extension for the Everywhere community to build.
+title: "[Wishlist] "
+labels:
+  - mod-wishlist
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Want a specific tool, integration, or UI mod in Everywhere? Describe the use case below. Community authors check highly upvoted ideas here, and you can also try building one directly inside Everywhere with `everywhere.creator`.
+  - type: input
+    id: summary
+    attributes:
+      label: What should this mod do?
+      description: Summarize the capability in one sentence.
+      placeholder: "e.g., Search local Zotero library PDFs and cite papers in chat"
+    validations:
+      required: true
+  - type: dropdown
+    id: category
+    attributes:
+      label: Category
+      options:
+        - search
+        - productivity
+        - automation
+        - appearance
+        - general
+    validations:
+      required: true
+  - type: textarea
+    id: workflow
+    attributes:
+      label: Example Workflow
+      description: What are you currently looking at, what would you ask Everywhere to do, and what result would you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: references
+    attributes:
+      label: APIs, Tools, or References (Optional)
+      description: Links to relevant docs, CLI tools, or similar extensions in other apps.

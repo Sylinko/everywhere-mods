@@ -1,34 +1,139 @@
-# Everywhere Official Mods
+<div align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.jpg" />
+    <source media="(prefers-color-scheme: light)" srcset="assets/hero-light.jpg" />
+    <img alt="Everywhere Mods — Official and community extensions for Everywhere" src="assets/hero-light.jpg" width="840" />
+  </picture>
 
-Official optional extension mods for [Everywhere](https://github.com/Sylinko/Everywhere), built directly against the `Everywhere` submodule source host and distributed through [`Sylinko/everywhere-mod-registry`](https://github.com/Sylinko/everywhere-mod-registry).
+  <h3>Official &amp; community extensions for <a href="https://github.com/Sylinko/Everywhere">Everywhere</a></h3>
+  <p>Host your own signed mod feed, or submit mods here for official curation.</p>
 
-## Repository Layout
+  <p>
+    <a href="#mods-catalog">Browse Mods</a> &middot;
+    <a href="#build-a-mod">Build with AI</a> &middot;
+    <a href="CONTRIBUTING.md">Submit a Mod</a> &middot;
+    <a href="https://github.com/Sylinko/everywhere-mods/issues?q=is%3Aissue+is%3Aopen+label%3Amod-wishlist+sort%3Areactions-%2B1-desc">Wishlist</a>
+  </p>
 
-- `Everywhere/` — Git submodule tracking `Sylinko/Everywhere` (source host & `Everywhere.Modding.Sdk`).
-- `mods/` — Official mod projects and integration test suites grouped by area (for example `mods/web-search/`).
-- `mods.json` — Declarative catalog driving release selection and registry manifest generation.
-- `scripts/` — Target resolver, packer/verifier, and registry PR automation.
-- `.github/workflows/release-mods.yml` — On-demand release workflow (no continuous PR CI to conserve Actions minutes).
+  <p>
+    <a href="https://www.nuget.org/packages/Everywhere.Modding.Sdk"><img alt="Everywhere.Modding.Sdk on NuGet" src="https://img.shields.io/nuget/v/Everywhere.Modding.Sdk?label=SDK&color=3D8EEA" /></a>
+    <a href="https://github.com/Sylinko/everywhere-mod-registry"><img alt="Official Mod Registry" src="https://img.shields.io/badge/registry-GitHub%20%2B%20CNB-FFBECB?labelColor=1E293B" /></a>
+  </p>
 
-## Local Development
+  <p><strong>English</strong> &middot; <a href="README.zh-Hans.md">简体中文</a></p>
+</div>
 
-1. Clone with recursive submodules:
-   ```bash
-   git clone --recursive https://github.com/Sylinko/everywhere-mods.git
-   ```
-2. Run headless `ModTestHost` integration tests locally:
-   ```bash
-   dotnet test mods/web-search/Everywhere.Mods.WebSearch.Tests/Everywhere.Mods.WebSearch.Tests.csproj -c Release
-   ```
-3. Pack a single mod archive:
-   ```bash
-   dotnet build mods/web-search/Everywhere.Mods.WebSearch.Sofya/Everywhere.Mods.WebSearch.Sofya.csproj -c Release -t:EverywherePack
-   ```
+---
 
-## Publishing Releases & Signing Boundaries
+## Multi-Source Ecosystem
 
-- **Cryptographic signing lives exclusively in `Sylinko/everywhere-mod-registry`**: ECDSA P-256 index/package signing is performed when `registry-publish` runs after merging a registry PR (`MOD_REGISTRY_SIGNING_PRIVATE_KEY` stays strictly in `everywhere-mod-registry`).
-- **Optional PR automation secret (`MOD_REGISTRY_PR_TOKEN`)**: Add a fine-grained PAT in `Sylinko/everywhere-mods` with **Contents: Read and write** and **Pull requests: Read and write** scoped to `Sylinko/everywhere-mod-registry`. If omitted, `release-mods.yml` still creates immutable `mod/<id>/v<version>` GitHub Releases and prints ready-to-copy `mod.json` snippets in the workflow summary.
-- **Triggering a release**:
-  - Push changes to `main`, then run **Release Official Mods** via `workflow_dispatch` (`targets`: `all`, `web-search`, or comma-separated mod IDs; `run_tests` defaults to `false` since tests run locally); **or**
-  - Bump `<Version>` in the mod `.csproj`, push to `main`, and push tag `mod/<mod-id>/v<version>`.
+Everywhere's mod manager is **not locked to a single store**. You can subscribe to third-party signed sources directly in **Settings → Mods → Sources**, or submit stable, practical mods for inclusion in the built-in official catalog.
+
+```mermaid
+flowchart LR
+    subgraph Creators["Three Publishing Paths"]
+        direction TB
+        A["Path A: Source PR here<br/>mods/community/&lt;mod-id&gt;/"]
+        B["Path B: Independent Repo<br/>mods/&lt;mod-id&gt;/mod.json PR"]
+        C["Path C: Self-Hosted Source<br/>Signed index.json on any HTTPS URL"]
+    end
+
+    R["Sylinko/everywhere-mod-registry<br/>SHA-256 verify · ECDSA P-256 sign · GitHub + CNB mirror"]
+    Client["Everywhere Client<br/>Built-in Official Source + Custom Sources<br/>Hot-reloadable collectible ALCs"]
+
+    A -- "Official CI builds &amp; opens PR" --> R
+    B -- "Maintainer review &amp; merge" --> R
+    R -- "Built-in default feed" --> Client
+    C -. "User adds URL + Public Key" .-> Client
+```
+
+| Distribution Path | Best For | Trust & Publishing Model |
+| :--- | :--- | :--- |
+| **Self-hosted source** | Rapid iteration, niche workflows, or private team feeds | Run `Everywhere.Modding.Sdk build-index`, host anywhere, share URL + Public Key. No official review required. |
+| **Source PR to `everywhere-mods`** | Search providers, chat tools, themes, and focused utilities | Add source under [`mods/community/`](mods/). Official CI packs releases and syncs PRs to the official registry. |
+| **Manifest PR to `everywhere-mod-registry`** | Larger mods with custom CI or independent release cadences | Publish immutable `.zip` releases in your own repo and open a [`mod.json` PR](https://github.com/Sylinko/everywhere-mod-registry). |
+
+<a id="mods-catalog"></a>
+
+## Mods Catalog
+
+<!-- MODS_SHOWCASE:START -->
+
+| Mod | Summary | Category | Maintainer |
+| :--- | :--- | :--- | :--- |
+| <img src="mods/web-search/Everywhere.Mods.WebSearch.Jina/Assets/Jina.svg" width="18" height="18" alt="" /> [**Jina Web Search**](mods/web-search/Everywhere.Mods.WebSearch.Jina)<br/>`everywhere.websearch.jina` | Adds Jina Search as an optional web search engine provider. | `search` | Sylinko (Official) |
+| <img src="mods/web-search/Everywhere.Mods.WebSearch.Keenable/Assets/Keenable.svg" width="18" height="18" alt="" /> [**Keenable Web Search**](mods/web-search/Everywhere.Mods.WebSearch.Keenable)<br/>`everywhere.websearch.keenable` | Adds Keenable as an optional web search engine provider (supports both keyless public and API key modes). | `search` | Sylinko (Official) |
+| <img src="mods/web-search/Everywhere.Mods.WebSearch.Parallel/Assets/Parallel.svg" width="18" height="18" alt="" /> [**Parallel Web Search**](mods/web-search/Everywhere.Mods.WebSearch.Parallel)<br/>`everywhere.websearch.parallel` | Adds Parallel Search MCP as an optional web search engine provider (works free without a key or with an optional Parallel API key). | `search` | Sylinko (Official) |
+| <img src="mods/web-search/Everywhere.Mods.WebSearch.Serply/Assets/Serply.svg" width="18" height="18" alt="" /> [**Serply Web Search**](mods/web-search/Everywhere.Mods.WebSearch.Serply)<br/>`everywhere.websearch.serply` | Adds Serply Google SERP API as an optional web search engine provider. | `search` | Sylinko (Official) |
+| <img src="mods/web-search/Everywhere.Mods.WebSearch.Sofya/Assets/Sofya.svg" width="18" height="18" alt="" /> [**Sofya Web Search**](mods/web-search/Everywhere.Mods.WebSearch.Sofya)<br/>`everywhere.websearch.sofya` | Adds Sofya as an optional web search engine provider. | `search` | Sylinko (Official) |
+| <img src="mods/web-search/Everywhere.Mods.WebSearch.UniFuncs/Assets/UniFuncs.png" width="18" height="18" alt="" /> [**UniFuncs Web Search**](mods/web-search/Everywhere.Mods.WebSearch.UniFuncs)<br/>`everywhere.websearch.unifuncs` | Adds UniFuncs as an optional web search engine provider. | `search` | Sylinko (Official) |
+
+<!-- MODS_SHOWCASE:END -->
+
+> [!NOTE]
+> Can't find a mod you need? Open a [**Mod Wishlist**](https://github.com/Sylinko/everywhere-mods/issues/new?template=mod-wishlist.yml) issue or upvote [open ideas](https://github.com/Sylinko/everywhere-mods/issues?q=is%3Aissue+is%3Aopen+label%3Amod-wishlist+sort%3Areactions-%2B1-desc) so authors know what users want most.
+
+<a id="build-a-mod"></a>
+
+## Build a Mod in Minutes
+
+### With AI Inside Everywhere (`everywhere.creator`)
+
+Everywhere ships with a built-in **Creator** mod, the `everywhere-mod` skill, and an isolated Dev Host that loads, tests, and unloads `.zip` packages without touching your main profile. Enable **Creator** under **Settings → Mods**, open a chat, and try a starter prompt:
+
+**Chat Tool — Quick Note**
+
+```text
+Create a mod with id alice.quick-note under mods/community/alice.quick-note/
+that adds a "Quick Note" chat tool saving timestamped Markdown notes into
+the mod data folder. Pack and verify unload in the Dev Host.
+```
+
+**Appearance — Pastel Theme**
+
+```text
+Create an appearance mod with id alice.pastel-theme that registers a soft
+sky-blue and rose accent theme resource dictionary, packs cleanly, and
+unloads without requiring a restart.
+```
+
+**Web Search — Self-Hosted SearXNG**
+
+```text
+Create a web search provider mod with id alice.searxng for a self-hosted
+SearXNG instance, with URL and API key fields managed via
+IModSettingsRegistry.
+```
+
+### Or Scaffold Manually
+
+Prerequisites: [.NET 11 SDK](https://dotnet.microsoft.com/download) and Node.js 24+.
+
+```bash
+# 1. Create a community mod skeleton under mods/community/<id>/
+node scripts/new-mod.mjs \
+  --id alice.my-tool \
+  --name "My Tool" \
+  --description "Adds a practical tool to Everywhere." \
+  --author "Alice" \
+  --github alice \
+  --category productivity
+
+# 2. Point Everywhere.local.props at your local Everywhere install
+#    (or init the Everywhere submodule), then pack the archive
+dotnet build mods/community/alice.my-tool -c Release -t:EverywherePack
+
+# 3. Update the README showcase & CODEOWNERS, then verify before opening a PR
+node scripts/generate-catalog-readme.mjs && node scripts/validate-pr.mjs
+```
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) for naming boundaries, icon size limits (`<= 32 KiB`), and PR requirements.
+
+---
+
+## Governance & Repository Docs
+
+- [CONTRIBUTING.md](CONTRIBUTING.md) — Community submission rules, local build options, and pre-PR checks.
+- [docs/RELEASING.md](docs/RELEASING.md) — Maintainer release workflow, registry PR automation, and signing boundaries.
+- [TRADEMARK.md](https://github.com/Sylinko/Everywhere/blob/main/TRADEMARK.md) — Brand guidelines and reserved `everywhere*` / `sylinko*` identifiers.
+- [LICENSE](LICENSE) — Official repository mods are licensed under **AGPL-3.0-only**; community mods under `mods/community/<mod-id>/` carry their own declared open-source license and [`EXCEPTIONS`](https://github.com/Sylinko/Everywhere/blob/main/EXCEPTIONS) permission.
