@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Error_ConsentRequired" xml:space="preserve">
+    <value>Autorisieren Sie das ausgewählte ChatGPT-Konto, um dessen Abonnement mit Everywhere zu verwenden.</value>
+  </data>
+  <data name="Error_Ineligible" xml:space="preserve">
+    <value>Dieses ChatGPT-Konto ist nicht für den direkten Abonnementzugriff in Everywhere berechtigt.</value>
+  </data>
+  <data name="Error_PermissionDenied" xml:space="preserve">
+    <value>Dieses ChatGPT-Konto hat keine Berechtigung für den Zugriff auf die angeforderte OpenAI-Ressource.</value>
+  </data>
+  <data name="Error_SignInRequired" xml:space="preserve">
+    <value>Melden Sie sich erneut bei dem für diesen Assistenten ausgewählten ChatGPT-Konto an.</value>
+  </data>
+  <data name="Error_UnsupportedCapability" xml:space="preserve">
+    <value>Diese Anfrage verwendet einen Parameter oder ein Tool, das vom Zugriff über ein ChatGPT-Konto nicht unterstützt wird.</value>
+  </data>
+  <data name="Error_UsageLimit" xml:space="preserve">
+    <value>Das Abonnement-Nutzungslimit für dieses ChatGPT-Konto wurde erreicht. Versuchen Sie es später erneut oder wechseln Sie das Konto.</value>
+  </data>
+  <data name="Provider_Description" xml:space="preserve">
+    <value>Melden Sie sich über OpenAI OAuth mit Ihrem ChatGPT-Konto an.</value>
+  </data>
+  <data name="Provider_DisplayName" xml:space="preserve">
+    <value>OpenAI (ChatGPT)</value>
+  </data>
+  <data name="Settings_Accounts_Description" xml:space="preserve">
+    <value>Verwalten Sie angemeldete ChatGPT-Konten und autorisieren Sie Anmeldedaten bei Bedarf erneut.</value>
+  </data>
+  <data name="Settings_Accounts_Header" xml:space="preserve">
+    <value>ChatGPT-Konten</value>
+  </data>
+</root>

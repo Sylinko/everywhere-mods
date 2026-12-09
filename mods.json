@@ -2,6 +2,16 @@
   "registryRepo": "Sylinko/everywhere-mod-registry",
   "mods": [
     {
+      "id": "everywhere.openai-oauth",
+      "group": "ai-providers",
+      "project": "mods/ai-providers/Everywhere.Mods.OpenAIOAuth/Everywhere.Mods.OpenAIOAuth.csproj",
+      "testProject": "mods/ai-providers/Everywhere.Mods.OpenAIOAuth.Tests/Everywhere.Mods.OpenAIOAuth.Tests.csproj",
+      "runner": "ubuntu-24.04",
+      "category": "ai-providers",
+      "labels": ["official"],
+      "keywords": ["openai", "chatgpt", "oauth", "codex", "ai-provider"]
+    },
+    {
       "id": "everywhere.websearch.jina",
       "group": "web-search",
       "project": "mods/web-search/Everywhere.Mods.WebSearch.Jina/Everywhere.Mods.WebSearch.Jina.csproj",

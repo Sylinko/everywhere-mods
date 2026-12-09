@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Error_ConsentRequired" xml:space="preserve">
+    <value>請授權所選的 ChatGPT 帳戶以在 Everywhere 中使用其訂閱方案。</value>
+  </data>
+  <data name="Error_Ineligible" xml:space="preserve">
+    <value>此 ChatGPT 帳戶目前不支援在 Everywhere 中直接使用訂閱存取。</value>
+  </data>
+  <data name="Error_PermissionDenied" xml:space="preserve">
+    <value>此 ChatGPT 帳戶沒有權限存取要求的 OpenAI 資源。</value>
+  </data>
+  <data name="Error_SignInRequired" xml:space="preserve">
+    <value>請重新登入此助手所選的 ChatGPT 帳戶。</value>
+  </data>
+  <data name="Error_UnsupportedCapability" xml:space="preserve">
+    <value>此請求包含 ChatGPT 帳戶模式不支援的參數或工具。</value>
+  </data>
+  <data name="Error_UsageLimit" xml:space="preserve">
+    <value>此 ChatGPT 帳戶的訂閱使用額度已達上限，請稍後再試或切換帳戶。</value>
+  </data>
+  <data name="Provider_Description" xml:space="preserve">
+    <value>透過 OpenAI OAuth 使用你的 ChatGPT 帳戶登入。</value>
+  </data>
+  <data name="Provider_DisplayName" xml:space="preserve">
+    <value>OpenAI（ChatGPT）</value>
+  </data>
+  <data name="Settings_Accounts_Description" xml:space="preserve">
+    <value>管理已登入的 ChatGPT 帳戶，並在需要時重新授權憑證。</value>
+  </data>
+  <data name="Settings_Accounts_Header" xml:space="preserve">
+    <value>ChatGPT 帳戶</value>
+  </data>
+</root>

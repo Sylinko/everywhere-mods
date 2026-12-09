@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Error_ConsentRequired" xml:space="preserve">
+    <value>選択した ChatGPT アカウントで Everywhere からプランを利用できるよう認可してください。</value>
+  </data>
+  <data name="Error_Ineligible" xml:space="preserve">
+    <value>この ChatGPT アカウントは Everywhere での直接サブスクリプション利用の対象外です。</value>
+  </data>
+  <data name="Error_PermissionDenied" xml:space="preserve">
+    <value>この ChatGPT アカウントには、要求された OpenAI リソースへのアクセス権限がありません。</value>
+  </data>
+  <data name="Error_SignInRequired" xml:space="preserve">
+    <value>このアシスタントで選択されている ChatGPT アカウントにもう一度サインインしてください。</value>
+  </data>
+  <data name="Error_UnsupportedCapability" xml:space="preserve">
+    <value>このリクエストには、ChatGPT アカウントアクセスではサポートされていないパラメーターまたはツールが含まれています。</value>
+  </data>
+  <data name="Error_UsageLimit" xml:space="preserve">
+    <value>このアカウントの ChatGPT サブスクリプション利用上限に達しました。しばらくしてから再試行するか、アカウントを切り替えてください。</value>
+  </data>
+  <data name="Provider_Description" xml:space="preserve">
+    <value>OpenAI OAuth 経由で ChatGPT アカウントにサインインします。</value>
+  </data>
+  <data name="Provider_DisplayName" xml:space="preserve">
+    <value>OpenAI (ChatGPT)</value>
+  </data>
+  <data name="Settings_Accounts_Description" xml:space="preserve">
+    <value>サインイン済みの ChatGPT アカウントを管理し、必要に応じて認証情報を再認可します。</value>
+  </data>
+  <data name="Settings_Accounts_Header" xml:space="preserve">
+    <value>ChatGPT アカウント</value>
+  </data>
+</root>

@@ -61,6 +61,7 @@ flowchart LR
 
 | Mod | Summary | Category | Maintainer |
 | :--- | :--- | :--- | :--- |
+| <img src="mods/ai-providers/Everywhere.Mods.OpenAIOAuth/Assets/OpenAI.svg" width="18" height="18" alt="" /> [**OpenAI OAuth**](mods/ai-providers/Everywhere.Mods.OpenAIOAuth)<br/>`everywhere.openai-oauth` | Sign in with your ChatGPT account via OpenAI OAuth to use Codex and GPT models in Everywhere. | `ai-providers` | Sylinko (Official) |
 | <img src="mods/web-search/Everywhere.Mods.WebSearch.Jina/Assets/Jina.svg" width="18" height="18" alt="" /> [**Jina Web Search**](mods/web-search/Everywhere.Mods.WebSearch.Jina)<br/>`everywhere.websearch.jina` | Adds Jina Search as an optional web search engine provider. | `search` | Sylinko (Official) |
 | <img src="mods/web-search/Everywhere.Mods.WebSearch.Keenable/Assets/Keenable.svg" width="18" height="18" alt="" /> [**Keenable Web Search**](mods/web-search/Everywhere.Mods.WebSearch.Keenable)<br/>`everywhere.websearch.keenable` | Adds Keenable as an optional web search engine provider (supports both keyless public and API key modes). | `search` | Sylinko (Official) |
 | <img src="mods/web-search/Everywhere.Mods.WebSearch.Parallel/Assets/Parallel.svg" width="18" height="18" alt="" /> [**Parallel Web Search**](mods/web-search/Everywhere.Mods.WebSearch.Parallel)<br/>`everywhere.websearch.parallel` | Adds Parallel Search MCP as an optional web search engine provider (works free without a key or with an optional Parallel API key). | `search` | Sylinko (Official) |

@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Error_ConsentRequired" xml:space="preserve">
+    <value>Seçili ChatGPT hesabının planını Everywhere ile kullanması için yetki verin.</value>
+  </data>
+  <data name="Error_Ineligible" xml:space="preserve">
+    <value>Bu ChatGPT hesabı Everywhere'de doğrudan abonelik erişimi için uygun değil.</value>
+  </data>
+  <data name="Error_PermissionDenied" xml:space="preserve">
+    <value>Bu ChatGPT hesabının istenen OpenAI kaynağına erişim izni yok.</value>
+  </data>
+  <data name="Error_SignInRequired" xml:space="preserve">
+    <value>Bu asistan için seçilen ChatGPT hesabında yeniden oturum açın.</value>
+  </data>
+  <data name="Error_UnsupportedCapability" xml:space="preserve">
+    <value>Bu istek, ChatGPT hesabı erişimi tarafından desteklenmeyen bir parametre veya araç kullanıyor.</value>
+  </data>
+  <data name="Error_UsageLimit" xml:space="preserve">
+    <value>Bu hesap için ChatGPT abonelik kullanım sınırına ulaşıldı. Daha sonra tekrar deneyin veya hesap değiştirin.</value>
+  </data>
+  <data name="Provider_Description" xml:space="preserve">
+    <value>OpenAI OAuth aracılığıyla ChatGPT hesabınızla oturum açın.</value>
+  </data>
+  <data name="Provider_DisplayName" xml:space="preserve">
+    <value>OpenAI (ChatGPT)</value>
+  </data>
+  <data name="Settings_Accounts_Description" xml:space="preserve">
+    <value>Oturum açılmış ChatGPT hesaplarını yönetin ve gerektiğinde kimlik bilgilerini yeniden yetkilendirin.</value>
+  </data>
+  <data name="Settings_Accounts_Header" xml:space="preserve">
+    <value>ChatGPT Hesapları</value>
+  </data>
+</root>

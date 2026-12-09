@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Error_ConsentRequired" xml:space="preserve">
+    <value>Autoriza la cuenta de ChatGPT seleccionada para usar su plan con Everywhere.</value>
+  </data>
+  <data name="Error_Ineligible" xml:space="preserve">
+    <value>Esta cuenta de ChatGPT no es apta para el acceso directo por suscripción en Everywhere.</value>
+  </data>
+  <data name="Error_PermissionDenied" xml:space="preserve">
+    <value>Esta cuenta de ChatGPT no tiene permiso para acceder al recurso de OpenAI solicitado.</value>
+  </data>
+  <data name="Error_SignInRequired" xml:space="preserve">
+    <value>Vuelve a iniciar sesión en la cuenta de ChatGPT seleccionada para este asistente.</value>
+  </data>
+  <data name="Error_UnsupportedCapability" xml:space="preserve">
+    <value>Esta solicitud usa un parámetro o una herramienta que el acceso mediante cuenta de ChatGPT no admite.</value>
+  </data>
+  <data name="Error_UsageLimit" xml:space="preserve">
+    <value>Se alcanzó el límite de uso de la suscripción de ChatGPT para esta cuenta. Inténtalo de nuevo más tarde o cambia de cuenta.</value>
+  </data>
+  <data name="Provider_Description" xml:space="preserve">
+    <value>Inicia sesión con tu cuenta de ChatGPT mediante OpenAI OAuth.</value>
+  </data>
+  <data name="Provider_DisplayName" xml:space="preserve">
+    <value>OpenAI (ChatGPT)</value>
+  </data>
+  <data name="Settings_Accounts_Description" xml:space="preserve">
+    <value>Administra las cuentas de ChatGPT con sesión iniciada y vuelve a autorizar las credenciales cuando sea necesario.</value>
+  </data>
+  <data name="Settings_Accounts_Header" xml:space="preserve">
+    <value>Cuentas de ChatGPT</value>
+  </data>
+</root>

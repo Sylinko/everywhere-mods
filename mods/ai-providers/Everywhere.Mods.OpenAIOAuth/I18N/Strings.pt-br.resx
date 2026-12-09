@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Error_ConsentRequired" xml:space="preserve">
+    <value>Autorize a conta do ChatGPT selecionada a usar o plano dela com o Everywhere.</value>
+  </data>
+  <data name="Error_Ineligible" xml:space="preserve">
+    <value>Esta conta do ChatGPT não é elegível para acesso direto por assinatura no Everywhere.</value>
+  </data>
+  <data name="Error_PermissionDenied" xml:space="preserve">
+    <value>Esta conta do ChatGPT não tem permissão para acessar o recurso solicitado da OpenAI.</value>
+  </data>
+  <data name="Error_SignInRequired" xml:space="preserve">
+    <value>Entre novamente na conta do ChatGPT selecionada para este assistente.</value>
+  </data>
+  <data name="Error_UnsupportedCapability" xml:space="preserve">
+    <value>Esta solicitação usa um parâmetro ou uma ferramenta não compatível com o acesso via conta do ChatGPT.</value>
+  </data>
+  <data name="Error_UsageLimit" xml:space="preserve">
+    <value>O limite de uso da assinatura do ChatGPT para esta conta foi atingido. Tente novamente mais tarde ou troque de conta.</value>
+  </data>
+  <data name="Provider_Description" xml:space="preserve">
+    <value>Entre com sua conta do ChatGPT via OpenAI OAuth.</value>
+  </data>
+  <data name="Provider_DisplayName" xml:space="preserve">
+    <value>OpenAI (ChatGPT)</value>
+  </data>
+  <data name="Settings_Accounts_Description" xml:space="preserve">
+    <value>Gerencie contas do ChatGPT conectadas e reautorize credenciais quando necessário.</value>
+  </data>
+  <data name="Settings_Accounts_Header" xml:space="preserve">
+    <value>Contas do ChatGPT</value>
+  </data>
+</root>

@@ -61,6 +61,7 @@ flowchart LR
 
 | Mod | 简介 | 分类 | 维护者 |
 | :--- | :--- | :--- | :--- |
+| <img src="mods/ai-providers/Everywhere.Mods.OpenAIOAuth/Assets/OpenAI.svg" width="18" height="18" alt="" /> [**OpenAI OAuth**](mods/ai-providers/Everywhere.Mods.OpenAIOAuth)<br/>`everywhere.openai-oauth` | 通过 OpenAI OAuth 使用 ChatGPT 账号登录，在 Everywhere 中直接调用 GPT 与 Codex 模型。 | `ai-providers` | Sylinko（官方） |
 | <img src="mods/web-search/Everywhere.Mods.WebSearch.Jina/Assets/Jina.svg" width="18" height="18" alt="" /> [**Jina 网络搜索**](mods/web-search/Everywhere.Mods.WebSearch.Jina)<br/>`everywhere.websearch.jina` | 将 Jina Search 添加为可选的网络搜索引擎提供商。 | `search` | Sylinko（官方） |
 | <img src="mods/web-search/Everywhere.Mods.WebSearch.Keenable/Assets/Keenable.svg" width="18" height="18" alt="" /> [**Keenable 网络搜索**](mods/web-search/Everywhere.Mods.WebSearch.Keenable)<br/>`everywhere.websearch.keenable` | 将 Keenable 添加为可选的网络搜索引擎提供商（支持免密钥公共访问与 API 密钥模式）。 | `search` | Sylinko（官方） |
 | <img src="mods/web-search/Everywhere.Mods.WebSearch.Parallel/Assets/Parallel.svg" width="18" height="18" alt="" /> [**Parallel 网络搜索**](mods/web-search/Everywhere.Mods.WebSearch.Parallel)<br/>`everywhere.websearch.parallel` | 将 Parallel Search MCP 添加为可选的网络搜索引擎提供商（支持免密钥免费使用或配置 API 密钥提升限额）。 | `search` | Sylinko（官方） |

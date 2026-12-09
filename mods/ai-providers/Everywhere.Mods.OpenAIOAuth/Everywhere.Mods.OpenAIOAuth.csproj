@@ -1,0 +1,45 @@
+<Project>
+
+  <Import Project="../../../Everywhere/src/Everywhere.Modding.Sdk/Sdk/Sdk.props"/>
+
+  <PropertyGroup>
+    <Version>1.0.0</Version>
+    <EverywhereModId>everywhere.openai-oauth</EverywhereModId>
+    <EverywhereModCategory>ai-providers</EverywhereModCategory>
+    <EverywhereModDefaultEnabled>false</EverywhereModDefaultEnabled>
+    <EverywhereModEntryType>Everywhere.Mods.OpenAIOAuth.OpenAIOAuthMod</EverywhereModEntryType>
+    <EverywhereModIcon>Assets/OpenAI.svg</EverywhereModIcon>
+    <EverywhereModRepositoryDirectory>mods/ai-providers/Everywhere.Mods.OpenAIOAuth</EverywhereModRepositoryDirectory>
+    <EverywhereI18NNamespace>Everywhere.Mods.OpenAIOAuth.I18N</EverywhereI18NNamespace>
+    <RootNamespace>Everywhere.Mods.OpenAIOAuth</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <EverywhereModLocalization Include="en">
+      <Name>OpenAI OAuth</Name>
+      <Description>Sign in with your ChatGPT account via OpenAI OAuth to use Codex and GPT models in Everywhere.</Description>
+      <Readme>README.md</Readme>
+    </EverywhereModLocalization>
+    <EverywhereModLocalization Include="zh-hans">
+      <Name>OpenAI OAuth</Name>
+      <Description>通过 OpenAI OAuth 使用 ChatGPT 账号登录，在 Everywhere 中直接调用 GPT 与 Codex 模型。</Description>
+      <Readme>README.zh-Hans.md</Readme>
+    </EverywhereModLocalization>
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference
+      Include="$(EverywhereRepoRoot)src/Everywhere.Modding.Sdk/Everywhere.Modding.Sdk.csproj"
+      ReferenceOutputAssembly="false"
+      Private="false"
+      ExcludeAssets="all"
+      GlobalPropertiesToRemove="$(_EverywhereHostPropertiesToRemove);TargetFramework"/>
+  </ItemGroup>
+
+  <ItemGroup>
+    <Content Include="../../../LICENSE" Link="LICENSE" CopyToOutputDirectory="PreserveNewest"/>
+  </ItemGroup>
+
+  <Import Project="../../../Everywhere/src/Everywhere.Modding.Sdk/Sdk/Sdk.targets"/>
+
+</Project>

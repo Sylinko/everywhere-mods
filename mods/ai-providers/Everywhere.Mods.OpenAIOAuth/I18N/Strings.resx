@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Error_ConsentRequired" xml:space="preserve">
+    <value>Authorize the selected ChatGPT account to use its plan with Everywhere.</value>
+  </data>
+  <data name="Error_Ineligible" xml:space="preserve">
+    <value>This ChatGPT account is not eligible for direct subscription access in Everywhere.</value>
+  </data>
+  <data name="Error_PermissionDenied" xml:space="preserve">
+    <value>This ChatGPT account does not have permission to access the requested OpenAI resource.</value>
+  </data>
+  <data name="Error_SignInRequired" xml:space="preserve">
+    <value>Sign in again to the ChatGPT account selected for this assistant.</value>
+  </data>
+  <data name="Error_UnsupportedCapability" xml:space="preserve">
+    <value>This request uses a parameter or tool not supported by ChatGPT account access.</value>
+  </data>
+  <data name="Error_UsageLimit" xml:space="preserve">
+    <value>The ChatGPT subscription usage limit for this account has been reached. Try again later or switch accounts.</value>
+  </data>
+  <data name="Provider_Description" xml:space="preserve">
+    <value>Sign in with your ChatGPT account via OpenAI OAuth.</value>
+  </data>
+  <data name="Provider_DisplayName" xml:space="preserve">
+    <value>OpenAI (ChatGPT)</value>
+  </data>
+  <data name="Settings_Accounts_Description" xml:space="preserve">
+    <value>Manage signed-in ChatGPT accounts and reauthorize credentials when required.</value>
+  </data>
+  <data name="Settings_Accounts_Header" xml:space="preserve">
+    <value>ChatGPT Accounts</value>
+  </data>
+</root>
