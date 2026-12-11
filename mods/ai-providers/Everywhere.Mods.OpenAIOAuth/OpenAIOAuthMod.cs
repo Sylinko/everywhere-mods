@@ -1,15 +1,14 @@
 using Avalonia.Platform.Storage;
 using Avalonia.Threading;
 using Everywhere.Authentication;
-using Everywhere.Common;
 using Everywhere.Configuration;
-using Everywhere.Extensions;
 using Everywhere.I18N;
 using Everywhere.Interop;
 using Everywhere.Modding.Abstractions;
 using Everywhere.Mods.OpenAIOAuth.Auth;
 using Everywhere.Mods.OpenAIOAuth.Inference;
 using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Logging;
 
 namespace Everywhere.Mods.OpenAIOAuth;
 
@@ -59,7 +58,10 @@ public sealed class OpenAIOAuthMod : IMod, IAsyncDisposable
             (uri, ct) => LaunchBrowserAsync(launcher, uri, ct));
         await _authenticationClient.RestoreAsync(cancellationToken).ConfigureAwait(false);
 
-        _catalogClient = new ChatGptModelCatalogClient(_authenticationClient, httpHandlerFactory);
+        _catalogClient = new ChatGptModelCatalogClient(
+            _authenticationClient,
+            httpHandlerFactory,
+            context.Services.GetService<ILoggerFactory>()?.CreateLogger<ChatGptModelCatalogClient>());
         _authProvider = new OpenAIOAuthAuthenticationProvider(_authenticationClient, _catalogClient);
 
         var authRegistry = context.Services.GetRequiredService<IAuthenticationProviderRegistry>();
@@ -69,9 +71,7 @@ public sealed class OpenAIOAuthMod : IMod, IAsyncDisposable
         {
             if (profile is { Connected: true, CanUseChatGptPlan: true })
             {
-                _catalogClient
-                    .RefreshCatalogAsync(profile.Id.ToString("D"), CancellationToken.None)
-                    .Detach(IExceptionHandler.DangerouslyIgnoreAllException);
+                _catalogClient.StartBackgroundRefresh(profile.Id.ToString("D"));
             }
         }
 

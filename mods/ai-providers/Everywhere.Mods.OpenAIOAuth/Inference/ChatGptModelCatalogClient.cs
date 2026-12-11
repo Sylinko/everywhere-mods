@@ -1,8 +1,12 @@
+using System.Runtime.ExceptionServices;
 using System.Text.Json;
 using System.Text.Json.Serialization;
 using Everywhere.AI;
 using Everywhere.Authentication;
+using Everywhere.Common;
+using Everywhere.Extensions;
 using Everywhere.Mods.OpenAIOAuth.Auth;
+using Microsoft.Extensions.Logging;
 
 namespace Everywhere.Mods.OpenAIOAuth.Inference;
 
@@ -26,20 +30,23 @@ internal sealed class ChatGptModelCatalogClient : IDisposable
 
     private readonly ChatGptAuthenticationClient _authentication;
     private readonly IAuthenticationHttpHandlerFactory _httpHandlerFactory;
+    private readonly ILogger<ChatGptModelCatalogClient>? _logger;
     private readonly CancellationTokenSource _shutdown = new();
     private readonly Lock _gate = new();
     private readonly Dictionary<Guid, AccountCatalogEntry> _entries = [];
-    private readonly Dictionary<Guid, Task> _inFlight = [];
+    private readonly Dictionary<Guid, Task<ExceptionDispatchInfo?>> _inFlight = [];
     private bool _isDisposed;
     private bool _isShutdownCanceled;
 
     public ChatGptModelCatalogClient(
         ChatGptAuthenticationClient authentication,
-        IAuthenticationHttpHandlerFactory httpHandlerFactory
+        IAuthenticationHttpHandlerFactory httpHandlerFactory,
+        ILogger<ChatGptModelCatalogClient>? logger = null
     )
     {
         _authentication = authentication;
         _httpHandlerFactory = httpHandlerFactory;
+        _logger = logger;
         _authentication.ProfilesChanged += HandleProfilesChanged;
     }
 
@@ -73,26 +80,45 @@ internal sealed class ChatGptModelCatalogClient : IDisposable
     /// <summary>
     /// Fetches and caches the latest list-visible models for <paramref name="accountId"/>.
     /// </summary>
-    public Task RefreshCatalogAsync(string? accountId, CancellationToken cancellationToken = default)
+    public async Task RefreshCatalogAsync(string? accountId, CancellationToken cancellationToken = default)
+    {
+        if (GetOrStartRefresh(accountId) is not { } refreshTask)
+        {
+            return;
+        }
+
+        var failure = await refreshTask.WaitAsync(cancellationToken).ConfigureAwait(false);
+        failure?.Throw();
+    }
+
+    /// <summary>
+    /// Triggers a best-effort catalog pre-warm for <paramref name="accountId"/> without propagating background failures.
+    /// </summary>
+    public void StartBackgroundRefresh(string? accountId)
+    {
+        GetOrStartRefresh(accountId)?.Detach(IExceptionHandler.DangerouslyIgnoreAllException);
+    }
+
+    private Task<ExceptionDispatchInfo?>? GetOrStartRefresh(string? accountId)
     {
         if (!Guid.TryParse(accountId, out var profileId))
         {
-            return Task.CompletedTask;
+            return null;
         }
 
         var profile = _authentication.ListProfiles().SingleOrDefault(p => p.Id == profileId);
         if (profile is null || !profile.Connected || !profile.CanUseChatGptPlan)
         {
-            return Task.CompletedTask;
+            return null;
         }
 
-        Task? refreshTask;
+        Task<ExceptionDispatchInfo?>? refreshTask;
         var isOwner = false;
         lock (_gate)
         {
             if (_isDisposed)
             {
-                return Task.CompletedTask;
+                return null;
             }
 
             if (!_inFlight.TryGetValue(profileId, out refreshTask))
@@ -108,10 +134,10 @@ internal sealed class ChatGptModelCatalogClient : IDisposable
             CatalogChanged?.Invoke(this, EventArgs.Empty);
         }
 
-        return refreshTask.WaitAsync(cancellationToken);
+        return refreshTask;
     }
 
-    private async Task RefreshCoreAsync(Guid profileId, long expectedLifetime, CancellationToken shutdownToken)
+    private async Task<ExceptionDispatchInfo?> RefreshCoreAsync(Guid profileId, long expectedLifetime, CancellationToken shutdownToken)
     {
         try
         {
@@ -119,7 +145,7 @@ internal sealed class ChatGptModelCatalogClient : IDisposable
                 !_authentication.TryGetSessionBinding(profileId, out var session, out var currentLifetime) ||
                 currentLifetime != expectedLifetime)
             {
-                return;
+                return null;
             }
 
             using var handler = new ChatGptResourceHandler();
@@ -184,14 +210,14 @@ internal sealed class ChatGptModelCatalogClient : IDisposable
             var latestProfile = _authentication.ListProfiles().SingleOrDefault(p => p.Id == profileId);
             if (latestProfile is null || !latestProfile.Connected || latestProfile.Lifetime != expectedLifetime)
             {
-                return;
+                return null;
             }
 
             lock (_gate)
             {
                 if (_isDisposed)
                 {
-                    return;
+                    return null;
                 }
 
                 _entries[profileId] = new AccountCatalogEntry
@@ -204,6 +230,27 @@ internal sealed class ChatGptModelCatalogClient : IDisposable
                         IsRefreshing: false)
                 };
             }
+
+            return null;
+        }
+        catch (OperationCanceledException) when (shutdownToken.IsCancellationRequested)
+        {
+            return null;
+        }
+        catch (Exception ex)
+        {
+            // Swallow into the returned ExceptionDispatchInfo so caller WaitAsync cancellation
+            // never leaves a faulted shared task raising UnobservedTaskException.
+            if (ex is AuthenticationException { Failure.Recovery: AuthenticationRecovery.SignIn })
+            {
+                _logger?.LogInformation(ex, "ChatGPT model catalog refresh skipped because sign-in is required for profile {ProfileId}.", profileId);
+            }
+            else
+            {
+                _logger?.LogWarning(ex, "ChatGPT model catalog refresh failed for profile {ProfileId}.", profileId);
+            }
+
+            return ExceptionDispatchInfo.Capture(ex);
         }
         finally
         {

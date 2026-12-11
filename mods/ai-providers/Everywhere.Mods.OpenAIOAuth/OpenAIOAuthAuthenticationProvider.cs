@@ -1,7 +1,6 @@
 using Everywhere.AI;
 using Everywhere.Authentication;
 using Everywhere.Common;
-using Everywhere.Extensions;
 using Everywhere.Harness;
 using Everywhere.I18N;
 using Everywhere.Mods.OpenAIOAuth.Auth;
@@ -79,9 +78,7 @@ internal sealed class OpenAIOAuthAuthenticationProvider : IAuthenticationProvide
             .ConfigureAwait(false);
         if (profile is { Connected: true, CanUseChatGptPlan: true })
         {
-            _catalogClient
-                .RefreshCatalogAsync(profile.Id.ToString("D"), CancellationToken.None)
-                .Detach(IExceptionHandler.DangerouslyIgnoreAllException);
+            _catalogClient.StartBackgroundRefresh(profile.Id.ToString("D"));
         }
         return ProjectAccountInfo(profile);
     }
@@ -105,9 +102,7 @@ internal sealed class OpenAIOAuthAuthenticationProvider : IAuthenticationProvide
             .ConfigureAwait(false);
         if (profile is { Connected: true, CanUseChatGptPlan: true })
         {
-            _catalogClient
-                .RefreshCatalogAsync(profile.Id.ToString("D"), CancellationToken.None)
-                .Detach(IExceptionHandler.DangerouslyIgnoreAllException);
+            _catalogClient.StartBackgroundRefresh(profile.Id.ToString("D"));
         }
         return ProjectAccountInfo(profile);
     }
