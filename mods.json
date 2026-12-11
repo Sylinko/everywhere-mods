@@ -12,6 +12,36 @@
       "keywords": ["openai", "chatgpt", "oauth", "codex", "ai-provider"]
     },
     {
+      "id": "everywhere.speech",
+      "group": "speech",
+      "project": "mods/speech/Everywhere.Mods.Speech/Everywhere.Mods.Speech.csproj",
+      "testProject": "mods/speech/Everywhere.Mods.Speech.Tests/Everywhere.Mods.Speech.Tests.csproj",
+      "targets": [
+        { "platform": "win-x64", "runner": "windows-latest" },
+        { "platform": "osx-arm64", "runner": "macos-latest" },
+        { "platform": "osx-x64", "runner": "macos-latest" },
+        { "platform": "linux-x64", "runner": "ubuntu-24.04" }
+      ],
+      "category": "general",
+      "labels": ["official"],
+      "keywords": ["speech", "asr", "dictation", "voice", "microphone"]
+    },
+    {
+      "id": "everywhere.speech.sherpa-onnx",
+      "group": "speech",
+      "project": "mods/speech/Everywhere.Mods.Speech.SherpaOnnx/Everywhere.Mods.Speech.SherpaOnnx.csproj",
+      "testProject": "mods/speech/Everywhere.Mods.Speech.SherpaOnnx.Tests/Everywhere.Mods.Speech.SherpaOnnx.Tests.csproj",
+      "targets": [
+        { "platform": "win-x64", "runner": "windows-latest" },
+        { "platform": "osx-arm64", "runner": "macos-latest" },
+        { "platform": "osx-x64", "runner": "macos-latest" },
+        { "platform": "linux-x64", "runner": "ubuntu-24.04" }
+      ],
+      "category": "general",
+      "labels": ["official"],
+      "keywords": ["speech", "asr", "sherpa-onnx", "zipformer", "offline", "punctuation"]
+    },
+    {
       "id": "everywhere.websearch.jina",
       "group": "web-search",
       "project": "mods/web-search/Everywhere.Mods.WebSearch.Jina/Everywhere.Mods.WebSearch.Jina.csproj",

@@ -97,23 +97,63 @@ function resolveSelection(manifest, options) {
     }
   }
 
-  const runners = [...new Set(selected.map((mod) => mod.runner || "ubuntu-24.04"))];
+  const packTasks = [];
+  const runnerSet = new Set();
   const testMap = new Map();
+  let hasMultiPlatform = false;
+
   for (const mod of selected) {
-    if (!mod.testProject) {
-      continue;
-    }
-    const runner = mod.runner || "ubuntu-24.04";
-    const key = `${runner}::${mod.testProject}`;
-    if (!testMap.has(key)) {
-      testMap.set(key, { runner, project: mod.testProject });
+    const targets = Array.isArray(mod.targets) && mod.targets.length > 0 ? mod.targets : null;
+    if (targets) {
+      hasMultiPlatform = true;
+      for (const target of targets) {
+        const runner = target.runner || "ubuntu-24.04";
+        runnerSet.add(runner);
+        packTasks.push({
+          id: mod.id,
+          project: mod.project,
+          runner,
+          platform: target.platform,
+          category: mod.category || "",
+          labels: mod.labels || [],
+          keywords: mod.keywords || [],
+        });
+
+        if (mod.testProject) {
+          const key = `${runner}::${mod.testProject}`;
+          if (!testMap.has(key)) {
+            testMap.set(key, { runner, project: mod.testProject });
+          }
+        }
+      }
+    } else {
+      const runner = mod.runner || "ubuntu-24.04";
+      runnerSet.add(runner);
+      packTasks.push({
+        id: mod.id,
+        project: mod.project,
+        runner,
+        platform: null,
+        category: mod.category || "",
+        labels: mod.labels || [],
+        keywords: mod.keywords || [],
+      });
+
+      if (mod.testProject) {
+        const key = `${runner}::${mod.testProject}`;
+        if (!testMap.has(key)) {
+          testMap.set(key, { runner, project: mod.testProject });
+        }
+      }
     }
   }
 
   return {
     registryRepo: manifest.registryRepo,
     mods: selected,
-    runners,
+    packTasks,
+    hasMultiPlatform,
+    runners: [...runnerSet],
     testProjects: [...testMap.values()],
   };
 }
@@ -128,6 +168,8 @@ function main() {
       `registry_repo=${result.registryRepo}`,
       `runners=${JSON.stringify(result.runners)}`,
       `mods=${JSON.stringify(result.mods)}`,
+      `pack_tasks=${JSON.stringify(result.packTasks)}`,
+      `has_multi_platform=${result.hasMultiPlatform}`,
       `test_projects=${JSON.stringify(result.testProjects)}`,
     ];
     fs.appendFileSync(options.githubOutput, `${lines.join("\n")}\n`, "utf8");

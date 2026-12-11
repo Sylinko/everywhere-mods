@@ -54,6 +54,7 @@
       Private="false"
       ExcludeAssets="all"
       SkipGetTargetFrameworkProperties="true"
+      Properties="RuntimeIdentifier=$(EverywhereModPlatform);EverywhereModPlatform=$(EverywhereModPlatform)"
       GlobalPropertiesToRemove="$(_EverywhereHostPropertiesToRemove);TargetFramework"/>
     <Reference Include="../Everywhere.Mods.Speech/bin/$(Configuration)/$(_SpeechBaseTargetFramework)/$(EverywhereModPlatform)/Everywhere.Mods.Speech.dll">
       <Private>false</Private>

@@ -45,6 +45,8 @@ jobs:
       registry_repo: ${{ steps.targets.outputs.registry_repo }}
       runners: ${{ steps.targets.outputs.runners }}
       mods: ${{ steps.targets.outputs.mods }}
+      pack_tasks: ${{ steps.targets.outputs.pack_tasks }}
+      has_multi_platform: ${{ steps.targets.outputs.has_multi_platform }}
       test_projects: ${{ steps.targets.outputs.test_projects }}
       channel: ${{ steps.options.outputs.channel }}
       run_tests: ${{ steps.options.outputs.run_tests }}
@@ -113,6 +115,11 @@ jobs:
         with:
           global-json-file: global.json
 
+      - name: Install macOS workload
+        if: runner.os == 'macOS'
+        shell: bash
+        run: dotnet workload install macos
+
       - name: Restore solution dependencies
         shell: bash
         run: dotnet restore Everywhere.Mods.slnx
@@ -138,24 +145,29 @@ jobs:
       - name: Pack target mods
         shell: bash
         env:
-          MODS_JSON: ${{ needs.plan.outputs.mods }}
+          PACK_TASKS_JSON: ${{ needs.plan.outputs.pack_tasks }}
           CURRENT_RUNNER: ${{ matrix.runner }}
         run: |
           set -euo pipefail
           node -e '
             const { execFileSync } = require("node:child_process");
-            const mods = JSON.parse(process.env.MODS_JSON)
-              .filter(item => (item.runner || "ubuntu-24.04") === process.env.CURRENT_RUNNER);
-            for (const mod of mods) {
-              console.log(`==> Packing mod: ${mod.id}`);
-              execFileSync("node", [
+            const tasks = JSON.parse(process.env.PACK_TASKS_JSON)
+              .filter(item => item.runner === process.env.CURRENT_RUNNER);
+            for (const task of tasks) {
+              const label = task.platform ? `${task.id} (${task.platform})` : task.id;
+              console.log(`==> Packing mod: ${label}`);
+              const args = [
                 "scripts/pack-and-verify.mjs",
-                "--project", mod.project,
+                "--project", task.project,
                 "--output", "dist",
-                "--category", mod.category || "",
-                "--labels", (mod.labels || []).join(","),
-                "--keywords", (mod.keywords || []).join(","),
-              ], { stdio: "inherit" });
+                "--category", task.category || "",
+                "--labels", (task.labels || []).join(","),
+                "--keywords", (task.keywords || []).join(","),
+              ];
+              if (task.platform) {
+                args.push("--platform", task.platform);
+              }
+              execFileSync("node", args, { stdio: "inherit" });
             }
           '
 
@@ -175,6 +187,7 @@ jobs:
     steps:
       - uses: actions/checkout@v6
         with:
+          submodules: ${{ needs.plan.outputs.has_multi_platform == 'true' && 'recursive' || 'false' }}
           persist-credentials: false
 
       - uses: actions/setup-node@v6
@@ -186,6 +199,24 @@ jobs:
           pattern: release-mods-*
           merge-multiple: true
           path: dist
+
+      - uses: actions/setup-dotnet@v5
+        if: needs.plan.outputs.has_multi_platform == 'true'
+        with:
+          global-json-file: global.json
+
+      - name: Merge multi-platform mod variants
+        if: needs.plan.outputs.has_multi_platform == 'true'
+        env:
+          MODS_JSON: ${{ needs.plan.outputs.mods }}
+        run: |
+          set -euo pipefail
+          dotnet build Everywhere/src/Everywhere.Modding.Sdk/Everywhere.Modding.Sdk.csproj -c Release
+          node scripts/merge-variants.mjs \
+            --variants-dir dist/variants \
+            --output dist \
+            --sdk-dll Everywhere/src/Everywhere.Modding.Sdk/bin/Release/net11.0/Everywhere.Modding.Sdk.dll \
+            --mods-json "$MODS_JSON"
 
       - name: Verify immutability and publish GitHub Releases
         env:

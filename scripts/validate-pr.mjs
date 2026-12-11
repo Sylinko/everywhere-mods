@@ -64,6 +64,30 @@ function main() {
       }
     }
 
+    if (mod.entry.targets !== undefined) {
+      if (!Array.isArray(mod.entry.targets) || mod.entry.targets.length === 0) {
+        errors.push(`Mod '${id}' 'targets' in mods.json must be a non-empty array when declared.`);
+      } else {
+        const seenPlatforms = new Set();
+        for (const target of mod.entry.targets) {
+          if (
+            !target ||
+            typeof target.platform !== "string" ||
+            target.platform.trim().length === 0 ||
+            typeof target.runner !== "string" ||
+            target.runner.trim().length === 0
+          ) {
+            errors.push(`Mod '${id}' contains an invalid 'targets' entry; each target requires non-empty 'platform' and 'runner'.`);
+            continue;
+          }
+          if (seenPlatforms.has(target.platform)) {
+            errors.push(`Mod '${id}' declares duplicate platform '${target.platform}' in 'targets'.`);
+          }
+          seenPlatforms.add(target.platform);
+        }
+      }
+    }
+
     const labels = Array.isArray(mod.entry.labels) ? mod.entry.labels : [];
     const isUnderCommunityDir = mod.projectRel.startsWith("mods/community/");
     const hasCommunityLabel = labels.includes("community");

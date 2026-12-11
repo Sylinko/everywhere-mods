@@ -11,6 +11,7 @@ function parseArgs(argv) {
     host: null,
     output: "dist",
     configuration: "Release",
+    platform: null,
     category: null,
     labels: [],
     keywords: [],
@@ -30,6 +31,9 @@ function parseArgs(argv) {
         break;
       case "--configuration":
         options.configuration = argv[++i];
+        break;
+      case "--platform":
+        options.platform = argv[++i] || null;
         break;
       case "--category":
         options.category = argv[++i] || null;
@@ -63,13 +67,14 @@ function sha256Hex(filePath) {
   return hash.digest("hex");
 }
 
-function findPackageZip(projectDir, configuration, modId, version) {
+function findPackageZip(projectDir, configuration, modId, version, platform) {
   const expectedFileName = `${modId}-${version}.zip`;
   const binRoot = path.join(projectDir, "bin", configuration);
   if (!fs.existsSync(binRoot)) {
     throw new Error(`Build output directory not found: ${binRoot}`);
   }
 
+  const matches = [];
   const stack = [binRoot];
   while (stack.length > 0) {
     const current = stack.pop();
@@ -78,12 +83,26 @@ function findPackageZip(projectDir, configuration, modId, version) {
       if (entry.isDirectory()) {
         stack.push(fullPath);
       } else if (entry.isFile() && entry.name === expectedFileName) {
-        return fullPath;
+        matches.push(fullPath);
       }
     }
   }
 
-  throw new Error(`Could not locate packed archive '${expectedFileName}' under '${binRoot}'.`);
+  if (matches.length === 0) {
+    throw new Error(`Could not locate packed archive '${expectedFileName}' under '${binRoot}'.`);
+  }
+
+  if (platform) {
+    const normalizedMatches = matches.filter((candidate) => {
+      const posix = candidate.replace(/\\/g, "/");
+      return posix.includes(`/${platform}/`);
+    });
+    if (normalizedMatches.length > 0) {
+      return normalizedMatches[0];
+    }
+  }
+
+  return matches[0];
 }
 
 function main() {
@@ -122,6 +141,10 @@ function main() {
     options.configuration,
     "-t:EverywherePack",
   ];
+  if (options.platform) {
+    buildArgs.push(`-p:RuntimeIdentifier=${options.platform}`);
+    buildArgs.push(`-p:EverywhereModPlatform=${options.platform}`);
+  }
   if (options.host) {
     const hostPath = path.resolve(options.host);
     if (!fs.existsSync(path.join(hostPath, "mod-host.json"))) {
@@ -132,10 +155,34 @@ function main() {
 
   execFileSync("dotnet", buildArgs, { stdio: "inherit" });
 
-  const packagePath = findPackageZip(projectDir, options.configuration, modId, version);
+  const packagePath = findPackageZip(projectDir, options.configuration, modId, version, options.platform);
   const sha256 = sha256Hex(packagePath);
-  const archiveName = path.basename(packagePath);
 
+  if (options.platform) {
+    const variantDir = path.join(outputDir, "variants", modId);
+    fs.mkdirSync(variantDir, { recursive: true });
+    const variantArchiveName = `${modId}-${version}-${options.platform}.zip`;
+    const stagedZipPath = path.join(variantDir, variantArchiveName);
+    fs.copyFileSync(packagePath, stagedZipPath);
+
+    const metadata = {
+      id: modId,
+      version,
+      platform: options.platform,
+      archiveName: variantArchiveName,
+      sha256,
+      category: category || undefined,
+      labels: options.labels.length > 0 ? options.labels : undefined,
+      keywords: options.keywords.length > 0 ? options.keywords : undefined,
+    };
+
+    const metadataPath = path.join(variantDir, `${modId}-${options.platform}.json`);
+    fs.writeFileSync(metadataPath, `${JSON.stringify(metadata, null, 2)}\n`, "utf8");
+    console.log(`Packed variant ${variantArchiveName} (sha256: ${sha256}) -> ${metadataPath}`);
+    return;
+  }
+
+  const archiveName = path.basename(packagePath);
   fs.mkdirSync(outputDir, { recursive: true });
   const stagedZipPath = path.join(outputDir, archiveName);
   fs.copyFileSync(packagePath, stagedZipPath);
