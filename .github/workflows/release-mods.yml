@@ -115,10 +115,16 @@ jobs:
         with:
           global-json-file: global.json
 
+      - name: Select Xcode 27.2
+        if: runner.os == 'macOS'
+        uses: maxim-lobanov/setup-xcode@v1
+        with:
+          xcode-version: '27.2'
+
       - name: Install macOS workload
         if: runner.os == 'macOS'
         shell: bash
-        run: dotnet workload install macos
+        run: dotnet workload install macos --version 11.0.101
 
       - name: Restore solution dependencies
         shell: bash
