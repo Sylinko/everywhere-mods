@@ -1,0 +1,7 @@
+<Project>
+  <PropertyGroup>
+    <!-- Point to an installed Everywhere folder or a local Everywhere.Core.csproj checkout. -->
+    <!-- <EverywhereHost>C:/Program Files/Everywhere</EverywhereHost> -->
+    <!-- <EverywhereHost>../../../../Everywhere/src/Everywhere.Core/Everywhere.Core.csproj</EverywhereHost> -->
+  </PropertyGroup>
+</Project>

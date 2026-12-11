@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="speechTile" x1="10" y1="4" x2="54" y2="60" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F06444"/>
+      <stop offset="100%" stop-color="#D94327"/>
+    </linearGradient>
+    <linearGradient id="micBody" x1="32" y1="13" x2="32" y2="38" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#FFEFE9"/>
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="60" height="60" rx="15" fill="url(#speechTile)"/>
+  <rect x="3" y="3" width="58" height="58" rx="14" stroke="#FFFFFF" stroke-opacity="0.18" stroke-width="2"/>
+  <rect x="25.5" y="13.5" width="13" height="24" rx="6.5" fill="url(#micBody)"/>
+  <path d="M19.5 30.5C19.5 37.4036 25.0964 43 32 43C38.9036 43 44.5 37.4036 44.5 30.5" stroke="#FFFDF9" stroke-width="3.6" stroke-linecap="round"/>
+  <path d="M32 43V49.5M24.5 49.5H39.5" stroke="#FFFDF9" stroke-width="3.6" stroke-linecap="round"/>
+  <path d="M13 26.5V34.5" stroke="#FFFDF9" stroke-opacity="0.72" stroke-width="3.2" stroke-linecap="round"/>
+  <path d="M51 26.5V34.5" stroke="#FFFDF9" stroke-opacity="0.72" stroke-width="3.2" stroke-linecap="round"/>
+</svg>

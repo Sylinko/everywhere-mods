@@ -1,0 +1,42 @@
+<UserControl
+  x:Class="Everywhere.Mods.Speech.Views.SpeechRecognitionButton"
+  xmlns="https://github.com/avaloniaui"
+  xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+  xmlns:local="clr-namespace:Everywhere.Mods.Speech.Views"
+  xmlns:shadui="clr-namespace:ShadUI;assembly=ShadUI"
+  xmlns:tabler="clr-namespace:Tabler.Avalonia;assembly=Tabler.Avalonia"
+  xmlns:views="clr-namespace:Everywhere.Views;assembly=Everywhere.Core"
+  x:Name="Self">
+  <Button
+    x:Name="PART_Button" Classes="Ghost Rounded"
+    VerticalAlignment="Center" Focusable="False"
+    Command="{Binding #Self.Command}">
+    <ToolTip.Tip>
+      <StackPanel Orientation="Horizontal" Spacing="6">
+        <TextBlock
+          VerticalAlignment="Center"
+          Text="{Binding #Self.StatusToolTipKey^, FallbackValue={x:Null}}"/>
+        <views:KeyboardShortcutPresenter
+          Classes="Compact" Padding="2,0"
+          VerticalAlignment="Center"
+          IsVisible="{Binding #Self.Shortcut.IsValid}"
+          Shortcut="{Binding #Self.Shortcut}"/>
+      </StackPanel>
+    </ToolTip.Tip>
+
+    <Panel>
+      <tabler:TablerIcon
+        x:Name="PART_MicIcon"
+        Foreground="{DynamicResource PrimaryColor}"
+        Kind="Microphone"
+        Size="18"/>
+      <shadui:Loading
+        x:Name="PART_Loading" Width="18"
+        Height="18" IsVisible="False"/>
+      <local:RecordingWaveform
+        x:Name="PART_Waveform" Width="22"
+        Height="20" IsVisible="False"
+        AudioLevel="{Binding #Self.AudioLevel}"/>
+    </Panel>
+  </Button>
+</UserControl>

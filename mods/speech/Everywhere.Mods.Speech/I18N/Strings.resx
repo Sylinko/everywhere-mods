@@ -1,0 +1,215 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <data name="SpeechMod_Name" xml:space="preserve">
+    <value>Speech Recognition</value>
+  </data>
+  <data name="SpeechSettingsCategory_Title" xml:space="preserve">
+    <value>Speech Recognition</value>
+  </data>
+  <data name="SpeechSettingsCategory_Description" xml:space="preserve">
+    <value>Configure speech recognition engines, microphone capture, and voice input shortcuts.</value>
+  </data>
+  <data name="SpeechSettings_Group_AudioAndInput" xml:space="preserve">
+    <value>Audio &amp; input</value>
+  </data>
+  <data name="SpeechSettings_Group_Engine" xml:space="preserve">
+    <value>Speech Engine</value>
+  </data>
+  <data name="SpeechSettings_Group_EngineOptions" xml:space="preserve">
+    <value>Engine Options</value>
+  </data>
+  <data name="SpeechSettings_ActivationMode_Header" xml:space="preserve">
+    <value>Shortcut activation mode</value>
+  </data>
+  <data name="SpeechSettings_ActivationMode_Description" xml:space="preserve">
+    <value>Choose whether the shortcut toggles recording, records while held, or supports both.</value>
+  </data>
+  <data name="SpeechRecognitionActivationMode_Toggle" xml:space="preserve">
+    <value>Press to toggle</value>
+  </data>
+  <data name="SpeechRecognitionActivationMode_Hold" xml:space="preserve">
+    <value>Hold to speak</value>
+  </data>
+  <data name="SpeechRecognitionActivationMode_Both" xml:space="preserve">
+    <value>Tap to toggle, hold to speak</value>
+  </data>
+  <data name="SpeechSettings_ChatShortcut_Header" xml:space="preserve">
+    <value>Chat input shortcut</value>
+  </data>
+  <data name="SpeechSettings_ChatShortcut_Description" xml:space="preserve">
+    <value>Keyboard shortcut inside Chat Window to trigger voice input.</value>
+  </data>
+  <data name="SpeechSettings_ToolbarShortcut_Header" xml:space="preserve">
+    <value>Selection toolbar shortcut</value>
+  </data>
+  <data name="SpeechSettings_ToolbarShortcut_Description" xml:space="preserve">
+    <value>Keyboard shortcut in the selection toolbar to switch to chat input and start voice recognition.</value>
+  </data>
+  <data name="SpeechSettings_Microphone_Header" xml:space="preserve">
+    <value>Microphone</value>
+  </data>
+  <data name="SpeechSettings_Microphone_Description" xml:space="preserve">
+    <value>Select the audio capture device used by streaming and batch speech engines.</value>
+  </data>
+  <data name="SpeechSettings_ShouldAutoSend_Header" xml:space="preserve">
+    <value>Auto-send after dictation</value>
+  </data>
+  <data name="SpeechSettings_ShouldAutoSend_Description" xml:space="preserve">
+    <value>Automatically submit the chat message when voice dictation finishes cleanly.</value>
+  </data>
+  <data name="SpeechSettings_ActiveEngine_Header" xml:space="preserve">
+    <value>Active engine</value>
+  </data>
+  <data name="SpeechSettings_ActiveEngine_Description" xml:space="preserve">
+    <value>Choose which speech recognition engine handles dictation.</value>
+  </data>
+  <data name="SpeechSettings_ModSettingsLink_Header" xml:space="preserve">
+    <value>Speech Recognition Settings</value>
+  </data>
+  <data name="SpeechSettings_ModSettingsLink_Description" xml:space="preserve">
+    <value>Configure microphone, shortcuts, and installed speech engines on the dedicated settings page.</value>
+  </data>
+  <data name="SpeechSettings_ModSettingsLink_Button" xml:space="preserve">
+    <value>Open Settings</value>
+  </data>
+  <data name="SpeechRecognitionButton_Start_ToolTip" xml:space="preserve">
+    <value>Start voice input</value>
+  </data>
+  <data name="SpeechRecognitionButton_Stop_ToolTip" xml:space="preserve">
+    <value>Stop voice input</value>
+  </data>
+  <data name="SpeechRecognitionButton_Transcribing_ToolTip" xml:space="preserve">
+    <value>Transcribing speech...</value>
+  </data>
+  <data name="SpeechRecognitionButton_Toolbar_ToolTip" xml:space="preserve">
+    <value>Ask by voice</value>
+  </data>
+  <data name="MicrophoneSelector_SystemDefault" xml:space="preserve">
+    <value>System default microphone</value>
+  </data>
+  <data name="MicrophoneSelector_Refresh_ToolTip" xml:space="preserve">
+    <value>Refresh microphone devices</value>
+  </data>
+  <data name="MicrophoneSelector_Test_Start" xml:space="preserve">
+    <value>Test</value>
+  </data>
+  <data name="MicrophoneSelector_Test_Stop" xml:space="preserve">
+    <value>Stop</value>
+  </data>
+  <data name="MicrophoneSelector_NoDevices" xml:space="preserve">
+    <value>No capture devices detected</value>
+  </data>
+  <data name="MicrophoneSelector_SystemManagedNotice" xml:space="preserve">
+    <value>This engine uses the system default microphone configured in Windows.</value>
+  </data>
+  <data name="MicrophoneSelector_OpenSoundSettings" xml:space="preserve">
+    <value>Sound settings</value>
+  </data>
+  <data name="MicrophoneSelector_Test_Hint" xml:space="preserve">
+    <value>Speak into your microphone to check the input level.</value>
+  </data>
+  <data name="WinRTSpeechSettings_Group" xml:space="preserve">
+    <value>Windows Speech</value>
+  </data>
+  <data name="AppleSpeechSettings_Group" xml:space="preserve">
+    <value>Apple Speech</value>
+  </data>
+  <data name="NativeSpeechSettings_Language_Header" xml:space="preserve">
+    <value>Recognition language</value>
+  </data>
+  <data name="NativeSpeechSettings_Language_Description" xml:space="preserve">
+    <value>Speech language pack used by the operating system recognizer.</value>
+  </data>
+  <data name="NativeSpeechSettings_Language_FollowSystem" xml:space="preserve">
+    <value>Follow system</value>
+  </data>
+  <data name="NativeSpeechSettings_OpenSystemSettings" xml:space="preserve">
+    <value>System speech settings</value>
+  </data>
+  <data name="SpeechEngineSelector_NoEngines" xml:space="preserve">
+    <value>No speech recognition engines are registered.</value>
+  </data>
+  <data name="SpeechEngineSelector_NotSupported" xml:space="preserve">
+    <value>This engine is not supported in the current environment.</value>
+  </data>
+  <data name="SpeechEngineSelector_Capability_SystemNative" xml:space="preserve">
+    <value>System Native</value>
+  </data>
+  <data name="SpeechEngineSelector_Capability_Offline" xml:space="preserve">
+    <value>Offline</value>
+  </data>
+  <data name="SpeechEngineSelector_Capability_Streaming" xml:space="preserve">
+    <value>Streaming</value>
+  </data>
+  <data name="SpeechEngineSelector_Capability_Batch" xml:space="preserve">
+    <value>Batch</value>
+  </data>
+  <data name="SpeechEngineSelector_Capability_Cloud" xml:space="preserve">
+    <value>Cloud</value>
+  </data>
+  <data name="SpeechNotReadyDialog_Title" xml:space="preserve">
+    <value>Speech engine is not ready</value>
+  </data>
+  <data name="SpeechNotReadyDialog_OpenSettings" xml:space="preserve">
+    <value>Open Settings</value>
+  </data>
+  <data name="SpeechNotReadyDialog_Cancel" xml:space="preserve">
+    <value>Cancel</value>
+  </data>
+  <data name="SpeechRecognition_Error_NoEngine" xml:space="preserve">
+    <value>No speech recognition engine is available. Please select or install an engine in Speech Recognition settings.</value>
+  </data>
+  <data name="SpeechRecognition_Error_Failed" xml:space="preserve">
+    <value>Speech recognition failed: {0}</value>
+  </data>
+  <data name="WinRTSpeechRecognitionEngine_Name" xml:space="preserve">
+    <value>Windows Speech Recognition</value>
+  </data>
+  <data name="WinRTSpeechRecognitionEngine_Description" xml:space="preserve">
+    <value>Built-in Windows speech recognition service. Requires Online Speech Recognition privacy policy and system language packs.</value>
+  </data>
+  <data name="WinRTSpeechRecognitionEngine_Notification_NoMicrophone" xml:space="preserve">
+    <value>No microphone was detected on this system.</value>
+  </data>
+  <data name="WinRTSpeechRecognitionEngine_Notification_OpenSettings" xml:space="preserve">
+    <value>Open Windows Settings</value>
+  </data>
+  <data name="WinRTSpeechRecognitionEngine_Notification_NoSupportedLanguages" xml:space="preserve">
+    <value>No Windows speech recognition languages are installed. Install a speech language pack in Windows Settings.</value>
+  </data>
+  <data name="WinRTSpeechRecognitionEngine_Notification_UnsupportedLanguage" xml:space="preserve">
+    <value>Language '{0}' is not installed for Windows speech recognition.</value>
+  </data>
+  <data name="WinRTSpeechRecognitionEngine_Notification_ConstraintCompilationFailed" xml:space="preserve">
+    <value>Failed to initialize Windows speech recognition grammar ({0}).</value>
+  </data>
+  <data name="WinRTSpeechRecognitionEngine_Notification_EnableSpeechPrivacyPolicy" xml:space="preserve">
+    <value>Please enable "Online speech recognition" in Windows Privacy Settings to use Windows speech recognition.</value>
+  </data>
+  <data name="WinRTSpeechRecognitionEngine_Notification_CheckSpeechPrivacyPolicy" xml:space="preserve">
+    <value>Windows Speech Recognition requires "Online speech recognition" to be enabled in Windows Privacy Settings.</value>
+  </data>
+  <data name="WinRTSpeechRecognitionEngine_Notification_MicrophoneUnavailable" xml:space="preserve">
+    <value>Windows microphone access is disabled or unavailable.</value>
+  </data>
+  <data name="WinRTSpeechRecognitionEngine_Notification_TopicLanguageNotSupported" xml:space="preserve">
+    <value>The selected Windows dictation language is not supported.</value>
+  </data>
+  <data name="WinRTSpeechRecognitionEngine_Notification_NetworkFailure" xml:space="preserve">
+    <value>Windows speech recognition encountered a network error.</value>
+  </data>
+  <data name="AppleSpeechRecognitionEngine_Name" xml:space="preserve">
+    <value>Apple Speech Recognition</value>
+  </data>
+  <data name="AppleSpeechRecognitionEngine_Description" xml:space="preserve">
+    <value>Built-in macOS Speech framework with live streaming transcription and device-level microphone capture.</value>
+  </data>
+  <data name="AppleSpeechRecognitionEngine_Notification_Unavailable" xml:space="preserve">
+    <value>Apple speech recognition is unavailable for the current locale or hardware.</value>
+  </data>
+  <data name="AppleSpeechRecognitionEngine_Notification_PermissionDenied" xml:space="preserve">
+    <value>Speech recognition or microphone permission was denied in System Settings.</value>
+  </data>
+</root>

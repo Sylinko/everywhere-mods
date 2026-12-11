@@ -1,0 +1,10 @@
+<UserControl
+  x:Class="Everywhere.Mods.Speech.Views.ModSettingsLinkControl"
+  xmlns="https://github.com/avaloniaui"
+  xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+  xmlns:i18n="clr-namespace:Everywhere.Mods.Speech.I18N">
+  <Button
+    Classes="Secondary"
+    Click="HandleOpenSettingsClick"
+    Content="{I18N {x:Static i18n:LocaleKey.SpeechSettings_ModSettingsLink_Button}}"/>
+</UserControl>

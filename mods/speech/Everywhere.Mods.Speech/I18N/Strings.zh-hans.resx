@@ -1,0 +1,215 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <data name="SpeechMod_Name" xml:space="preserve">
+    <value>语音识别</value>
+  </data>
+  <data name="SpeechSettingsCategory_Title" xml:space="preserve">
+    <value>语音识别</value>
+  </data>
+  <data name="SpeechSettingsCategory_Description" xml:space="preserve">
+    <value>配置语音识别引擎、麦克风采集与语音输入快捷键。</value>
+  </data>
+  <data name="SpeechSettings_Group_AudioAndInput" xml:space="preserve">
+    <value>音频与交互</value>
+  </data>
+  <data name="SpeechSettings_Group_Engine" xml:space="preserve">
+    <value>识别引擎</value>
+  </data>
+  <data name="SpeechSettings_Group_EngineOptions" xml:space="preserve">
+    <value>引擎选项</value>
+  </data>
+  <data name="SpeechSettings_ActivationMode_Header" xml:space="preserve">
+    <value>快捷键触发方式</value>
+  </data>
+  <data name="SpeechSettings_ActivationMode_Description" xml:space="preserve">
+    <value>选择快捷键是按一下切换开关、按住说话，还是同时支持两种方式。</value>
+  </data>
+  <data name="SpeechRecognitionActivationMode_Toggle" xml:space="preserve">
+    <value>按键切换</value>
+  </data>
+  <data name="SpeechRecognitionActivationMode_Hold" xml:space="preserve">
+    <value>按住说话</value>
+  </data>
+  <data name="SpeechRecognitionActivationMode_Both" xml:space="preserve">
+    <value>短按切换 / 长按说话</value>
+  </data>
+  <data name="SpeechSettings_ChatShortcut_Header" xml:space="preserve">
+    <value>聊天窗口快捷键</value>
+  </data>
+  <data name="SpeechSettings_ChatShortcut_Description" xml:space="preserve">
+    <value>在聊天窗口内触发语音输入的快捷键。</value>
+  </data>
+  <data name="SpeechSettings_ToolbarShortcut_Header" xml:space="preserve">
+    <value>划词工具栏快捷键</value>
+  </data>
+  <data name="SpeechSettings_ToolbarShortcut_Description" xml:space="preserve">
+    <value>在划词工具栏中切换至输入框并启动语音识别的快捷键。</value>
+  </data>
+  <data name="SpeechSettings_Microphone_Header" xml:space="preserve">
+    <value>麦克风</value>
+  </data>
+  <data name="SpeechSettings_Microphone_Description" xml:space="preserve">
+    <value>选择供流式与离线语音识别引擎使用的音频输入设备。</value>
+  </data>
+  <data name="SpeechSettings_ShouldAutoSend_Header" xml:space="preserve">
+    <value>识别完成后自动发送</value>
+  </data>
+  <data name="SpeechSettings_ShouldAutoSend_Description" xml:space="preserve">
+    <value>语音听写正常完成后自动提交当前聊天消息。</value>
+  </data>
+  <data name="SpeechSettings_ActiveEngine_Header" xml:space="preserve">
+    <value>当前引擎</value>
+  </data>
+  <data name="SpeechSettings_ActiveEngine_Description" xml:space="preserve">
+    <value>选择负责语音听写与转写的识别引擎。</value>
+  </data>
+  <data name="SpeechSettings_ModSettingsLink_Header" xml:space="preserve">
+    <value>语音识别设置</value>
+  </data>
+  <data name="SpeechSettings_ModSettingsLink_Description" xml:space="preserve">
+    <value>前往独立的“语音识别”设置页配置麦克风、快捷键与语音引擎。</value>
+  </data>
+  <data name="SpeechSettings_ModSettingsLink_Button" xml:space="preserve">
+    <value>打开设置页</value>
+  </data>
+  <data name="SpeechRecognitionButton_Start_ToolTip" xml:space="preserve">
+    <value>开始语音输入</value>
+  </data>
+  <data name="SpeechRecognitionButton_Stop_ToolTip" xml:space="preserve">
+    <value>停止语音输入</value>
+  </data>
+  <data name="SpeechRecognitionButton_Transcribing_ToolTip" xml:space="preserve">
+    <value>正在转写语音…</value>
+  </data>
+  <data name="SpeechRecognitionButton_Toolbar_ToolTip" xml:space="preserve">
+    <value>语音提问</value>
+  </data>
+  <data name="MicrophoneSelector_SystemDefault" xml:space="preserve">
+    <value>系统默认麦克风</value>
+  </data>
+  <data name="MicrophoneSelector_Refresh_ToolTip" xml:space="preserve">
+    <value>刷新麦克风列表</value>
+  </data>
+  <data name="MicrophoneSelector_Test_Start" xml:space="preserve">
+    <value>测试</value>
+  </data>
+  <data name="MicrophoneSelector_Test_Stop" xml:space="preserve">
+    <value>停止</value>
+  </data>
+  <data name="MicrophoneSelector_NoDevices" xml:space="preserve">
+    <value>未检测到音频输入设备</value>
+  </data>
+  <data name="MicrophoneSelector_SystemManagedNotice" xml:space="preserve">
+    <value>当前引擎由系统托管录音，使用 Windows 默认麦克风。</value>
+  </data>
+  <data name="MicrophoneSelector_OpenSoundSettings" xml:space="preserve">
+    <value>声音设置</value>
+  </data>
+  <data name="MicrophoneSelector_Test_Hint" xml:space="preserve">
+    <value>对着麦克风说话以检测输入电平。</value>
+  </data>
+  <data name="WinRTSpeechSettings_Group" xml:space="preserve">
+    <value>Windows 系统语音</value>
+  </data>
+  <data name="AppleSpeechSettings_Group" xml:space="preserve">
+    <value>Apple 系统语音</value>
+  </data>
+  <data name="NativeSpeechSettings_Language_Header" xml:space="preserve">
+    <value>识别语言</value>
+  </data>
+  <data name="NativeSpeechSettings_Language_Description" xml:space="preserve">
+    <value>系统原生语音识别引擎所使用的语音语言包。</value>
+  </data>
+  <data name="NativeSpeechSettings_Language_FollowSystem" xml:space="preserve">
+    <value>跟随系统</value>
+  </data>
+  <data name="NativeSpeechSettings_OpenSystemSettings" xml:space="preserve">
+    <value>系统语音设置</value>
+  </data>
+  <data name="SpeechEngineSelector_NoEngines" xml:space="preserve">
+    <value>尚未注册任何语音识别引擎。</value>
+  </data>
+  <data name="SpeechEngineSelector_NotSupported" xml:space="preserve">
+    <value>当前环境不支持此语音识别引擎。</value>
+  </data>
+  <data name="SpeechEngineSelector_Capability_SystemNative" xml:space="preserve">
+    <value>系统原生</value>
+  </data>
+  <data name="SpeechEngineSelector_Capability_Offline" xml:space="preserve">
+    <value>离线</value>
+  </data>
+  <data name="SpeechEngineSelector_Capability_Streaming" xml:space="preserve">
+    <value>流式</value>
+  </data>
+  <data name="SpeechEngineSelector_Capability_Batch" xml:space="preserve">
+    <value>离线整段</value>
+  </data>
+  <data name="SpeechEngineSelector_Capability_Cloud" xml:space="preserve">
+    <value>云端</value>
+  </data>
+  <data name="SpeechNotReadyDialog_Title" xml:space="preserve">
+    <value>语音引擎尚未就绪</value>
+  </data>
+  <data name="SpeechNotReadyDialog_OpenSettings" xml:space="preserve">
+    <value>打开设置</value>
+  </data>
+  <data name="SpeechNotReadyDialog_Cancel" xml:space="preserve">
+    <value>取消</value>
+  </data>
+  <data name="SpeechRecognition_Error_NoEngine" xml:space="preserve">
+    <value>当前没有可用的语音识别引擎，请在“语音识别”设置中选择或安装引擎。</value>
+  </data>
+  <data name="SpeechRecognition_Error_Failed" xml:space="preserve">
+    <value>语音识别失败：{0}</value>
+  </data>
+  <data name="WinRTSpeechRecognitionEngine_Name" xml:space="preserve">
+    <value>Windows 语音识别</value>
+  </data>
+  <data name="WinRTSpeechRecognitionEngine_Description" xml:space="preserve">
+    <value>使用 Windows 内置语音识别服务，需要开启系统“在线语音识别”隐私权限并安装对应语音包。</value>
+  </data>
+  <data name="WinRTSpeechRecognitionEngine_Notification_NoMicrophone" xml:space="preserve">
+    <value>未在系统中检测到可用麦克风。</value>
+  </data>
+  <data name="WinRTSpeechRecognitionEngine_Notification_OpenSettings" xml:space="preserve">
+    <value>打开系统设置</value>
+  </data>
+  <data name="WinRTSpeechRecognitionEngine_Notification_NoSupportedLanguages" xml:space="preserve">
+    <value>未检测到已安装的 Windows 语音识别语言包，请在 Windows 设置中添加。</value>
+  </data>
+  <data name="WinRTSpeechRecognitionEngine_Notification_UnsupportedLanguage" xml:space="preserve">
+    <value>Windows 语音识别未安装语言 “{0}”。</value>
+  </data>
+  <data name="WinRTSpeechRecognitionEngine_Notification_ConstraintCompilationFailed" xml:space="preserve">
+    <value>初始化 Windows 语音识别语法失败（{0}）。</value>
+  </data>
+  <data name="WinRTSpeechRecognitionEngine_Notification_EnableSpeechPrivacyPolicy" xml:space="preserve">
+    <value>请在 Windows 隐私设置中开启“在线语音识别”以使用 Windows 语音识别。</value>
+  </data>
+  <data name="WinRTSpeechRecognitionEngine_Notification_CheckSpeechPrivacyPolicy" xml:space="preserve">
+    <value>使用 Windows 语音识别需要在 Windows 隐私设置中允许“在线语音识别”。</value>
+  </data>
+  <data name="WinRTSpeechRecognitionEngine_Notification_MicrophoneUnavailable" xml:space="preserve">
+    <value>Windows 麦克风权限被禁用或当前不可用。</value>
+  </data>
+  <data name="WinRTSpeechRecognitionEngine_Notification_TopicLanguageNotSupported" xml:space="preserve">
+    <value>当前所选语言不支持 Windows 听写主题。</value>
+  </data>
+  <data name="WinRTSpeechRecognitionEngine_Notification_NetworkFailure" xml:space="preserve">
+    <value>Windows 语音识别发生网络错误。</value>
+  </data>
+  <data name="AppleSpeechRecognitionEngine_Name" xml:space="preserve">
+    <value>Apple 语音识别</value>
+  </data>
+  <data name="AppleSpeechRecognitionEngine_Description" xml:space="preserve">
+    <value>macOS 原生 Speech 框架识别引擎，支持流式转写与统一麦克风采集。</value>
+  </data>
+  <data name="AppleSpeechRecognitionEngine_Notification_Unavailable" xml:space="preserve">
+    <value>当前语言区域或硬件不支持 Apple 语音识别。</value>
+  </data>
+  <data name="AppleSpeechRecognitionEngine_Notification_PermissionDenied" xml:space="preserve">
+    <value>系统设置中未授予语音识别或麦克风权限。</value>
+  </data>
+</root>

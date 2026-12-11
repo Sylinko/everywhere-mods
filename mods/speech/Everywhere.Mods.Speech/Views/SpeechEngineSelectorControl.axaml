@@ -1,0 +1,108 @@
+<UserControl
+  x:Class="Everywhere.Mods.Speech.Views.SpeechEngineSelectorControl"
+  xmlns="https://github.com/avaloniaui"
+  xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+  xmlns:i18n="clr-namespace:Everywhere.Mods.Speech.I18N"
+  xmlns:local="clr-namespace:Everywhere.Mods.Speech.Views"
+  xmlns:notification="clr-namespace:Everywhere.Common.Notification;assembly=Everywhere.Abstractions"
+  xmlns:shadui="clr-namespace:ShadUI;assembly=ShadUI"
+  x:Name="Self" x:DataType="local:SpeechEngineSelectorControl">
+  <StackPanel Spacing="10">
+    <ComboBox
+      x:Name="EngineComboBox" MinWidth="260"
+      MinHeight="34" HorizontalAlignment="Stretch"
+      SelectionChanged="HandleSelectionChanged">
+      <ComboBox.ItemTemplate>
+        <DataTemplate x:DataType="local:EngineOption">
+          <DockPanel HorizontalSpacing="8" LastChildFill="True">
+            <ItemsControl
+              DockPanel.Dock="Right"
+              ItemsSource="{Binding Badges}">
+              <ItemsControl.ItemsPanel>
+                <ItemsPanelTemplate>
+                  <StackPanel Orientation="Horizontal" Spacing="4"/>
+                </ItemsPanelTemplate>
+              </ItemsControl.ItemsPanel>
+              <ItemsControl.ItemTemplate>
+                <DataTemplate x:DataType="local:CapabilityBadge">
+                  <Border
+                    Padding="7,2" VerticalAlignment="Center"
+                    Background="{DynamicResource SecondaryColor}"
+                    BorderBrush="{DynamicResource BorderColor}"
+                    BorderThickness="1"
+                    CornerRadius="{DynamicResource FullCornerRadius}">
+                    <TextBlock
+                      Classes="Muted" FontSize="11"
+                      Text="{Binding BadgeKey^, FallbackValue={x:Null}}"/>
+                  </Border>
+                </DataTemplate>
+              </ItemsControl.ItemTemplate>
+            </ItemsControl>
+
+            <TextBlock
+              VerticalAlignment="Center"
+              Text="{Binding NameKey^, FallbackValue={x:Null}}"
+              TextTrimming="CharacterEllipsis"/>
+          </DockPanel>
+        </DataTemplate>
+      </ComboBox.ItemTemplate>
+    </ComboBox>
+
+    <TextBlock
+      x:Name="EmptyStateTextBlock" Classes="Muted"
+      IsVisible="False"
+      Text="{I18N {x:Static i18n:LocaleKey.SpeechEngineSelector_NoEngines}}"
+      TextWrapping="Wrap"/>
+
+    <TextBlock
+      x:Name="EngineDescriptionTextBlock" Classes="Muted Caption"
+      IsVisible="False"
+      TextWrapping="Wrap"/>
+
+    <shadui:Toast
+      x:Name="UnsupportedToast"
+      Margin="0" Padding="12,8"
+      HorizontalAlignment="Stretch" CanDismiss="False"
+      CanDismissByClicking="False" IsVisible="False"
+      Notification="Warning">
+      <TextBlock
+        Text="{I18N {x:Static i18n:LocaleKey.SpeechEngineSelector_NotSupported}}"
+        TextWrapping="Wrap"/>
+    </shadui:Toast>
+
+    <ItemsControl
+      x:Name="NotificationsItemsControl"
+      IsVisible="False">
+      <ItemsControl.ItemsPanel>
+        <ItemsPanelTemplate>
+          <StackPanel Orientation="Vertical" Spacing="6"/>
+        </ItemsPanelTemplate>
+      </ItemsControl.ItemsPanel>
+      <ItemsControl.ItemTemplate>
+        <DataTemplate x:DataType="notification:DynamicNotification">
+          <shadui:Toast
+            Margin="0" Padding="12,8"
+            HorizontalAlignment="Stretch"
+            CanDismiss="{Binding CanDismiss, Mode=OneTime}"
+            CanDismissByClicking="False"
+            Command="{Binding DismissCommand, Mode=OneTime}"
+            DismissCommandParameter="{Binding Mode=OneTime}"
+            Notification="{Binding Type, Converter={x:Static shadui:NotificationTypeToNotificationConverter.Shared}}">
+            <DockPanel HorizontalSpacing="8" LastChildFill="True">
+              <Button
+                Classes="Secondary Compact"
+                DockPanel.Dock="Right" VerticalAlignment="Center"
+                Command="{Binding ActionCommand, Mode=OneTime}"
+                Content="{Binding ActionButtonContentKey^, FallbackValue={x:Null}}"
+                IsVisible="{Binding ActionCommand, Converter={x:Static ObjectConverters.IsNotNull}}"/>
+              <TextBlock
+                VerticalAlignment="Center"
+                Text="{Binding ContentKey^, FallbackValue={x:Null}}"
+                TextWrapping="Wrap"/>
+            </DockPanel>
+          </shadui:Toast>
+        </DataTemplate>
+      </ItemsControl.ItemTemplate>
+    </ItemsControl>
+  </StackPanel>
+</UserControl>

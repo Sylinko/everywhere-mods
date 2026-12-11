@@ -1,0 +1,53 @@
+<Project>
+
+  <Import Project="../../../Everywhere/src/Everywhere.Modding.Sdk/Sdk/Sdk.props"/>
+
+  <PropertyGroup>
+    <TargetFramework Condition="'$(IsWindows)' == 'true'">net11.0-windows10.0.19041.0</TargetFramework>
+    <TargetFramework Condition="'$(IsMacOS)' == 'true'">net11.0-macos</TargetFramework>
+    <TargetFramework Condition="'$(TargetFramework)' == ''">net11.0</TargetFramework>
+    <TargetFrameworkPrefix>net11.0</TargetFrameworkPrefix>
+
+    <DefineConstants Condition="'$(IsWindows)' == 'true'">$(DefineConstants);WINDOWS</DefineConstants>
+    <DefineConstants Condition="'$(IsMacOS)' == 'true'">$(DefineConstants);MACOS</DefineConstants>
+    <DefineConstants Condition="'$(IsLinux)' == 'true'">$(DefineConstants);LINUX</DefineConstants>
+
+    <EverywhereModRole>Test</EverywhereModRole>
+    <RootNamespace>Everywhere.Mods.Speech.Tests</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <EverywhereTestedModProject Include="../Everywhere.Mods.Speech/Everywhere.Mods.Speech.csproj"/>
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk"/>
+    <PackageReference Include="NSubstitute"/>
+    <PackageReference Include="NUnit"/>
+    <PackageReference Include="NUnit.Analyzers">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
+    <PackageReference Include="NUnit3TestAdapter"/>
+    <PackageReference Include="SkiaSharp.NativeAssets.Linux" Condition="'$(IsLinux)' == 'true'"/>
+  </ItemGroup>
+
+  <ItemGroup>
+    <Using Include="NUnit.Framework"/>
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference
+      Include="$(EverywhereRepoRoot)src/Everywhere.Modding.Sdk/Everywhere.Modding.Sdk.csproj"
+      ReferenceOutputAssembly="false"
+      Private="false"
+      ExcludeAssets="all"
+      GlobalPropertiesToRemove="$(_EverywhereHostPropertiesToRemove);TargetFramework"/>
+    <ProjectReference
+      Include="$(EverywhereRepoRoot)src/Everywhere.Modding.Testing.NUnit/Everywhere.Modding.Testing.NUnit.csproj"
+      GlobalPropertiesToRemove="$(_EverywhereHostPropertiesToRemove)"/>
+  </ItemGroup>
+
+  <Import Project="../../../Everywhere/src/Everywhere.Modding.Sdk/Sdk/Sdk.targets"/>
+
+</Project>

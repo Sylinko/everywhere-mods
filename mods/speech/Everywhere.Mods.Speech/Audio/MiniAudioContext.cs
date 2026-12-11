@@ -1,0 +1,85 @@
+using System.Runtime.InteropServices;
+using Hexa.NET.MiniAudio;
+using Microsoft.Extensions.Logging;
+
+namespace Everywhere.Mods.Speech.Audio;
+
+/// <summary>
+/// Owns a lazily initialized native <c>ma_context</c> shared across device enumeration and capture sessions.
+/// </summary>
+internal sealed unsafe class MiniAudioContext(ILogger logger) : IDisposable
+{
+    private readonly Lock _gate = new();
+    private MaContext* _context;
+    private bool _isDisposed;
+
+    internal MaContext* EnsureInitialized()
+    {
+        lock (_gate)
+        {
+            ObjectDisposedException.ThrowIf(_isDisposed, this);
+            if (_context is not null) return _context;
+
+            MiniAudioLoader.EnsureLoaded();
+
+            var context = (MaContext*)NativeMemory.AllocZeroed((nuint)sizeof(MaContext));
+            try
+            {
+                var config = MiniAudio.ContextConfigInit();
+                var result = MiniAudio.ContextInit(null, 0, &config, context);
+                if (result != MaResult.Success)
+                {
+                    throw new InvalidOperationException($"Failed to initialize miniaudio context: {result}.");
+                }
+
+                _context = context;
+                return _context;
+            }
+            catch
+            {
+                NativeMemory.Free(context);
+                throw;
+            }
+        }
+    }
+
+    internal MaContext* TryEnsureInitialized()
+    {
+        try
+        {
+            return EnsureInitialized();
+        }
+        catch (Exception ex)
+        {
+            logger.LogWarning(ex, "Failed to initialize miniaudio audio context.");
+            return null;
+        }
+    }
+
+    public void Dispose()
+    {
+        MaContext* context;
+        lock (_gate)
+        {
+            if (_isDisposed) return;
+
+            _isDisposed = true;
+            context = _context;
+            _context = null;
+        }
+
+        if (context is not null)
+        {
+            try
+            {
+                _ = MiniAudio.ContextUninit(context);
+            }
+            finally
+            {
+                NativeMemory.Free(context);
+            }
+        }
+
+        MiniAudioLoader.UnregisterInterceptor();
+    }
+}
