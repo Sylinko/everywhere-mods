@@ -11,7 +11,11 @@ using Everywhere.Modding.Abstractions;
 using Everywhere.Mods.Speech.Abstractions;
 using Everywhere.Mods.Speech.Audio;
 using Everywhere.Mods.Speech.Configuration;
+#if WINDOWS
 using Everywhere.Mods.Speech.Engines.WinRT;
+#elif MACOS
+using Everywhere.Mods.Speech.Engines.Apple;
+#endif
 using Everywhere.Mods.Speech.Services;
 using Everywhere.ViewModels;
 using Everywhere.Views.Pages;
@@ -193,10 +197,10 @@ public sealed class SpeechMod : IMod, IAsyncDisposable
         _builtInEngineRegistration = SpeechRecognitionRegistry.RegisterEngine(engine);
 #elif MACOS
         var storage = context.Services.GetService<IKeyValueStorage>() ?? InMemoryKeyValueStorage.Shared;
-        var engine = new Engines.Apple.AppleSpeechRecognitionEngine(
+        var engine = new AppleSpeechRecognitionEngine(
             settings,
             storage,
-            loggerFactory.CreateLogger<Engines.Apple.AppleSpeechRecognitionEngine>());
+            loggerFactory.CreateLogger<AppleSpeechRecognitionEngine>());
         _builtInEngineDisposable = engine;
         _builtInEngineRegistration = SpeechRecognitionRegistry.RegisterEngine(engine);
 #endif
