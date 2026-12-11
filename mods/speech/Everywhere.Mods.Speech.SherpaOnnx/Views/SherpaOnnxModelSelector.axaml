@@ -1,0 +1,253 @@
+<UserControl
+  x:Class="Everywhere.Mods.Speech.SherpaOnnx.Views.SherpaOnnxModelSelector"
+  xmlns="https://github.com/avaloniaui"
+  xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+  xmlns:i18n="clr-namespace:Everywhere.Mods.Speech.SherpaOnnx.I18N"
+  xmlns:local="clr-namespace:Everywhere.Mods.Speech.SherpaOnnx.Views"
+  xmlns:shadui="clr-namespace:ShadUI;assembly=ShadUI"
+  xmlns:tabler="clr-namespace:Tabler.Avalonia;assembly=Tabler.Avalonia"
+  x:Name="Self" x:DataType="local:SherpaOnnxModelSelector">
+  <UserControl.Styles>
+    <Style Selector="ListBox#InstalledModelsListBox">
+      <Setter Property="Padding" Value="0"/>
+      <Setter Property="BorderThickness" Value="0"/>
+      <Setter Property="Background" Value="Transparent"/>
+      <Setter Property="ScrollViewer.HorizontalScrollBarVisibility" Value="Disabled"/>
+      <Style Selector="^ ListBoxItem">
+        <Setter Property="HorizontalAlignment" Value="Stretch"/>
+        <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+        <Setter Property="Padding" Value="12,10"/>
+        <Setter Property="Margin" Value="0,3"/>
+        <Setter Property="CornerRadius" Value="{DynamicResource XlCornerRadius}"/>
+        <Setter Property="BorderThickness" Value="1"/>
+        <Setter Property="BorderBrush" Value="{DynamicResource BorderColor30}"/>
+      </Style>
+      <Style Selector="^ ListBoxItem /template/ shadui|SmoothBorder#BackgroundBorder">
+        <Setter Property="Background" Value="{DynamicResource CardBackgroundColor}"/>
+      </Style>
+      <Style Selector="^ ListBoxItem:pointerover /template/ shadui|SmoothBorder#BackgroundBorder">
+        <Setter Property="Background" Value="{DynamicResource GhostColor}"/>
+      </Style>
+      <Style Selector="^ ListBoxItem:selected /template/ shadui|SmoothBorder#BackgroundBorder">
+        <Setter Property="Background" Value="{DynamicResource PrimaryColor25}"/>
+      </Style>
+      <Style Selector="^ ListBoxItem:selected:pointerover /template/ shadui|SmoothBorder#BackgroundBorder">
+        <Setter Property="Background" Value="{DynamicResource PrimaryColor50}"/>
+      </Style>
+    </Style>
+    <Style Selector="Button.DeleteAction:pointerover">
+      <Setter Property="Foreground" Value="{DynamicResource DestructiveColor}"/>
+    </Style>
+  </UserControl.Styles>
+
+  <StackPanel Spacing="10">
+    <!--  Installed models: selectable ListBox with card surfaces  -->
+    <ListBox
+      x:Name="InstalledModelsListBox"
+      IsVisible="{Binding #Self.HasInstalledModels}"
+      SelectionChanged="HandleInstalledSelectionChanged"
+      SelectionMode="Single">
+      <ListBox.ItemTemplate>
+        <DataTemplate x:DataType="local:SherpaOnnxModelRowViewModel">
+          <DockPanel HorizontalSpacing="12" LastChildFill="True">
+            <StackPanel
+              DockPanel.Dock="Right"
+              Orientation="Horizontal" VerticalAlignment="Center"
+              Spacing="8">
+              <TextBlock
+                Classes="Muted Caption" VerticalAlignment="Center"
+                Text="{Binding SizeText}"/>
+
+              <Button
+                Classes="Ghost Compact DeleteAction"
+                Width="28" Height="28" Padding="0"
+                shadui:ButtonAssist.HoverBackground="{DynamicResource DestructiveColor10}"
+                Foreground="{DynamicResource MutedColor}"
+                Click="HandleDeleteRowClick"
+                Tag="{Binding}"
+                ToolTip.Tip="{I18N {x:Static i18n:LocaleKey.SherpaOnnxModelSelector_Delete}}">
+                <tabler:TablerIcon Kind="Trash" Size="14"/>
+              </Button>
+            </StackPanel>
+
+            <StackPanel VerticalAlignment="Center" Spacing="3">
+              <StackPanel Orientation="Horizontal" Spacing="6">
+                <TextBlock
+                  FontWeight="Medium" VerticalAlignment="Center"
+                  Text="{Binding NameKey^, FallbackValue={x:Null}}"
+                  TextTrimming="CharacterEllipsis"/>
+
+                <Border
+                  Padding="6,1" VerticalAlignment="Center"
+                  Background="{DynamicResource SecondaryColor}"
+                  CornerRadius="{DynamicResource FullCornerRadius}"
+                  IsVisible="{Binding IsRecommended}">
+                  <TextBlock
+                    Classes="Muted" FontSize="11"
+                    Text="{I18N {x:Static i18n:LocaleKey.SherpaOnnxModelSelector_Recommended}}"/>
+                </Border>
+              </StackPanel>
+
+              <TextBlock
+                Classes="Muted Caption"
+                Text="{Binding LanguageSummaryKey^, FallbackValue={x:Null}}"
+                TextTrimming="CharacterEllipsis"/>
+            </StackPanel>
+          </DockPanel>
+        </DataTemplate>
+      </ListBox.ItemTemplate>
+    </ListBox>
+
+    <!--  Not-installed / downloading / failed models: non-selectable ItemsControl  -->
+    <StackPanel
+      IsVisible="{Binding #Self.HasAvailableModels}"
+      Spacing="6">
+      <TextBlock
+        Classes="Muted Caption"
+        Text="{I18N {x:Static i18n:LocaleKey.SherpaOnnxModelSelector_UninstalledSection}}"/>
+
+      <ItemsControl x:Name="AvailableModelsItemsControl">
+        <ItemsControl.ItemsPanel>
+          <ItemsPanelTemplate>
+            <StackPanel Spacing="6"/>
+          </ItemsPanelTemplate>
+        </ItemsControl.ItemsPanel>
+        <ItemsControl.ItemTemplate>
+          <DataTemplate x:DataType="local:SherpaOnnxModelRowViewModel">
+            <Border
+              Background="{DynamicResource CardBackgroundColor}"
+              BorderBrush="{DynamicResource BorderColor30}"
+              BorderThickness="1"
+              CornerRadius="{DynamicResource XlCornerRadius}"
+              Padding="12,10">
+              <StackPanel Spacing="8">
+                <DockPanel HorizontalSpacing="12" LastChildFill="True">
+                  <StackPanel
+                    DockPanel.Dock="Right"
+                    Orientation="Horizontal" VerticalAlignment="Center"
+                    Spacing="8">
+                    <TextBlock
+                      Classes="Muted Caption" VerticalAlignment="Center"
+                      IsVisible="{Binding IsDownloading}"
+                      Text="{Binding ProgressPercentText}"/>
+
+                    <TextBlock
+                      Classes="Muted Caption" VerticalAlignment="Center"
+                      IsVisible="{Binding !IsBusy}"
+                      Text="{Binding SizeText}"/>
+
+                    <Button
+                      Classes="Secondary Compact"
+                      IsVisible="{Binding CanDownload}"
+                      Click="HandleDownloadRowClick"
+                      Tag="{Binding}">
+                      <StackPanel Orientation="Horizontal" Spacing="5">
+                        <tabler:TablerIcon Kind="Download" Size="14"/>
+                        <TextBlock Text="{I18N {x:Static i18n:LocaleKey.SherpaOnnxModelSelector_Download}}"/>
+                      </StackPanel>
+                    </Button>
+
+                    <Button
+                      Classes="Secondary Compact"
+                      IsVisible="{Binding CanRetry}"
+                      Click="HandleDownloadRowClick"
+                      Tag="{Binding}">
+                      <StackPanel Orientation="Horizontal" Spacing="5">
+                        <tabler:TablerIcon Kind="Refresh" Size="14"/>
+                        <TextBlock Text="{Binding RetryLabelKey^, FallbackValue={x:Null}}"/>
+                      </StackPanel>
+                    </Button>
+
+                    <Button
+                      Classes="Ghost Compact"
+                      Width="28" Height="28" Padding="0"
+                      IsVisible="{Binding IsBusy}"
+                      Click="HandleCancelRowClick"
+                      Tag="{Binding}"
+                      ToolTip.Tip="{I18N {x:Static i18n:LocaleKey.SherpaOnnxModelSelector_Cancel}}">
+                      <tabler:TablerIcon Kind="X" Size="14"/>
+                    </Button>
+
+                    <Button
+                      Classes="Ghost Compact DeleteAction"
+                      Width="28" Height="28" Padding="0"
+                      shadui:ButtonAssist.HoverBackground="{DynamicResource DestructiveColor10}"
+                      Foreground="{DynamicResource MutedColor}"
+                      IsVisible="{Binding CanDelete}"
+                      Click="HandleDeleteRowClick"
+                      Tag="{Binding}"
+                      ToolTip.Tip="{I18N {x:Static i18n:LocaleKey.SherpaOnnxModelSelector_Delete}}">
+                      <tabler:TablerIcon Kind="Trash" Size="14"/>
+                    </Button>
+                  </StackPanel>
+
+                  <StackPanel VerticalAlignment="Center" Spacing="3">
+                    <StackPanel Orientation="Horizontal" Spacing="6">
+                      <TextBlock
+                        FontWeight="Medium" VerticalAlignment="Center"
+                        Text="{Binding NameKey^, FallbackValue={x:Null}}"
+                        TextTrimming="CharacterEllipsis"/>
+
+                      <Border
+                        Padding="6,1" VerticalAlignment="Center"
+                        Background="{DynamicResource SecondaryColor}"
+                        CornerRadius="{DynamicResource FullCornerRadius}"
+                        IsVisible="{Binding IsRecommended}">
+                        <TextBlock
+                          Classes="Muted" FontSize="11"
+                          Text="{I18N {x:Static i18n:LocaleKey.SherpaOnnxModelSelector_Recommended}}"/>
+                      </Border>
+                    </StackPanel>
+
+                    <TextBlock
+                      Classes="Muted Caption"
+                      IsVisible="{Binding !IsBusy}"
+                      Text="{Binding LanguageSummaryKey^, FallbackValue={x:Null}}"
+                      TextTrimming="CharacterEllipsis"/>
+
+                    <TextBlock
+                      Classes="Muted Caption"
+                      IsVisible="{Binding IsBusy}"
+                      Text="{Binding DownloadSubtitleKey^, FallbackValue={x:Null}}"
+                      TextTrimming="CharacterEllipsis"/>
+
+                    <TextBlock
+                      Classes="Caption"
+                      Foreground="{DynamicResource DestructiveColor}"
+                      IsVisible="{Binding HasErrorBanner}"
+                      Text="{Binding ErrorTextKey^, FallbackValue={x:Null}}"
+                      TextTrimming="CharacterEllipsis"/>
+                  </StackPanel>
+                </DockPanel>
+
+                <ProgressBar
+                  Height="4" CornerRadius="2"
+                  Minimum="0" Maximum="100"
+                  IsVisible="{Binding IsBusy}"
+                  IsIndeterminate="{Binding IsIndeterminate}"
+                  Value="{Binding ProgressPercent}"/>
+              </StackPanel>
+            </Border>
+          </DataTemplate>
+        </ItemsControl.ItemTemplate>
+      </ItemsControl>
+    </StackPanel>
+
+    <DockPanel HorizontalSpacing="8" LastChildFill="True">
+      <Button
+        x:Name="OpenFolderButton" Classes="Secondary Compact"
+        DockPanel.Dock="Right"
+        Click="HandleOpenFolderClick"
+        IsVisible="False">
+        <StackPanel Orientation="Horizontal" Spacing="5">
+          <tabler:TablerIcon Kind="FolderOpen" Size="14"/>
+          <TextBlock Text="{I18N {x:Static i18n:LocaleKey.SherpaOnnxModelSelector_OpenFolder}}"/>
+        </StackPanel>
+      </Button>
+
+      <TextBlock
+        Classes="Muted Caption" VerticalAlignment="Center"
+        Text="{Binding #Self.StorageSummaryKey^, FallbackValue={x:Null}}"/>
+    </DockPanel>
+  </StackPanel>
+</UserControl>

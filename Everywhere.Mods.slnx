@@ -6,6 +6,8 @@
   </Folder>
   <Folder Name="/mods/speech/">
     <Project Path="mods/speech/Everywhere.Mods.Speech/Everywhere.Mods.Speech.csproj" />
+    <Project Path="mods/speech/Everywhere.Mods.Speech.SherpaOnnx/Everywhere.Mods.Speech.SherpaOnnx.csproj" />
+    <Project Path="mods/speech/Everywhere.Mods.Speech.SherpaOnnx.Tests/Everywhere.Mods.Speech.SherpaOnnx.Tests.csproj" />
     <Project Path="mods/speech/Everywhere.Mods.Speech.Tests/Everywhere.Mods.Speech.Tests.csproj" />
   </Folder>
   <Folder Name="/mods/web-search/">

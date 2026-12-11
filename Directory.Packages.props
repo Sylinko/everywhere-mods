@@ -10,6 +10,11 @@
     <PackageVersion Include="NUnit" Version="5.0.0" />
     <PackageVersion Include="NUnit.Analyzers" Version="4.15.0" />
     <PackageVersion Include="NUnit3TestAdapter" Version="6.3.1" />
+    <PackageVersion Include="org.k2fsa.sherpa.onnx" Version="1.13.2" />
+    <PackageVersion Include="org.k2fsa.sherpa.onnx.runtime.linux-x64" Version="1.13.2" />
+    <PackageVersion Include="org.k2fsa.sherpa.onnx.runtime.osx-arm64" Version="1.13.2" />
+    <PackageVersion Include="org.k2fsa.sherpa.onnx.runtime.osx-x64" Version="1.13.2" />
+    <PackageVersion Include="org.k2fsa.sherpa.onnx.runtime.win-x64" Version="1.13.2" />
     <PackageVersion Include="SkiaSharp.NativeAssets.Linux" Version="4.157.0" />
   </ItemGroup>
 </Project>

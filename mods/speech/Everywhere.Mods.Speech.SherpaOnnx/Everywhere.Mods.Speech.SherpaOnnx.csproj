@@ -1,0 +1,90 @@
+<Project>
+
+  <Import Project="../../../Everywhere/src/Everywhere.Modding.Sdk/Sdk/Sdk.props"/>
+
+  <PropertyGroup>
+    <RuntimeIdentifier Condition="'$(RuntimeIdentifier)' == '' And '$(IsWindows)' == 'true'">win-x64</RuntimeIdentifier>
+    <RuntimeIdentifier Condition="'$(RuntimeIdentifier)' == '' And '$(IsMacOS)' == 'true'">osx-arm64</RuntimeIdentifier>
+    <RuntimeIdentifier Condition="'$(RuntimeIdentifier)' == '' And '$(IsLinux)' == 'true'">linux-x64</RuntimeIdentifier>
+    <EverywhereModPlatform Condition="'$(EverywhereModPlatform)' == '' And '$(RuntimeIdentifier)' != ''">$(RuntimeIdentifier)</EverywhereModPlatform>
+    <EverywhereModPlatform Condition="'$(EverywhereModPlatform)' == ''">win-x64</EverywhereModPlatform>
+
+    <_SpeechBaseTargetFramework Condition="$([System.String]::Copy('$(EverywhereModPlatform)').StartsWith('win-'))">net11.0-windows10.0.19041.0</_SpeechBaseTargetFramework>
+    <_SpeechBaseTargetFramework Condition="$([System.String]::Copy('$(EverywhereModPlatform)').StartsWith('osx-'))">net11.0-macos</_SpeechBaseTargetFramework>
+    <_SpeechBaseTargetFramework Condition="'$(_SpeechBaseTargetFramework)' == ''">net11.0</_SpeechBaseTargetFramework>
+    <!-- Compile-time reference points to the Windows-built base mod assembly while Sherpa-ONNX targets net11.0. -->
+    <NoWarn>$(NoWarn);CA1416</NoWarn>
+
+    <Version>1.0.0</Version>
+    <EverywhereModId>everywhere.speech.sherpa-onnx</EverywhereModId>
+    <EverywhereModCategory>general</EverywhereModCategory>
+    <EverywhereModDefaultEnabled>false</EverywhereModDefaultEnabled>
+    <EverywhereModEntryType>Everywhere.Mods.Speech.SherpaOnnx.SherpaOnnxMod</EverywhereModEntryType>
+    <EverywhereModIcon>Assets/SherpaOnnx.svg</EverywhereModIcon>
+    <EverywhereModRepositoryDirectory>mods/speech/Everywhere.Mods.Speech.SherpaOnnx</EverywhereModRepositoryDirectory>
+    <EverywhereI18NNamespace>Everywhere.Mods.Speech.SherpaOnnx.I18N</EverywhereI18NNamespace>
+    <RootNamespace>Everywhere.Mods.Speech.SherpaOnnx</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <EverywhereModLocalization Include="en">
+      <Name>Sherpa-ONNX Speech Recognition</Name>
+      <Description>Offline streaming Zipformer speech recognition engine powered by sherpa-onnx for the base Speech Recognition mod.</Description>
+      <Readme>README.md</Readme>
+    </EverywhereModLocalization>
+    <EverywhereModLocalization Include="zh-hans">
+      <Name>Sherpa-ONNX 离线语音识别</Name>
+      <Description>基于 sherpa-onnx 的离线流式 Zipformer 语音识别引擎扩展，作为基础“语音识别”模组的引擎插件。</Description>
+      <Readme>README.zh-Hans.md</Readme>
+    </EverywhereModLocalization>
+  </ItemGroup>
+
+  <ItemGroup>
+    <EverywhereModDependency Include="everywhere.speech">
+      <Version>[1.0.0,2.0.0-0)</Version>
+      <Optional>false</Optional>
+      <Assemblies>Everywhere.Mods.Speech</Assemblies>
+    </EverywhereModDependency>
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference
+      Include="../Everywhere.Mods.Speech/Everywhere.Mods.Speech.csproj"
+      ReferenceOutputAssembly="false"
+      Private="false"
+      ExcludeAssets="all"
+      SkipGetTargetFrameworkProperties="true"
+      GlobalPropertiesToRemove="$(_EverywhereHostPropertiesToRemove);TargetFramework"/>
+    <Reference Include="../Everywhere.Mods.Speech/bin/$(Configuration)/$(_SpeechBaseTargetFramework)/$(EverywhereModPlatform)/Everywhere.Mods.Speech.dll">
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="org.k2fsa.sherpa.onnx"/>
+    <PackageReference Include="org.k2fsa.sherpa.onnx.runtime.win-x64" Condition="'$(EverywhereModPlatform)' == 'win-x64'"/>
+    <PackageReference Include="org.k2fsa.sherpa.onnx.runtime.osx-arm64" Condition="'$(EverywhereModPlatform)' == 'osx-arm64'"/>
+    <PackageReference Include="org.k2fsa.sherpa.onnx.runtime.osx-x64" Condition="'$(EverywhereModPlatform)' == 'osx-x64'"/>
+    <PackageReference Include="org.k2fsa.sherpa.onnx.runtime.linux-x64" Condition="'$(EverywhereModPlatform)' == 'linux-x64'"/>
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference
+      Include="$(EverywhereRepoRoot)src/Everywhere.Modding.Sdk/Everywhere.Modding.Sdk.csproj"
+      ReferenceOutputAssembly="false"
+      Private="false"
+      ExcludeAssets="all"
+      GlobalPropertiesToRemove="$(_EverywhereHostPropertiesToRemove);TargetFramework"/>
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="Everywhere.Mods.Speech.SherpaOnnx.Tests"/>
+  </ItemGroup>
+
+  <ItemGroup>
+    <Content Include="../../../LICENSE" Link="LICENSE" CopyToOutputDirectory="PreserveNewest"/>
+  </ItemGroup>
+
+  <Import Project="../../../Everywhere/src/Everywhere.Modding.Sdk/Sdk/Sdk.targets"/>
+
+</Project>

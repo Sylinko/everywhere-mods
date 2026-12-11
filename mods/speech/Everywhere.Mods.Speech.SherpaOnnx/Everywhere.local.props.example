@@ -1,0 +1,7 @@
+<Project>
+  <PropertyGroup>
+    <EverywhereRepoRoot>D:/Source/CSharp/Everywhere/</EverywhereRepoRoot>
+    <EverywhereHost>D:/Source/CSharp/Everywhere/src/Everywhere.Core/Everywhere.Core.csproj</EverywhereHost>
+    <EverywhereModToolsDirectory>D:/Source/CSharp/Everywhere/src/Everywhere.Modding.Sdk/bin/$(Configuration)/net11.0</EverywhereModToolsDirectory>
+  </PropertyGroup>
+</Project>

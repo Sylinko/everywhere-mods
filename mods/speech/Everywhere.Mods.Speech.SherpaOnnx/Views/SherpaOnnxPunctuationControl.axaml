@@ -1,0 +1,121 @@
+<UserControl
+  x:Class="Everywhere.Mods.Speech.SherpaOnnx.Views.SherpaOnnxPunctuationControl"
+  xmlns="https://github.com/avaloniaui"
+  xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+  xmlns:i18n="clr-namespace:Everywhere.Mods.Speech.SherpaOnnx.I18N"
+  xmlns:local="clr-namespace:Everywhere.Mods.Speech.SherpaOnnx.Views"
+  xmlns:shadui="clr-namespace:ShadUI;assembly=ShadUI"
+  xmlns:tabler="clr-namespace:Tabler.Avalonia;assembly=Tabler.Avalonia"
+  x:Name="Self" x:DataType="local:SherpaOnnxPunctuationControl">
+  <UserControl.Styles>
+    <Style Selector="Button.DeleteAction:pointerover">
+      <Setter Property="Foreground" Value="{DynamicResource DestructiveColor}"/>
+    </Style>
+  </UserControl.Styles>
+
+  <Border
+    Background="{DynamicResource CardBackgroundColor}"
+    BorderBrush="{DynamicResource BorderColor30}"
+    BorderThickness="1"
+    CornerRadius="{DynamicResource XlCornerRadius}"
+    Padding="12,10">
+    <StackPanel Spacing="8">
+      <DockPanel HorizontalSpacing="12" LastChildFill="True">
+        <!--  Right percentage / size, mutually exclusive download / delete + toggle controls  -->
+        <StackPanel
+          DockPanel.Dock="Right"
+          Orientation="Horizontal" VerticalAlignment="Center"
+          Spacing="8">
+          <TextBlock
+            Classes="Muted Caption" VerticalAlignment="Center"
+            IsVisible="{Binding #Self.IsDownloading}"
+            Text="{Binding #Self.ProgressPercentText}"/>
+
+          <TextBlock
+            Classes="Muted Caption" VerticalAlignment="Center"
+            IsVisible="{Binding !#Self.IsBusy}"
+            Text="{Binding #Self.SizeText}"/>
+
+          <Button
+            Classes="Secondary Compact"
+            IsVisible="{Binding #Self.CanDownload}"
+            Click="HandleDownloadClick">
+            <StackPanel Orientation="Horizontal" Spacing="5">
+              <tabler:TablerIcon Kind="Download" Size="14"/>
+              <TextBlock Text="{I18N {x:Static i18n:LocaleKey.SherpaOnnxModelSelector_Download}}"/>
+            </StackPanel>
+          </Button>
+
+          <Button
+            Classes="Secondary Compact"
+            IsVisible="{Binding #Self.CanRetry}"
+            Click="HandleDownloadClick">
+            <StackPanel Orientation="Horizontal" Spacing="5">
+              <tabler:TablerIcon Kind="Refresh" Size="14"/>
+              <TextBlock Text="{Binding #Self.RetryLabelKey^, FallbackValue={x:Null}}"/>
+            </StackPanel>
+          </Button>
+
+          <Button
+            Classes="Ghost Compact"
+            Width="28" Height="28" Padding="0"
+            IsVisible="{Binding #Self.IsBusy}"
+            Click="HandleCancelClick"
+            ToolTip.Tip="{I18N {x:Static i18n:LocaleKey.SherpaOnnxModelSelector_Cancel}}">
+            <tabler:TablerIcon Kind="X" Size="14"/>
+          </Button>
+
+          <Button
+            Classes="Ghost Compact DeleteAction"
+            Width="28" Height="28" Padding="0"
+            shadui:ButtonAssist.HoverBackground="{DynamicResource DestructiveColor10}"
+            Foreground="{DynamicResource MutedColor}"
+            IsVisible="{Binding #Self.CanDelete}"
+            Click="HandleDeleteClick"
+            ToolTip.Tip="{I18N {x:Static i18n:LocaleKey.SherpaOnnxModelSelector_Delete}}">
+            <tabler:TablerIcon Kind="Trash" Size="14"/>
+          </Button>
+
+          <ToggleSwitch
+            VerticalAlignment="Center"
+            IsVisible="{Binding #Self.IsInstalled}"
+            IsChecked="{Binding #Self.IsPunctuationEnabled, Mode=TwoWay}"/>
+        </StackPanel>
+
+        <!--  Left model title, language summary / live download speed+ETA, and error status  -->
+        <StackPanel VerticalAlignment="Center" Spacing="3">
+          <TextBlock
+            FontWeight="Medium" VerticalAlignment="Center"
+            Text="{I18N {x:Static i18n:LocaleKey.SherpaOnnxPunctuationModel_ZhEn_Name}}"
+            TextTrimming="CharacterEllipsis"/>
+
+          <TextBlock
+            Classes="Muted Caption"
+            IsVisible="{Binding !#Self.IsBusy}"
+            Text="{I18N {x:Static i18n:LocaleKey.SherpaOnnxPunctuationModel_ZhEn_Languages}}"
+            TextTrimming="CharacterEllipsis"/>
+
+          <TextBlock
+            Classes="Muted Caption"
+            IsVisible="{Binding #Self.IsBusy}"
+            Text="{Binding #Self.DownloadSubtitleKey^, FallbackValue={x:Null}}"
+            TextTrimming="CharacterEllipsis"/>
+
+          <TextBlock
+            Classes="Caption"
+            Foreground="{DynamicResource DestructiveColor}"
+            IsVisible="{Binding #Self.HasErrorBanner}"
+            Text="{Binding #Self.ErrorTextKey^, FallbackValue={x:Null}}"
+            TextTrimming="CharacterEllipsis"/>
+        </StackPanel>
+      </DockPanel>
+
+      <ProgressBar
+        Height="4" CornerRadius="2"
+        Minimum="0" Maximum="100"
+        IsVisible="{Binding #Self.IsBusy}"
+        IsIndeterminate="{Binding #Self.IsIndeterminate}"
+        Value="{Binding #Self.ProgressPercent}"/>
+    </StackPanel>
+  </Border>
+</UserControl>

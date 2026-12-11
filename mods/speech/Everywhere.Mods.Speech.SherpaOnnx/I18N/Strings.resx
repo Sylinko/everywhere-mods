@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <data name="SherpaOnnxEngine_Name" xml:space="preserve">
+    <value>Sherpa-ONNX (Offline Zipformer)</value>
+  </data>
+  <data name="SherpaOnnxEngine_Description" xml:space="preserve">
+    <value>Local offline streaming speech recognition powered by sherpa-onnx Zipformer transducer models.</value>
+  </data>
+  <data name="SherpaOnnxEngine_Notification_ModelNotInstalled" xml:space="preserve">
+    <value>Model '{0}' is not downloaded yet. Download it in the Sherpa-ONNX settings section below before dictating.</value>
+  </data>
+  <data name="SherpaOnnxEngine_Notification_OpenSettings" xml:space="preserve">
+    <value>Open Model Settings</value>
+  </data>
+  <data name="SherpaOnnxEngine_Notification_UnsupportedRuntime" xml:space="preserve">
+    <value>Sherpa-ONNX native binaries are not supported on the current architecture.</value>
+  </data>
+  <data name="SherpaOnnxSettings_Group_Model" xml:space="preserve">
+    <value>Sherpa-ONNX Offline Engine</value>
+  </data>
+  <data name="SherpaOnnxSettings_Model_Header" xml:space="preserve">
+    <value>Streaming Zipformer models</value>
+  </data>
+  <data name="SherpaOnnxSettings_Model_Description" xml:space="preserve">
+    <value>Download, switch, and manage local offline Zipformer model packages.</value>
+  </data>
+  <data name="SherpaOnnxSettings_ThreadCount_Header" xml:space="preserve">
+    <value>Inference threads</value>
+  </data>
+  <data name="SherpaOnnxSettings_ThreadCount_Description" xml:space="preserve">
+    <value>CPU threads used by ONNX Runtime (0 automatically uses all logical cores).</value>
+  </data>
+  <data name="SherpaOnnxSettings_Punctuation_Header" xml:space="preserve">
+    <value>Automatic punctuation</value>
+  </data>
+  <data name="SherpaOnnxSettings_Punctuation_Description" xml:space="preserve">
+    <value>Restore punctuation on finalized sentences using an optional local CT-Transformer model.</value>
+  </data>
+  <data name="SherpaOnnxPunctuationModel_ZhEn_Name" xml:space="preserve">
+    <value>CT-Transformer Punctuation (ZH / EN)</value>
+  </data>
+  <data name="SherpaOnnxPunctuationModel_ZhEn_Languages" xml:space="preserve">
+    <value>Chinese, English</value>
+  </data>
+  <data name="SherpaOnnxModel_Multilingual_Name" xml:space="preserve">
+    <value>Multilingual Zipformer (8 languages)</value>
+  </data>
+  <data name="SherpaOnnxModel_Multilingual_Languages" xml:space="preserve">
+    <value>ZH, EN, JA, RU, AR, ID, TH, VI</value>
+  </data>
+  <data name="SherpaOnnxModel_BilingualZhEn_Name" xml:space="preserve">
+    <value>Bilingual Zipformer (ZH / EN)</value>
+  </data>
+  <data name="SherpaOnnxModel_BilingualZhEn_Languages" xml:space="preserve">
+    <value>Chinese, English</value>
+  </data>
+  <data name="SherpaOnnxModel_Chinese14M_Name" xml:space="preserve">
+    <value>Chinese Compact 14M</value>
+  </data>
+  <data name="SherpaOnnxModel_Chinese14M_Languages" xml:space="preserve">
+    <value>Chinese</value>
+  </data>
+  <data name="SherpaOnnxModel_English20M_Name" xml:space="preserve">
+    <value>English Compact 20M</value>
+  </data>
+  <data name="SherpaOnnxModel_English20M_Languages" xml:space="preserve">
+    <value>English</value>
+  </data>
+  <data name="SherpaOnnxModelSelector_Recommended" xml:space="preserve">
+    <value>Recommended</value>
+  </data>
+  <data name="SherpaOnnxModelSelector_Download" xml:space="preserve">
+    <value>Download</value>
+  </data>
+  <data name="SherpaOnnxModelSelector_UninstalledSection" xml:space="preserve">
+    <value>Not installed</value>
+  </data>
+  <data name="SherpaOnnxModelSelector_Connecting" xml:space="preserve">
+    <value>Connecting…</value>
+  </data>
+  <data name="SherpaOnnxModelSelector_DownloadStats" xml:space="preserve">
+    <value>{0}/s - {1}/{2}</value>
+  </data>
+  <data name="SherpaOnnxModelSelector_DownloadStatsWithEta" xml:space="preserve">
+    <value>{0}/s - {1}/{2}, {3} left</value>
+  </data>
+  <data name="SherpaOnnxModelSelector_EtaSeconds" xml:space="preserve">
+    <value>{0}s</value>
+  </data>
+  <data name="SherpaOnnxModelSelector_EtaMinutesSeconds" xml:space="preserve">
+    <value>{0}m {1}s</value>
+  </data>
+  <data name="SherpaOnnxModelSelector_EtaHoursMinutes" xml:space="preserve">
+    <value>{0}h {1}m</value>
+  </data>
+  <data name="SherpaOnnxModelSelector_Verifying" xml:space="preserve">
+    <value>Verifying…</value>
+  </data>
+  <data name="SherpaOnnxModelSelector_Installing" xml:space="preserve">
+    <value>Extracting…</value>
+  </data>
+  <data name="SherpaOnnxModelSelector_Installed" xml:space="preserve">
+    <value>Installed</value>
+  </data>
+  <data name="SherpaOnnxModelSelector_Corrupted" xml:space="preserve">
+    <value>Files incomplete or corrupted</value>
+  </data>
+  <data name="SherpaOnnxModelSelector_Repair" xml:space="preserve">
+    <value>Repair</value>
+  </data>
+  <data name="SherpaOnnxModelSelector_Retry" xml:space="preserve">
+    <value>Retry</value>
+  </data>
+  <data name="SherpaOnnxModelSelector_Delete" xml:space="preserve">
+    <value>Delete</value>
+  </data>
+  <data name="SherpaOnnxModelSelector_Cancel" xml:space="preserve">
+    <value>Cancel</value>
+  </data>
+  <data name="SherpaOnnxModelSelector_StorageUsed" xml:space="preserve">
+    <value>Storage used: {0}</value>
+  </data>
+  <data name="SherpaOnnxModelSelector_OpenFolder" xml:space="preserve">
+    <value>Open folder</value>
+  </data>
+  <data name="SherpaOnnxModelSelector_ErrorTitle" xml:space="preserve">
+    <value>Model download failed</value>
+  </data>
+</root>

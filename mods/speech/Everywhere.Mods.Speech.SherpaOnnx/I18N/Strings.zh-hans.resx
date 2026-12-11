@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <data name="SherpaOnnxEngine_Name" xml:space="preserve">
+    <value>Sherpa-ONNX（离线 Zipformer）</value>
+  </data>
+  <data name="SherpaOnnxEngine_Description" xml:space="preserve">
+    <value>基于 sherpa-onnx Zipformer 流式模型的本地离线语音识别引擎，无需联网。</value>
+  </data>
+  <data name="SherpaOnnxEngine_Notification_ModelNotInstalled" xml:space="preserve">
+    <value>尚未安装模型“{0}”，请在下方 Sherpa-ONNX 设置中下载后再开始语音输入。</value>
+  </data>
+  <data name="SherpaOnnxEngine_Notification_OpenSettings" xml:space="preserve">
+    <value>前往下载模型</value>
+  </data>
+  <data name="SherpaOnnxEngine_Notification_UnsupportedRuntime" xml:space="preserve">
+    <value>当前 CPU 架构暂不支持 Sherpa-ONNX 原生运行库。</value>
+  </data>
+  <data name="SherpaOnnxSettings_Group_Model" xml:space="preserve">
+    <value>Sherpa-ONNX 离线引擎</value>
+  </data>
+  <data name="SherpaOnnxSettings_Model_Header" xml:space="preserve">
+    <value>流式 Zipformer 模型</value>
+  </data>
+  <data name="SherpaOnnxSettings_Model_Description" xml:space="preserve">
+    <value>下载、切换与管理本地离线 Zipformer 语音模型包。</value>
+  </data>
+  <data name="SherpaOnnxSettings_ThreadCount_Header" xml:space="preserve">
+    <value>推理线程数</value>
+  </data>
+  <data name="SherpaOnnxSettings_ThreadCount_Description" xml:space="preserve">
+    <value>ONNX Runtime 推理使用的 CPU 线程数（设为 0 则自动使用全部逻辑核心）。</value>
+  </data>
+  <data name="SherpaOnnxSettings_Punctuation_Header" xml:space="preserve">
+    <value>自动标点</value>
+  </data>
+  <data name="SherpaOnnxSettings_Punctuation_Description" xml:space="preserve">
+    <value>使用可选的本地 CT-Transformer 模型，在断句提交时自动补全标点符号。</value>
+  </data>
+  <data name="SherpaOnnxPunctuationModel_ZhEn_Name" xml:space="preserve">
+    <value>CT-Transformer 标点模型（中 / 英）</value>
+  </data>
+  <data name="SherpaOnnxPunctuationModel_ZhEn_Languages" xml:space="preserve">
+    <value>中文、英文</value>
+  </data>
+  <data name="SherpaOnnxModel_Multilingual_Name" xml:space="preserve">
+    <value>多语言流式模型（8 种语言）</value>
+  </data>
+  <data name="SherpaOnnxModel_Multilingual_Languages" xml:space="preserve">
+    <value>中、英、日、俄、阿、印、泰、越</value>
+  </data>
+  <data name="SherpaOnnxModel_BilingualZhEn_Name" xml:space="preserve">
+    <value>中英双语流式模型</value>
+  </data>
+  <data name="SherpaOnnxModel_BilingualZhEn_Languages" xml:space="preserve">
+    <value>中文、英文</value>
+  </data>
+  <data name="SherpaOnnxModel_Chinese14M_Name" xml:space="preserve">
+    <value>中文轻量模型（14M）</value>
+  </data>
+  <data name="SherpaOnnxModel_Chinese14M_Languages" xml:space="preserve">
+    <value>中文</value>
+  </data>
+  <data name="SherpaOnnxModel_English20M_Name" xml:space="preserve">
+    <value>英文轻量模型（20M）</value>
+  </data>
+  <data name="SherpaOnnxModel_English20M_Languages" xml:space="preserve">
+    <value>英文</value>
+  </data>
+  <data name="SherpaOnnxModelSelector_Recommended" xml:space="preserve">
+    <value>推荐</value>
+  </data>
+  <data name="SherpaOnnxModelSelector_Download" xml:space="preserve">
+    <value>下载</value>
+  </data>
+  <data name="SherpaOnnxModelSelector_UninstalledSection" xml:space="preserve">
+    <value>未安装</value>
+  </data>
+  <data name="SherpaOnnxModelSelector_Connecting" xml:space="preserve">
+    <value>正在连接…</value>
+  </data>
+  <data name="SherpaOnnxModelSelector_DownloadStats" xml:space="preserve">
+    <value>{0}/s - {1}/{2}</value>
+  </data>
+  <data name="SherpaOnnxModelSelector_DownloadStatsWithEta" xml:space="preserve">
+    <value>{0}/s - {1}/{2}，剩余 {3}</value>
+  </data>
+  <data name="SherpaOnnxModelSelector_EtaSeconds" xml:space="preserve">
+    <value>{0} 秒</value>
+  </data>
+  <data name="SherpaOnnxModelSelector_EtaMinutesSeconds" xml:space="preserve">
+    <value>{0} 分 {1} 秒</value>
+  </data>
+  <data name="SherpaOnnxModelSelector_EtaHoursMinutes" xml:space="preserve">
+    <value>{0} 小时 {1} 分</value>
+  </data>
+  <data name="SherpaOnnxModelSelector_Verifying" xml:space="preserve">
+    <value>校验中…</value>
+  </data>
+  <data name="SherpaOnnxModelSelector_Installing" xml:space="preserve">
+    <value>解压中…</value>
+  </data>
+  <data name="SherpaOnnxModelSelector_Installed" xml:space="preserve">
+    <value>已安装</value>
+  </data>
+  <data name="SherpaOnnxModelSelector_Corrupted" xml:space="preserve">
+    <value>文件不完整或已损坏</value>
+  </data>
+  <data name="SherpaOnnxModelSelector_Repair" xml:space="preserve">
+    <value>修复</value>
+  </data>
+  <data name="SherpaOnnxModelSelector_Retry" xml:space="preserve">
+    <value>重试</value>
+  </data>
+  <data name="SherpaOnnxModelSelector_Delete" xml:space="preserve">
+    <value>删除</value>
+  </data>
+  <data name="SherpaOnnxModelSelector_Cancel" xml:space="preserve">
+    <value>取消</value>
+  </data>
+  <data name="SherpaOnnxModelSelector_StorageUsed" xml:space="preserve">
+    <value>已占用空间：{0}</value>
+  </data>
+  <data name="SherpaOnnxModelSelector_OpenFolder" xml:space="preserve">
+    <value>打开目录</value>
+  </data>
+  <data name="SherpaOnnxModelSelector_ErrorTitle" xml:space="preserve">
+    <value>模型下载失败</value>
+  </data>
+</root>
