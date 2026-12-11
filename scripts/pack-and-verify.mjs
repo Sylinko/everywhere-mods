@@ -56,9 +56,35 @@ function parseArgs(argv) {
   return options;
 }
 
-function readTagValue(xml, tagName) {
-  const match = new RegExp(`<${tagName}[^>]*>\\s*([^<\\s][^<]*?)\\s*</${tagName}>`, "i").exec(xml);
-  return match ? match[1].trim() : null;
+function readProjectXmlStack(csprojPath, visited = new Set()) {
+  const fullPath = path.resolve(csprojPath);
+  if (visited.has(fullPath) || !fs.existsSync(fullPath)) {
+    return [];
+  }
+  visited.add(fullPath);
+
+  const xml = fs.readFileSync(fullPath, "utf8");
+  const list = [xml];
+  const projectDir = path.dirname(fullPath);
+  const importRegex = /<Import\s+[^>]*Project\s*=\s*["']([^"']+)["'][^>]*\/?>/gi;
+  for (const match of xml.matchAll(importRegex)) {
+    const rawImport = match[1].trim();
+    if (!rawImport || rawImport.includes("$(")) continue;
+    const importedPath = path.resolve(projectDir, rawImport);
+    if (fs.existsSync(importedPath)) {
+      list.push(...readProjectXmlStack(importedPath, visited));
+    }
+  }
+  return list;
+}
+
+function readTagValue(xmlList, tagName) {
+  const pattern = new RegExp(`<${tagName}[^>]*>\\s*([^<\\s][^<]*?)\\s*</${tagName}>`, "i");
+  for (const xml of xmlList) {
+    const match = pattern.exec(xml);
+    if (match) return match[1].trim();
+  }
+  return null;
 }
 
 function sha256Hex(filePath) {
@@ -111,18 +137,22 @@ function main() {
   const projectDir = path.dirname(projectPath);
   const outputDir = path.resolve(options.output);
 
-  const xml = fs.readFileSync(projectPath, "utf8");
-  const modId = readTagValue(xml, "EverywhereModId");
-  const version = readTagValue(xml, "Version");
-  const iconRelPath = readTagValue(xml, "EverywhereModIcon");
-  const category = options.category || readTagValue(xml, "EverywhereModCategory");
+  const xmlList = readProjectXmlStack(projectPath);
+  const modId = readTagValue(xmlList, "EverywhereModId");
+  const version = readTagValue(xmlList, "Version");
+  const iconRelPath = readTagValue(xmlList, "EverywhereModIcon");
+  const repoDir = readTagValue(xmlList, "EverywhereModRepositoryDirectory");
+  const category = options.category || readTagValue(xmlList, "EverywhereModCategory");
 
   if (!modId || !version) {
     throw new Error(`Project '${projectPath}' must define <EverywhereModId> and <Version>.`);
   }
 
   if (iconRelPath) {
-    const iconPath = path.resolve(projectDir, iconRelPath);
+    let iconPath = path.resolve(projectDir, iconRelPath);
+    if (!fs.existsSync(iconPath) && repoDir) {
+      iconPath = path.resolve(process.cwd(), repoDir, iconRelPath);
+    }
     if (!fs.existsSync(iconPath)) {
       throw new Error(`Declared <EverywhereModIcon> does not exist: ${iconPath}`);
     }

@@ -6,6 +6,7 @@ using Avalonia.Controls.ApplicationLifetimes;
 using Avalonia.Input;
 using Avalonia.Interactivity;
 using Avalonia.Layout;
+using Avalonia.LogicalTree;
 using Avalonia.Threading;
 using Avalonia.VisualTree;
 using CommunityToolkit.Mvvm.Input;
@@ -226,8 +227,19 @@ internal sealed class ChatInputSpeechConnector : IAsyncDisposable
     {
         if (area.TrailingContent is StackPanel stackPanel)
         {
-            stackPanel.Children.Insert(0, button);
-            return () => stackPanel.Children.Remove(button);
+            var insertIndex = ResolveTrailingInsertIndex(stackPanel);
+            var previousMargin = button.Margin;
+            if (stackPanel.Spacing <= 0)
+            {
+                button.Margin = new Thickness(0, 0, 4, 0);
+            }
+
+            stackPanel.Children.Insert(insertIndex, button);
+            return () =>
+            {
+                stackPanel.Children.Remove(button);
+                button.Margin = previousMargin;
+            };
         }
 
         if (area.TrailingContent is Control existing)
@@ -262,6 +274,27 @@ internal sealed class ChatInputSpeechConnector : IAsyncDisposable
             }
         };
     }
+
+    private static int ResolveTrailingInsertIndex(StackPanel stackPanel)
+    {
+        for (var i = 0; i < stackPanel.Children.Count; i++)
+        {
+            if (IsComposerActionSlot(stackPanel.Children[i]))
+            {
+                return i;
+            }
+        }
+
+        return Math.Max(0, stackPanel.Children.Count - 1);
+    }
+
+    private static bool IsComposerActionSlot(Control control) =>
+        IsComposerPart(control) ||
+        control.GetLogicalDescendants().OfType<Control>().Any(IsComposerPart) ||
+        control.GetVisualDescendants().OfType<Control>().Any(IsComposerPart);
+
+    private static bool IsComposerPart(Control control) =>
+        control.Name is "PART_PrimaryComposerSlot" or "PART_PrimaryComposerButton" or "PART_StopComposerSlot";
 
     private KeyboardShortcut GetShortcut(bool isToolbar) =>
         isToolbar ? _settings.ToolbarShortcut : _settings.ChatShortcut;
@@ -446,7 +479,7 @@ internal sealed class ChatInputSpeechConnector : IAsyncDisposable
     }
 
     private static void NavigateToSpeechSettings() =>
-        WeakReferenceMessenger.Default.Send(
+        WeakReferenceMessenger.Default.Send<ApplicationMessage>(
             new ShowWindowMessage(
                 ShowWindowMessage.MainWindow,
                 $"{nameof(SettingsPage)}/{SpeechSettingsCategory.CategoryRouteKey}"));
@@ -587,7 +620,14 @@ internal sealed class ChatInputSpeechConnector : IAsyncDisposable
             return;
         }
 
-        await Dispatcher.UIThread.InvokeAsync(action).GetTask().ConfigureAwait(false);
+        try
+        {
+            await Dispatcher.UIThread.InvokeAsync(action).GetTask().ConfigureAwait(false);
+        }
+        catch (OperationCanceledException)
+        {
+            // UI dispatcher is shutting down during app exit.
+        }
     }
 
     private void DetachChatInput(ChatInputArea area)

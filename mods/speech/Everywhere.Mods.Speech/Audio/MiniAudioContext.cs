@@ -9,6 +9,11 @@ namespace Everywhere.Mods.Speech.Audio;
 /// </summary>
 internal sealed unsafe class MiniAudioContext(ILogger logger) : IDisposable
 {
+    // Hexa.NET.MiniAudio generates MaContext from Windows headers (720 bytes), while native
+    // libminiaudio requires up to 1024 bytes on linux-x64 and 1056 bytes on linux-arm64.
+    // Treat MaContext* as an opaque handle with generous headroom across all platforms.
+    private const nuint MinNativeContextBufferSize = 2048;
+
     private readonly Lock _gate = new();
     private MaContext* _context;
     private bool _isDisposed;
@@ -22,7 +27,8 @@ internal sealed unsafe class MiniAudioContext(ILogger logger) : IDisposable
 
             MiniAudioLoader.EnsureLoaded();
 
-            var context = (MaContext*)NativeMemory.AllocZeroed((nuint)sizeof(MaContext));
+            var bufferSize = Math.Max((nuint)sizeof(MaContext), MinNativeContextBufferSize);
+            var context = (MaContext*)NativeMemory.AllocZeroed(bufferSize);
             try
             {
                 var config = MiniAudio.ContextConfigInit();

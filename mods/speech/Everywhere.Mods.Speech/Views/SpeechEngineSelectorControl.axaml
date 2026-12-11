@@ -85,7 +85,7 @@
             HorizontalAlignment="Stretch"
             CanDismiss="{Binding CanDismiss, Mode=OneTime}"
             CanDismissByClicking="False"
-            Command="{Binding DismissCommand, Mode=OneTime}"
+            DismissCommand="{Binding DismissCommand, Mode=OneTime}"
             DismissCommandParameter="{Binding Mode=OneTime}"
             Notification="{Binding Type, Converter={x:Static shadui:NotificationTypeToNotificationConverter.Shared}}">
             <DockPanel HorizontalSpacing="8" LastChildFill="True">

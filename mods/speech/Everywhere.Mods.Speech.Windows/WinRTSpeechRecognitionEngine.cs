@@ -1,4 +1,3 @@
-#if WINDOWS
 using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
 using System.Runtime.Loader;
@@ -16,11 +15,12 @@ using Everywhere.Configuration;
 using Everywhere.I18N;
 using Everywhere.Mods.Speech.Abstractions;
 using Everywhere.Mods.Speech.Configuration;
+using Everywhere.Mods.Speech.I18N;
 using Everywhere.Mods.Speech.Views;
 using Microsoft.Extensions.Logging;
 using ZLinq;
 
-namespace Everywhere.Mods.Speech.Engines.WinRT;
+namespace Everywhere.Mods.Speech.Windows;
 
 /// <summary>
 /// Windows native speech recognition engine backed by <see cref="SpeechRecognizer"/>.
@@ -486,4 +486,3 @@ internal sealed partial class WinRTSpeechSettings(
         () => new SystemSpeechLanguageSelectorControl(settings, supportedLanguages, launcher, SpeechSettingsUri),
         isCacheEnabled: false);
 }
-#endif

@@ -21,6 +21,11 @@ internal sealed class MiniAudioMicrophoneCapture(
 {
     private const int ChannelCapacity = 32;
 
+    // Hexa.NET.MiniAudio generates MaDevice from Windows headers (3312 bytes), whereas native
+    // libminiaudio requires 3944 bytes on macOS, 3776 bytes on linux-x64, and 3832 bytes on
+    // linux-arm64; allocating only sizeof(MaDevice) overflows and corrupts CoreAudio's stopEvent mutex.
+    private const nuint MinNativeDeviceBufferSize = 8192;
+
     private readonly Channel<AudioFrame> _frames = Channel.CreateBounded<AudioFrame>(
         new BoundedChannelOptions(ChannelCapacity)
         {
@@ -30,8 +35,8 @@ internal sealed class MiniAudioMicrophoneCapture(
         });
 
     private readonly Lock _lifecycleGate = new();
-    private MaDevice* _device;
-    private MaDeviceId* _pinnedDeviceId;
+    private unsafe MaDevice* _device;
+    private unsafe MaDeviceId* _pinnedDeviceId;
     private MaDeviceDataProc? _dataProc;
     private int _sampleRate = 16000;
     private int _channels = 1;
@@ -47,16 +52,45 @@ internal sealed class MiniAudioMicrophoneCapture(
     public IAsyncEnumerable<AudioFrame> Frames => ReadFramesAsync();
 
     /// <inheritdoc />
-    public unsafe Task StartAsync(MicrophoneCaptureOptions options, CancellationToken cancellationToken = default)
+    public Task StartAsync(MicrophoneCaptureOptions options, CancellationToken cancellationToken = default)
     {
         cancellationToken.ThrowIfCancellationRequested();
         ObjectDisposedException.ThrowIf(Volatile.Read(ref _isDisposed) != 0, this);
         if (Interlocked.Exchange(ref _isStarted, 1) != 0) return Task.CompletedTask;
 
+        Volatile.Write(ref _isStopping, 0);
+        return Task.Run(() => StartDevice(options, cancellationToken), CancellationToken.None);
+    }
+
+    /// <inheritdoc />
+    public Task StopAsync(CancellationToken cancellationToken = default)
+    {
+        Volatile.Write(ref _isStopping, 1);
+        if (Volatile.Read(ref _isStarted) == 0)
+        {
+            _frames.Writer.TryComplete();
+            return Task.CompletedTask;
+        }
+
+        return Task.Run(StopDevice, CancellationToken.None);
+    }
+
+    private unsafe void StartDevice(MicrophoneCaptureOptions options, CancellationToken cancellationToken)
+    {
         lock (_lifecycleGate)
         {
-            ObjectDisposedException.ThrowIf(Volatile.Read(ref _isDisposed) != 0, this);
-            Volatile.Write(ref _isStopping, 0);
+            if (Volatile.Read(ref _isDisposed) != 0 || Volatile.Read(ref _isStopping) != 0)
+            {
+                Interlocked.Exchange(ref _isStarted, 0);
+                return;
+            }
+
+            if (cancellationToken.IsCancellationRequested)
+            {
+                Interlocked.Exchange(ref _isStarted, 0);
+                cancellationToken.ThrowIfCancellationRequested();
+            }
+
             processor?.Reset();
             _totalCapturedSamples = 0;
 
@@ -81,7 +115,8 @@ internal sealed class MiniAudioMicrophoneCapture(
             _dataProc = HandleAudioCallback;
             config.DataCallback = (void*)Marshal.GetFunctionPointerForDelegate(_dataProc);
 
-            var device = (MaDevice*)NativeMemory.AllocZeroed((nuint)sizeof(MaDevice));
+            var bufferSize = Math.Max((nuint)sizeof(MaDevice), MinNativeDeviceBufferSize);
+            var device = (MaDevice*)NativeMemory.AllocZeroed(bufferSize);
             try
             {
                 var initResult = MiniAudio.DeviceInit(context, &config, device);
@@ -125,21 +160,10 @@ internal sealed class MiniAudioMicrophoneCapture(
                 throw;
             }
         }
-
-        return Task.CompletedTask;
     }
 
-    /// <inheritdoc />
-    public unsafe Task StopAsync(CancellationToken cancellationToken = default)
+    private unsafe void StopDevice()
     {
-        if (Interlocked.Exchange(ref _isStarted, 0) == 0)
-        {
-            _frames.Writer.TryComplete();
-            return Task.CompletedTask;
-        }
-
-        Volatile.Write(ref _isStopping, 1);
-
         MaDevice* device;
         MaDeviceId* deviceId;
         lock (_lifecycleGate)
@@ -148,6 +172,7 @@ internal sealed class MiniAudioMicrophoneCapture(
             _device = null;
             deviceId = _pinnedDeviceId;
             _pinnedDeviceId = null;
+            Interlocked.Exchange(ref _isStarted, 0);
         }
 
         try
@@ -175,8 +200,6 @@ internal sealed class MiniAudioMicrophoneCapture(
             _dataProc = null;
             _frames.Writer.TryComplete();
         }
-
-        return Task.CompletedTask;
     }
 
     /// <inheritdoc />

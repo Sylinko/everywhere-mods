@@ -6,9 +6,11 @@
   </Folder>
   <Folder Name="/mods/speech/">
     <Project Path="mods/speech/Everywhere.Mods.Speech/Everywhere.Mods.Speech.csproj" />
+    <Project Path="mods/speech/Everywhere.Mods.Speech.MacOS/Everywhere.Mods.Speech.MacOS.csproj" />
     <Project Path="mods/speech/Everywhere.Mods.Speech.SherpaOnnx/Everywhere.Mods.Speech.SherpaOnnx.csproj" />
     <Project Path="mods/speech/Everywhere.Mods.Speech.SherpaOnnx.Tests/Everywhere.Mods.Speech.SherpaOnnx.Tests.csproj" />
     <Project Path="mods/speech/Everywhere.Mods.Speech.Tests/Everywhere.Mods.Speech.Tests.csproj" />
+    <Project Path="mods/speech/Everywhere.Mods.Speech.Windows/Everywhere.Mods.Speech.Windows.csproj" />
   </Folder>
   <Folder Name="/mods/web-search/">
     <Project Path="mods/web-search/Everywhere.Mods.WebSearch.Jina/Everywhere.Mods.WebSearch.Jina.csproj" />
@@ -18,5 +20,13 @@
     <Project Path="mods/web-search/Everywhere.Mods.WebSearch.Sofya/Everywhere.Mods.WebSearch.Sofya.csproj" />
     <Project Path="mods/web-search/Everywhere.Mods.WebSearch.Tests/Everywhere.Mods.WebSearch.Tests.csproj" />
     <Project Path="mods/web-search/Everywhere.Mods.WebSearch.UniFuncs/Everywhere.Mods.WebSearch.UniFuncs.csproj" />
+  </Folder>
+  <Folder Name="/sdk/">
+    <Project Path="Everywhere/src/Everywhere.Configuration.SourceGenerator/Everywhere.Configuration.SourceGenerator.csproj" />
+    <Project Path="Everywhere/src/Everywhere.I18N.SourceGenerator/Everywhere.I18N.SourceGenerator.csproj" />
+    <Project Path="Everywhere/src/Everywhere.Modding.Abstractions/Everywhere.Modding.Abstractions.csproj" />
+    <Project Path="Everywhere/src/Everywhere.Modding.Packaging/Everywhere.Modding.Packaging.csproj" />
+    <Project Path="Everywhere/src/Everywhere.Modding.Sdk/Everywhere.Modding.Sdk.csproj" />
+    <Project Path="Everywhere/src/Everywhere.Versioning/Everywhere.Versioning.csproj" />
   </Folder>
 </Solution>

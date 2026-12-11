@@ -1,0 +1,33 @@
+<Project>
+  <PropertyGroup>
+    <Version>1.0.0</Version>
+    <EverywhereModId>everywhere.speech</EverywhereModId>
+    <EverywhereModCategory>general</EverywhereModCategory>
+    <EverywhereModDefaultEnabled>false</EverywhereModDefaultEnabled>
+    <EverywhereModIcon>Assets/Speech.svg</EverywhereModIcon>
+    <EverywhereModRepositoryDirectory>mods/speech/Everywhere.Mods.Speech</EverywhereModRepositoryDirectory>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <EverywhereModLocalization Include="en">
+      <Name>Speech Recognition</Name>
+      <Description>Provides extensible voice input for the chat composer and text selection toolbar, unified microphone capture, and native system speech engines.</Description>
+      <Readme>README.md</Readme>
+    </EverywhereModLocalization>
+    <EverywhereModLocalization Include="zh-hans">
+      <Name>语音识别</Name>
+      <Description>为聊天输入框和划词工具栏提供可扩展的语音输入能力、统一麦克风采集与系统原生语音识别引擎。</Description>
+      <Readme>README.zh-Hans.md</Readme>
+    </EverywhereModLocalization>
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="$(MSBuildThisFileDirectory)../../LICENSE" Link="LICENSE" Pack="true"/>
+  </ItemGroup>
+
+  <ItemGroup Condition="'$(MSBuildProjectName)' != 'Everywhere.Mods.Speech'">
+    <None Include="$(MSBuildThisFileDirectory)Everywhere.Mods.Speech/Assets/Speech.svg" Link="Assets/Speech.svg" Pack="true"/>
+    <None Include="$(MSBuildThisFileDirectory)Everywhere.Mods.Speech/README.md" Link="README.md" Pack="true"/>
+    <None Include="$(MSBuildThisFileDirectory)Everywhere.Mods.Speech/README.zh-Hans.md" Link="README.zh-Hans.md" Pack="true"/>
+  </ItemGroup>
+</Project>

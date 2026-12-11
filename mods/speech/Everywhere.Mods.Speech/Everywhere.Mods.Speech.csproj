@@ -1,46 +1,22 @@
 <Project>
 
   <Import Project="../../../Everywhere/src/Everywhere.Modding.Sdk/Sdk/Sdk.props"/>
+  <Import Project="../SpeechMod.Common.props"/>
 
   <PropertyGroup>
+    <TargetFramework>net11.0</TargetFramework>
+    <RuntimeIdentifiers>win-x64;osx-arm64;osx-x64;linux-x64</RuntimeIdentifiers>
     <RuntimeIdentifier Condition="'$(RuntimeIdentifier)' == '' And '$(IsWindows)' == 'true'">win-x64</RuntimeIdentifier>
     <RuntimeIdentifier Condition="'$(RuntimeIdentifier)' == '' And '$(IsMacOS)' == 'true'">osx-arm64</RuntimeIdentifier>
     <RuntimeIdentifier Condition="'$(RuntimeIdentifier)' == '' And '$(IsLinux)' == 'true'">linux-x64</RuntimeIdentifier>
     <EverywhereModPlatform Condition="'$(EverywhereModPlatform)' == '' And '$(RuntimeIdentifier)' != ''">$(RuntimeIdentifier)</EverywhereModPlatform>
     <EverywhereModPlatform Condition="'$(EverywhereModPlatform)' == ''">win-x64</EverywhereModPlatform>
 
-    <TargetFramework Condition="$([System.String]::Copy('$(EverywhereModPlatform)').StartsWith('win-'))">net11.0-windows10.0.19041.0</TargetFramework>
-    <TargetFramework Condition="$([System.String]::Copy('$(EverywhereModPlatform)').StartsWith('osx-'))">net11.0-macos</TargetFramework>
-    <TargetFramework Condition="'$(TargetFramework)' == ''">net11.0</TargetFramework>
-
-    <DefineConstants Condition="$([System.String]::Copy('$(EverywhereModPlatform)').StartsWith('win-'))">$(DefineConstants);WINDOWS</DefineConstants>
-    <DefineConstants Condition="$([System.String]::Copy('$(EverywhereModPlatform)').StartsWith('osx-'))">$(DefineConstants);MACOS</DefineConstants>
-    <DefineConstants Condition="$([System.String]::Copy('$(EverywhereModPlatform)').StartsWith('linux-'))">$(DefineConstants);LINUX</DefineConstants>
-
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
-    <Version>1.0.0</Version>
-    <EverywhereModId>everywhere.speech</EverywhereModId>
-    <EverywhereModCategory>general</EverywhereModCategory>
-    <EverywhereModDefaultEnabled>false</EverywhereModDefaultEnabled>
     <EverywhereModEntryType>Everywhere.Mods.Speech.SpeechMod</EverywhereModEntryType>
-    <EverywhereModIcon>Assets/Speech.svg</EverywhereModIcon>
-    <EverywhereModRepositoryDirectory>mods/speech/Everywhere.Mods.Speech</EverywhereModRepositoryDirectory>
     <EverywhereI18NNamespace>Everywhere.Mods.Speech.I18N</EverywhereI18NNamespace>
     <RootNamespace>Everywhere.Mods.Speech</RootNamespace>
   </PropertyGroup>
-
-  <ItemGroup>
-    <EverywhereModLocalization Include="en">
-      <Name>Speech Recognition</Name>
-      <Description>Provides extensible voice input for the chat composer and text selection toolbar, unified microphone capture, and native system speech engines.</Description>
-      <Readme>README.md</Readme>
-    </EverywhereModLocalization>
-    <EverywhereModLocalization Include="zh-hans">
-      <Name>语音识别</Name>
-      <Description>为聊天输入框和划词工具栏提供可扩展的语音输入能力、统一麦克风采集与系统原生语音识别引擎。</Description>
-      <Readme>README.zh-Hans.md</Readme>
-    </EverywhereModLocalization>
-  </ItemGroup>
 
   <ItemGroup>
     <PackageReference Include="Hexa.NET.MiniAudio"/>
@@ -56,11 +32,9 @@
   </ItemGroup>
 
   <ItemGroup>
+    <InternalsVisibleTo Include="Everywhere.Mods.Speech.MacOS"/>
     <InternalsVisibleTo Include="Everywhere.Mods.Speech.Tests"/>
-  </ItemGroup>
-
-  <ItemGroup>
-    <Content Include="../../../LICENSE" Link="LICENSE" CopyToOutputDirectory="PreserveNewest"/>
+    <InternalsVisibleTo Include="Everywhere.Mods.Speech.Windows"/>
   </ItemGroup>
 
   <Import Project="../../../Everywhere/src/Everywhere.Modding.Sdk/Sdk/Sdk.targets"/>

@@ -3,14 +3,8 @@
   <Import Project="../../../Everywhere/src/Everywhere.Modding.Sdk/Sdk/Sdk.props"/>
 
   <PropertyGroup>
-    <TargetFramework Condition="'$(IsWindows)' == 'true'">net11.0-windows10.0.19041.0</TargetFramework>
-    <TargetFramework Condition="'$(IsMacOS)' == 'true'">net11.0-macos</TargetFramework>
-    <TargetFramework Condition="'$(TargetFramework)' == ''">net11.0</TargetFramework>
+    <TargetFramework>net11.0</TargetFramework>
     <TargetFrameworkPrefix>net11.0</TargetFrameworkPrefix>
-
-    <DefineConstants Condition="'$(IsWindows)' == 'true'">$(DefineConstants);WINDOWS</DefineConstants>
-    <DefineConstants Condition="'$(IsMacOS)' == 'true'">$(DefineConstants);MACOS</DefineConstants>
-    <DefineConstants Condition="'$(IsLinux)' == 'true'">$(DefineConstants);LINUX</DefineConstants>
 
     <EverywhereModRole>Test</EverywhereModRole>
     <RootNamespace>Everywhere.Mods.Speech.Tests</RootNamespace>

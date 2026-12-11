@@ -11,11 +11,6 @@ using Everywhere.Modding.Abstractions;
 using Everywhere.Mods.Speech.Abstractions;
 using Everywhere.Mods.Speech.Audio;
 using Everywhere.Mods.Speech.Configuration;
-#if WINDOWS
-using Everywhere.Mods.Speech.Engines.WinRT;
-#elif MACOS
-using Everywhere.Mods.Speech.Engines.Apple;
-#endif
 using Everywhere.Mods.Speech.Services;
 using Everywhere.ViewModels;
 using Everywhere.Views.Pages;
@@ -27,16 +22,18 @@ namespace Everywhere.Mods.Speech;
 
 /// <summary>
 /// Entrypoint for the base Speech Recognition mod (<c>everywhere.speech</c>).
-/// Provides audio capture, OS native engines, extensible engine contracts, settings UI, and composer integration.
+/// Provides audio capture, extensible engine contracts, settings UI, and composer integration.
+/// Platform entry assemblies subclass this type and override <see cref="CreateBuiltInEngine"/>
+/// to supply an OS-native recognition engine without coupling the core assembly to platform TFMs.
 /// </summary>
-public sealed class SpeechMod : IMod, IAsyncDisposable
+public class SpeechMod : IMod, IAsyncDisposable
 {
     private IDisposable? _localeRegistration;
     private MiniAudioContext? _audioContext;
     private MiniAudioDeviceManager? _deviceManager;
     private IAsyncDisposable? _settingsEngine;
     private IAsyncDisposable? _builtInEngineRegistration;
-    private IDisposable? _builtInEngineDisposable;
+    private ISpeechRecognitionEngine? _builtInEngine;
     private SpeechRecognitionService? _service;
     private ChatInputSpeechConnector? _connector;
     private SpeechSettings? _settings;
@@ -73,7 +70,12 @@ public sealed class SpeechMod : IMod, IAsyncDisposable
                 cancellationToken: cancellationToken)
             .ConfigureAwait(false);
 
-        RegisterBuiltInEngine(context, settings, launcher, loggerFactory);
+        var storage = context.Services.GetService<IKeyValueStorage>() ?? InMemoryKeyValueStorage.Shared;
+        if (CreateBuiltInEngine(context, settings, storage, launcher, loggerFactory) is { } builtInEngine)
+        {
+            _builtInEngine = builtInEngine;
+            _builtInEngineRegistration = SpeechRecognitionRegistry.RegisterEngine(builtInEngine);
+        }
 
         _service = new SpeechRecognitionService(
             settings,
@@ -135,7 +137,14 @@ public sealed class SpeechMod : IMod, IAsyncDisposable
             _categoryRegistration = null;
             if (Application.Current is not null && !Dispatcher.UIThread.CheckAccess())
             {
-                await Dispatcher.UIThread.InvokeAsync((Func<Task>)(() => categoryReg.DisposeAsync().AsTask())).ConfigureAwait(false);
+                try
+                {
+                    await Dispatcher.UIThread.InvokeAsync((Func<Task>)(() => categoryReg.DisposeAsync().AsTask())).ConfigureAwait(false);
+                }
+                catch (OperationCanceledException)
+                {
+                    // UI dispatcher is shutting down during app exit.
+                }
             }
             else
             {
@@ -155,8 +164,19 @@ public sealed class SpeechMod : IMod, IAsyncDisposable
             await engineReg.DisposeAsync().ConfigureAwait(false);
         }
 
-        _builtInEngineDisposable?.Dispose();
-        _builtInEngineDisposable = null;
+        if (_builtInEngine is { } builtInEngine)
+        {
+            _builtInEngine = null;
+            switch (builtInEngine)
+            {
+                case IAsyncDisposable asyncDisposable:
+                    await asyncDisposable.DisposeAsync().ConfigureAwait(false);
+                    break;
+                case IDisposable disposable:
+                    disposable.Dispose();
+                    break;
+            }
+        }
 
         SpeechRecognitionRegistry.AudioDevices = null;
         _deviceManager = null;
@@ -179,35 +199,19 @@ public sealed class SpeechMod : IMod, IAsyncDisposable
         SpeechRecognitionRegistry.ClearForUnload();
     }
 
-    private void RegisterBuiltInEngine(
+    /// <summary>
+    /// Creates an optional OS-native built-in speech recognition engine for platform entry mods.
+    /// </summary>
+    protected virtual ISpeechRecognitionEngine? CreateBuiltInEngine(
         IModContext context,
         SpeechSettings settings,
+        IKeyValueStorage keyValueStorage,
         ILauncher launcher,
         ILoggerFactory loggerFactory
-    )
-    {
-#if WINDOWS
-        var storage = context.Services.GetService<IKeyValueStorage>() ?? InMemoryKeyValueStorage.Shared;
-        var engine = new WinRTSpeechRecognitionEngine(
-            settings,
-            storage,
-            launcher,
-            loggerFactory.CreateLogger<WinRTSpeechRecognitionEngine>());
-        _builtInEngineDisposable = engine;
-        _builtInEngineRegistration = SpeechRecognitionRegistry.RegisterEngine(engine);
-#elif MACOS
-        var storage = context.Services.GetService<IKeyValueStorage>() ?? InMemoryKeyValueStorage.Shared;
-        var engine = new AppleSpeechRecognitionEngine(
-            settings,
-            storage,
-            loggerFactory.CreateLogger<AppleSpeechRecognitionEngine>());
-        _builtInEngineDisposable = engine;
-        _builtInEngineRegistration = SpeechRecognitionRegistry.RegisterEngine(engine);
-#endif
-    }
+    ) => null;
 
     private static void OpenSpeechSettingsCategory() =>
-        WeakReferenceMessenger.Default.Send(
+        WeakReferenceMessenger.Default.Send<ApplicationMessage>(
             new ShowWindowMessage(
                 ShowWindowMessage.MainWindow,
                 $"{nameof(SettingsPage)}/{SpeechSettingsCategory.CategoryRouteKey}"));

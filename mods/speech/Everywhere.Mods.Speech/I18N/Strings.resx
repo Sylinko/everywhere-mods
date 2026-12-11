@@ -189,7 +189,7 @@
     <value>Please enable "Online speech recognition" in Windows Privacy Settings to use Windows speech recognition.</value>
   </data>
   <data name="WinRTSpeechRecognitionEngine_Notification_CheckSpeechPrivacyPolicy" xml:space="preserve">
-    <value>Windows Speech Recognition requires "Online speech recognition" to be enabled in Windows Privacy Settings.</value>
+    <value>Windows Speech Recognition requires "Online speech recognition" to be enabled in Windows Privacy Settings. Ignore this if it is already enabled.</value>
   </data>
   <data name="WinRTSpeechRecognitionEngine_Notification_MicrophoneUnavailable" xml:space="preserve">
     <value>Windows microphone access is disabled or unavailable.</value>
@@ -211,5 +211,14 @@
   </data>
   <data name="AppleSpeechRecognitionEngine_Notification_PermissionDenied" xml:space="preserve">
     <value>Speech recognition or microphone permission was denied in System Settings.</value>
+  </data>
+  <data name="AppleSpeechRecognitionEngine_Notification_OpenSettings" xml:space="preserve">
+    <value>Open System Settings</value>
+  </data>
+  <data name="AppleSpeechRecognitionEngine_Notification_CheckDictation" xml:space="preserve">
+    <value>Apple Speech Recognition requires "Dictation" to be enabled in System Settings → Keyboard. Ignore this if it is already enabled.</value>
+  </data>
+  <data name="AppleSpeechRecognitionEngine_Notification_EnableDictation" xml:space="preserve">
+    <value>Please enable "Dictation" in System Settings → Keyboard to use Apple Speech Recognition.</value>
   </data>
 </root>

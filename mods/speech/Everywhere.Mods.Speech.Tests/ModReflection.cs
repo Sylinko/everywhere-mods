@@ -37,8 +37,13 @@ internal static class ModReflection
     }
 
     [MethodImpl(MethodImplOptions.NoInlining)]
-    public static object CreateInterfaceProxy(Type interfaceType, Func<string, object?[]?, object?> handler)
+    public static object CreateInterfaceProxy(
+        Type interfaceType,
+        Func<string, object?[]?, object?> handler,
+        params Type[] additionalInterfaces
+    )
     {
+        Type[] declaredInterfaces = [interfaceType, .. additionalInterfaces];
         var dynamicAsm = AssemblyBuilder.DefineDynamicAssembly(
             new AssemblyName($"CollectibleProxy_{Guid.NewGuid():N}"),
             AssemblyBuilderAccess.RunAndCollect);
@@ -47,14 +52,14 @@ internal static class ModReflection
             "ProxyImpl",
             TypeAttributes.Public | TypeAttributes.Sealed | TypeAttributes.Class,
             typeof(object),
-            [interfaceType]);
+            declaredInterfaces);
 
         var handlerField = typeBuilder.DefineField(
             "_handler",
             typeof(Func<string, object?[]?, object?>),
             FieldAttributes.Public);
 
-        var allInterfaces = new[] { interfaceType }.Concat(interfaceType.GetInterfaces()).Distinct();
+        var allInterfaces = declaredInterfaces.Concat(declaredInterfaces.SelectMany(t => t.GetInterfaces())).Distinct();
         var emitted = new HashSet<string>(StringComparer.Ordinal);
 
         foreach (var iface in allInterfaces)

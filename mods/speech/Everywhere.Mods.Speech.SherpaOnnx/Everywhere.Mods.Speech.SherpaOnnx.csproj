@@ -3,17 +3,12 @@
   <Import Project="../../../Everywhere/src/Everywhere.Modding.Sdk/Sdk/Sdk.props"/>
 
   <PropertyGroup>
+    <RuntimeIdentifiers>win-x64;osx-arm64;osx-x64;linux-x64</RuntimeIdentifiers>
     <RuntimeIdentifier Condition="'$(RuntimeIdentifier)' == '' And '$(IsWindows)' == 'true'">win-x64</RuntimeIdentifier>
     <RuntimeIdentifier Condition="'$(RuntimeIdentifier)' == '' And '$(IsMacOS)' == 'true'">osx-arm64</RuntimeIdentifier>
     <RuntimeIdentifier Condition="'$(RuntimeIdentifier)' == '' And '$(IsLinux)' == 'true'">linux-x64</RuntimeIdentifier>
     <EverywhereModPlatform Condition="'$(EverywhereModPlatform)' == '' And '$(RuntimeIdentifier)' != ''">$(RuntimeIdentifier)</EverywhereModPlatform>
     <EverywhereModPlatform Condition="'$(EverywhereModPlatform)' == ''">win-x64</EverywhereModPlatform>
-
-    <_SpeechBaseTargetFramework Condition="$([System.String]::Copy('$(EverywhereModPlatform)').StartsWith('win-'))">net11.0-windows10.0.19041.0</_SpeechBaseTargetFramework>
-    <_SpeechBaseTargetFramework Condition="$([System.String]::Copy('$(EverywhereModPlatform)').StartsWith('osx-'))">net11.0-macos</_SpeechBaseTargetFramework>
-    <_SpeechBaseTargetFramework Condition="'$(_SpeechBaseTargetFramework)' == ''">net11.0</_SpeechBaseTargetFramework>
-    <!-- Compile-time reference points to the Windows-built base mod assembly while Sherpa-ONNX targets net11.0. -->
-    <NoWarn>$(NoWarn);CA1416</NoWarn>
 
     <Version>1.0.0</Version>
     <EverywhereModId>everywhere.speech.sherpa-onnx</EverywhereModId>
@@ -50,15 +45,9 @@
   <ItemGroup>
     <ProjectReference
       Include="../Everywhere.Mods.Speech/Everywhere.Mods.Speech.csproj"
-      ReferenceOutputAssembly="false"
       Private="false"
-      ExcludeAssets="all"
-      SkipGetTargetFrameworkProperties="true"
-      AdditionalProperties="RuntimeIdentifier=$(EverywhereModPlatform);EverywhereModPlatform=$(EverywhereModPlatform)"
-      GlobalPropertiesToRemove="$([System.String]::Copy(';$(_EverywhereHostPropertiesToRemove);').Replace(';RuntimeIdentifier;', ';').Replace(';EverywhereModPlatform;', ';').Trim(';'));TargetFramework"/>
-    <Reference Include="../Everywhere.Mods.Speech/bin/$(Configuration)/$(_SpeechBaseTargetFramework)/$(EverywhereModPlatform)/Everywhere.Mods.Speech.dll">
-      <Private>false</Private>
-    </Reference>
+      IncludeAssets="compile"
+      GlobalPropertiesToRemove="$(_EverywhereHostPropertiesToRemove);TargetFramework"/>
   </ItemGroup>
 
   <ItemGroup>
@@ -87,20 +76,5 @@
   </ItemGroup>
 
   <Import Project="../../../Everywhere/src/Everywhere.Modding.Sdk/Sdk/Sdk.targets"/>
-
-  <!-- Preserve RuntimeIdentifier and EverywhereModPlatform when building the base speech mod
-       so cross-RID packs (e.g. osx-x64 on an osx-arm64 runner) resolve the matching base variant. -->
-  <Target Name="_PreserveBaseSpeechPlatformProperties"
-          AfterTargets="EverywherePrepareHostProjectReferences"
-          BeforeTargets="AssignProjectConfiguration">
-    <PropertyGroup>
-      <_BaseSpeechPropertiesToRemove>$([System.String]::Copy(';$(_EverywhereHostPropertiesToRemove);').Replace(';RuntimeIdentifier;', ';').Replace(';EverywhereModPlatform;', ';').Trim(';'));TargetFramework</_BaseSpeechPropertiesToRemove>
-    </PropertyGroup>
-    <ItemGroup>
-      <ProjectReference Update="../Everywhere.Mods.Speech/Everywhere.Mods.Speech.csproj">
-        <GlobalPropertiesToRemove>$(_BaseSpeechPropertiesToRemove)</GlobalPropertiesToRemove>
-      </ProjectReference>
-    </ItemGroup>
-  </Target>
 
 </Project>

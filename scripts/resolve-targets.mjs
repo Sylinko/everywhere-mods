@@ -32,17 +32,45 @@ function parseArgs(argv) {
   return options;
 }
 
+function readProjectXmlStack(csprojPath, visited = new Set()) {
+  const fullPath = path.resolve(csprojPath);
+  if (visited.has(fullPath) || !fs.existsSync(fullPath)) {
+    return [];
+  }
+  visited.add(fullPath);
+
+  const xml = fs.readFileSync(fullPath, "utf8");
+  const list = [xml];
+  const projectDir = path.dirname(fullPath);
+  const importRegex = /<Import\s+[^>]*Project\s*=\s*["']([^"']+)["'][^>]*\/?>/gi;
+  for (const match of xml.matchAll(importRegex)) {
+    const rawImport = match[1].trim();
+    if (!rawImport || rawImport.includes("$(")) continue;
+    const importedPath = path.resolve(projectDir, rawImport);
+    if (fs.existsSync(importedPath)) {
+      list.push(...readProjectXmlStack(importedPath, visited));
+    }
+  }
+  return list;
+}
+
+function readTagFromStack(xmlList, tagName) {
+  const pattern = new RegExp(`<${tagName}[^>]*>\\s*([^<\\s][^<]*?)\\s*</${tagName}>`, "i");
+  for (const xml of xmlList) {
+    const match = pattern.exec(xml);
+    if (match) return match[1].trim();
+  }
+  return null;
+}
+
 function readCsprojVersion(csprojPath) {
-  const xml = fs.readFileSync(csprojPath, "utf8");
-  const versionMatch = /<Version>\s*([^<\s]+)\s*<\/Version>/i.exec(xml);
-  const idMatch = /<EverywhereModId>\s*([^<\s]+)\s*<\/EverywhereModId>/i.exec(xml);
-  if (!versionMatch || !idMatch) {
+  const xmlList = readProjectXmlStack(csprojPath);
+  const version = readTagFromStack(xmlList, "Version");
+  const id = readTagFromStack(xmlList, "EverywhereModId");
+  if (!version || !id) {
     throw new Error(`Could not parse <Version> and <EverywhereModId> from '${csprojPath}'.`);
   }
-  return {
-    id: idMatch[1],
-    version: versionMatch[1],
-  };
+  return { id, version };
 }
 
 function resolveSelection(manifest, options) {
@@ -111,7 +139,7 @@ function resolveSelection(manifest, options) {
         runnerSet.add(runner);
         packTasks.push({
           id: mod.id,
-          project: mod.project,
+          project: target.project || mod.project,
           runner,
           platform: target.platform,
           category: mod.category || "",

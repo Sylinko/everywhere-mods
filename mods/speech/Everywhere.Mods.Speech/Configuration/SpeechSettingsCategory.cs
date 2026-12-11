@@ -59,7 +59,14 @@ internal sealed class SpeechSettingsCategory : ISettingsCategory, IDisposable
 
         if (Application.Current is not null && !Dispatcher.UIThread.CheckAccess())
         {
-            Dispatcher.UIThread.Invoke(ClearOnUIThread);
+            try
+            {
+                Dispatcher.UIThread.Invoke(ClearOnUIThread);
+            }
+            catch (OperationCanceledException)
+            {
+                // UI dispatcher is shutting down during app exit.
+            }
         }
         else
         {

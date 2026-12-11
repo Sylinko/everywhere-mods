@@ -260,7 +260,14 @@ public sealed partial class SpeechRecognitionService : ObservableObject, IAsyncD
         await CancelSessionAsync().ConfigureAwait(false);
         if (Application.Current is not null && !Dispatcher.UIThread.CheckAccess())
         {
-            await Dispatcher.UIThread.InvokeAsync(ClearStateOnUiThread).GetTask().ConfigureAwait(false);
+            try
+            {
+                await Dispatcher.UIThread.InvokeAsync(ClearStateOnUiThread).GetTask().ConfigureAwait(false);
+            }
+            catch (OperationCanceledException)
+            {
+                // UI dispatcher is shutting down during app exit.
+            }
         }
         else
         {
@@ -296,6 +303,7 @@ public sealed partial class SpeechRecognitionService : ObservableObject, IAsyncD
             await foreach (var update in session.RecognizeAsync(active.SessionCts.Token).ConfigureAwait(false))
             {
                 HandleUpdate(update, onPreview, onCommit, onReset);
+                if (update is SpeechRecognitionUpdate.Completed) break;
             }
         }
         catch (OperationCanceledException)
@@ -330,6 +338,7 @@ public sealed partial class SpeechRecognitionService : ObservableObject, IAsyncD
             await foreach (var update in session.RecognizeAsync(capture.Frames, active.SessionCts.Token).ConfigureAwait(false))
             {
                 HandleUpdate(update, onPreview, onCommit, onReset);
+                if (update is SpeechRecognitionUpdate.Completed) break;
             }
         }
         catch (OperationCanceledException)

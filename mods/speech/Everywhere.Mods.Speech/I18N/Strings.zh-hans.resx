@@ -189,7 +189,7 @@
     <value>请在 Windows 隐私设置中开启“在线语音识别”以使用 Windows 语音识别。</value>
   </data>
   <data name="WinRTSpeechRecognitionEngine_Notification_CheckSpeechPrivacyPolicy" xml:space="preserve">
-    <value>使用 Windows 语音识别需要在 Windows 隐私设置中允许“在线语音识别”。</value>
+    <value>使用 Windows 语音识别需要在 Windows 隐私设置中允许“在线语音识别”。如果已开启请忽略。</value>
   </data>
   <data name="WinRTSpeechRecognitionEngine_Notification_MicrophoneUnavailable" xml:space="preserve">
     <value>Windows 麦克风权限被禁用或当前不可用。</value>
@@ -211,5 +211,14 @@
   </data>
   <data name="AppleSpeechRecognitionEngine_Notification_PermissionDenied" xml:space="preserve">
     <value>系统设置中未授予语音识别或麦克风权限。</value>
+  </data>
+  <data name="AppleSpeechRecognitionEngine_Notification_OpenSettings" xml:space="preserve">
+    <value>打开系统设置</value>
+  </data>
+  <data name="AppleSpeechRecognitionEngine_Notification_CheckDictation" xml:space="preserve">
+    <value>使用 Apple 语音识别需要在“系统设置 → 键盘”中开启“听写”。如果已开启请忽略。</value>
+  </data>
+  <data name="AppleSpeechRecognitionEngine_Notification_EnableDictation" xml:space="preserve">
+    <value>请在“系统设置 → 键盘”中开启“听写”以使用 Apple 语音识别。</value>
   </data>
 </root>

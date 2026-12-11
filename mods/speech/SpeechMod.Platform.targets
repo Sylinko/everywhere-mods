@@ -1,0 +1,29 @@
+<Project>
+  <!-- Preserve RuntimeIdentifier and EverywhereModPlatform when building the base speech mod
+       so cross-RID packs resolve matching Hexa.NET.MiniAudio native assets. -->
+  <Target Name="_PreserveBaseSpeechPlatformProperties"
+          Condition="'$(EverywhereModPlatform)' != ''"
+          AfterTargets="EverywherePrepareHostProjectReferences"
+          BeforeTargets="AssignProjectConfiguration">
+    <PropertyGroup>
+      <_BaseSpeechPropertiesToRemove>$([System.String]::Copy(';$(_EverywhereHostPropertiesToRemove);').Replace(';RuntimeIdentifier;', ';').Replace(';EverywhereModPlatform;', ';').Trim(';'));TargetFramework</_BaseSpeechPropertiesToRemove>
+    </PropertyGroup>
+    <ItemGroup>
+      <ProjectReference Update="../Everywhere.Mods.Speech/Everywhere.Mods.Speech.csproj">
+        <Private>true</Private>
+        <CopyLocalSatelliteAssemblies>true</CopyLocalSatelliteAssemblies>
+        <AdditionalProperties>RuntimeIdentifier=$(EverywhereModPlatform);EverywhereModPlatform=$(EverywhereModPlatform)</AdditionalProperties>
+        <GlobalPropertiesToRemove>$(_BaseSpeechPropertiesToRemove)</GlobalPropertiesToRemove>
+      </ProjectReference>
+    </ItemGroup>
+  </Target>
+
+  <!-- Prevent transitive host/project-reference PDB and XML doc files from leaking into mod archives. -->
+  <Target Name="_ExcludeReferenceDocAndDebugSymbolsFromPack"
+          BeforeTargets="_EverywherePrepareStageInputs">
+    <ItemGroup>
+      <ReferenceCopyLocalPaths Remove="@(ReferenceCopyLocalPaths)"
+                               Condition="'%(Extension)' == '.pdb' Or '%(Extension)' == '.xml'"/>
+    </ItemGroup>
+  </Target>
+</Project>

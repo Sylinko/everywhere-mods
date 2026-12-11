@@ -17,9 +17,9 @@
       "project": "mods/speech/Everywhere.Mods.Speech/Everywhere.Mods.Speech.csproj",
       "testProject": "mods/speech/Everywhere.Mods.Speech.Tests/Everywhere.Mods.Speech.Tests.csproj",
       "targets": [
-        { "platform": "win-x64", "runner": "windows-latest" },
-        { "platform": "osx-arm64", "runner": "xcode-27" },
-        { "platform": "osx-x64", "runner": "xcode-27" },
+        { "platform": "win-x64", "runner": "windows-latest", "project": "mods/speech/Everywhere.Mods.Speech.Windows/Everywhere.Mods.Speech.Windows.csproj" },
+        { "platform": "osx-arm64", "runner": "xcode-27", "project": "mods/speech/Everywhere.Mods.Speech.MacOS/Everywhere.Mods.Speech.MacOS.csproj" },
+        { "platform": "osx-x64", "runner": "xcode-27", "project": "mods/speech/Everywhere.Mods.Speech.MacOS/Everywhere.Mods.Speech.MacOS.csproj" },
         { "platform": "linux-x64", "runner": "ubuntu-24.04" }
       ],
       "category": "general",

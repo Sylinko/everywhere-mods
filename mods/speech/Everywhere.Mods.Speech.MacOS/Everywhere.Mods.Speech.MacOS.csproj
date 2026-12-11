@@ -1,0 +1,47 @@
+<Project>
+
+  <Import Project="../../../Everywhere/src/Everywhere.Modding.Sdk/Sdk/Sdk.props"/>
+  <Import Project="../SpeechMod.Common.props"/>
+
+  <PropertyGroup Condition="'$(IsMacOS)' == 'true'">
+    <RuntimeIdentifiers>osx-arm64;osx-x64</RuntimeIdentifiers>
+    <RuntimeIdentifier Condition="'$(RuntimeIdentifier)' == ''">osx-arm64</RuntimeIdentifier>
+    <EverywhereModPlatform Condition="'$(EverywhereModPlatform)' == '' And '$(RuntimeIdentifier)' != ''">$(RuntimeIdentifier)</EverywhereModPlatform>
+    <EverywhereModPlatform Condition="'$(EverywhereModPlatform)' == ''">osx-arm64</EverywhereModPlatform>
+    <TargetFramework>net11.0-macos</TargetFramework>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <TargetFramework Condition="'$(TargetFramework)' == ''">net11.0</TargetFramework>
+
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <EverywhereModEntryType>Everywhere.Mods.Speech.MacOS.MacOSSpeechMod</EverywhereModEntryType>
+    <RootNamespace>Everywhere.Mods.Speech.MacOS</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup Condition="'$(TargetFramework)' != 'net11.0-macos'">
+    <Compile Remove="**/*.cs"/>
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference
+      Condition="'$(EverywhereModPlatform)' != ''"
+      Include="../Everywhere.Mods.Speech/Everywhere.Mods.Speech.csproj"
+      AdditionalProperties="RuntimeIdentifier=$(EverywhereModPlatform);EverywhereModPlatform=$(EverywhereModPlatform)"
+      GlobalPropertiesToRemove="$([System.String]::Copy(';$(_EverywhereHostPropertiesToRemove);').Replace(';RuntimeIdentifier;', ';').Replace(';EverywhereModPlatform;', ';').Trim(';'));TargetFramework"/>
+    <ProjectReference
+      Condition="'$(EverywhereModPlatform)' == ''"
+      Include="../Everywhere.Mods.Speech/Everywhere.Mods.Speech.csproj"
+      GlobalPropertiesToRemove="$(_EverywhereHostPropertiesToRemove);TargetFramework"/>
+    <ProjectReference
+      Include="$(EverywhereRepoRoot)src/Everywhere.Modding.Sdk/Everywhere.Modding.Sdk.csproj"
+      ReferenceOutputAssembly="false"
+      Private="false"
+      ExcludeAssets="all"
+      GlobalPropertiesToRemove="$(_EverywhereHostPropertiesToRemove);TargetFramework"/>
+  </ItemGroup>
+
+  <Import Project="../../../Everywhere/src/Everywhere.Modding.Sdk/Sdk/Sdk.targets"/>
+  <Import Project="../SpeechMod.Platform.targets"/>
+
+</Project>
