@@ -99,6 +99,7 @@ jobs:
         shell: pwsh
         run: |
           git config --global core.longpaths true
+          git config --global core.autocrlf false
           "MSBuildEnableWorkloadResolver=false" >> $env:GITHUB_ENV
 
       - uses: actions/checkout@v6
