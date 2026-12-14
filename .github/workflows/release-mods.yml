@@ -52,7 +52,7 @@ jobs:
       run_tests: ${{ steps.options.outputs.run_tests }}
       open_registry_pr: ${{ steps.options.outputs.open_registry_pr }}
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
         with:
           persist-credentials: false
 
@@ -106,7 +106,7 @@ jobs:
           git config --global core.autocrlf false
           "MSBuildEnableWorkloadResolver=false" >> $env:GITHUB_ENV
 
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
         with:
           submodules: recursive
           fetch-depth: 1
@@ -116,7 +116,7 @@ jobs:
         with:
           node-version: '24'
 
-      - uses: actions/setup-dotnet@v5
+      - uses: actions/setup-dotnet@v6
         with:
           global-json-file: global.json
 
@@ -196,7 +196,7 @@ jobs:
 
       - name: Attest universal mod packages
         if: steps.check_universal_zips.outputs.has_zips == 'true'
-        uses: actions/attest-build-provenance@v2
+        uses: actions/attest-build-provenance@v4
         with:
           subject-path: 'dist/*.zip'
 
@@ -216,7 +216,7 @@ jobs:
       id-token: write
       attestations: write
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
         with:
           submodules: ${{ needs.plan.outputs.has_multi_platform == 'true' && 'recursive' || 'false' }}
           persist-credentials: false
@@ -231,7 +231,7 @@ jobs:
           merge-multiple: true
           path: dist
 
-      - uses: actions/setup-dotnet@v5
+      - uses: actions/setup-dotnet@v6
         if: needs.plan.outputs.has_multi_platform == 'true'
         with:
           global-json-file: global.json
@@ -275,7 +275,7 @@ jobs:
 
       - name: Attest merged multi-platform mod packages
         if: needs.plan.outputs.has_multi_platform == 'true' && steps.merged_zips.outputs.has_zips == 'true'
-        uses: actions/attest-build-provenance@v2
+        uses: actions/attest-build-provenance@v4
         with:
           subject-path: ${{ steps.merged_zips.outputs.subject_paths }}
 
