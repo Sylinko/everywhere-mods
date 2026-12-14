@@ -33,7 +33,7 @@ Everywhere's mod manager is **not locked to a single store**. You can subscribe 
 flowchart LR
     subgraph Creators["Three Publishing Paths"]
         direction TB
-        A["Path A: Source PR here<br/>mods/community/&lt;mod-id&gt;/"]
+        A["Path A: Source PR here<br/>community-mods/&lt;mod-id&gt;/"]
         B["Path B: Independent Repo<br/>mods/&lt;mod-id&gt;/mod.json PR"]
         C["Path C: Self-Hosted Source<br/>Signed index.json on any HTTPS URL"]
     end
@@ -50,7 +50,7 @@ flowchart LR
 | Distribution Path | Best For | Trust & Publishing Model |
 | :--- | :--- | :--- |
 | **Self-hosted source** | Rapid iteration, niche workflows, or private team feeds | Run `Everywhere.Modding.Sdk build-index`, host anywhere, share URL + Public Key. No official review required. |
-| **Source PR to `everywhere-mods`** | Search providers, chat tools, themes, and focused utilities | Add source under [`mods/community/`](mods/). Official CI packs releases and syncs PRs to the official registry. |
+| **Source PR to `everywhere-mods`** | Search providers, chat tools, themes, and focused utilities | Add source under [`community-mods/`](community-mods/). Official CI packs releases and syncs PRs to the official registry. |
 | **Manifest PR to `everywhere-mod-registry`** | Larger mods with custom CI or independent release cadences | Publish immutable `.zip` releases in your own repo and open a [`mod.json` PR](https://github.com/Sylinko/everywhere-mod-registry). |
 
 <a id="mods-catalog"></a>
@@ -87,7 +87,7 @@ Everywhere ships with a built-in **Creator** mod, the `everywhere-mod` skill, an
 **Chat Tool — Quick Note**
 
 ```text
-Create a mod with id alice.quick-note under mods/community/alice.quick-note/
+Create a mod with id alice.quick-note under community-mods/alice.quick-note/
 that adds a "Quick Note" chat tool saving timestamped Markdown notes into
 the mod data folder. Pack and verify unload in the Dev Host.
 ```
@@ -113,7 +113,7 @@ IModSettingsRegistry.
 Prerequisites: [.NET 11 SDK](https://dotnet.microsoft.com/download) and Node.js 24+.
 
 ```bash
-# 1. Create a community mod skeleton under mods/community/<id>/
+# 1. Create a community mod skeleton under community-mods/<id>/
 node scripts/new-mod.mjs \
   --id alice.my-tool \
   --name "My Tool" \
@@ -124,7 +124,7 @@ node scripts/new-mod.mjs \
 
 # 2. Point Everywhere.local.props at your local Everywhere install
 #    (or init the Everywhere submodule), then pack the archive
-dotnet build mods/community/alice.my-tool -c Release -t:EverywherePack
+dotnet build community-mods/alice.my-tool -c Release -t:EverywherePack
 
 # 3. Update the README showcase & CODEOWNERS, then verify before opening a PR
 node scripts/generate-catalog-readme.mjs && node scripts/validate-pr.mjs
@@ -139,4 +139,4 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for naming boundaries, icon size limits (
 - [CONTRIBUTING.md](CONTRIBUTING.md) — Community submission rules, local build options, and pre-PR checks.
 - [docs/RELEASING.md](docs/RELEASING.md) — Maintainer release workflow, registry PR automation, and signing boundaries.
 - [TRADEMARK.md](https://github.com/Sylinko/Everywhere/blob/main/TRADEMARK.md) — Brand guidelines and reserved `everywhere*` / `sylinko*` identifiers.
-- [LICENSE](LICENSE) — Official repository mods are licensed under **AGPL-3.0-only**; community mods under `mods/community/<mod-id>/` carry their own declared open-source license and [`EXCEPTIONS`](https://github.com/Sylinko/Everywhere/blob/main/EXCEPTIONS) permission.
+- [LICENSE](LICENSE) — Official repository mods are licensed under **AGPL-3.0-only**; community mods under `community-mods/<mod-id>/` carry their own declared open-source license and [`EXCEPTIONS`](https://github.com/Sylinko/Everywhere/blob/main/EXCEPTIONS) permission.

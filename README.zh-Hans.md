@@ -33,7 +33,7 @@ Everywhere 的 Mod 管理器**不锁定单一商店**。开发者可以随时维
 flowchart LR
     subgraph Creators["三条发布与收编路径"]
         direction TB
-        A["路径 A：源码 PR 到本仓库<br/>mods/community/&lt;mod-id&gt;/"]
+        A["路径 A：源码 PR 到本仓库<br/>community-mods/&lt;mod-id&gt;/"]
         B["路径 B：独立仓库维护<br/>向 registry 提交 mod.json PR"]
         C["路径 C：第三方自建源<br/>签名 index.json 托管至任意 HTTPS 地址"]
     end
@@ -50,7 +50,7 @@ flowchart LR
 | 分发路径 | 适合场景 | 维护与审核方式 |
 | :--- | :--- | :--- |
 | **自建第三方源** | 快速实验、垂直场景、团队私有分发 | 用 `Everywhere.Modding.Sdk build-index` 签名生成 `index.json`，放至任意 HTTPS 地址即可订阅，**无需官方审核**。 |
-| **源码 PR 到 `everywhere-mods`** | 搜索引擎、聊天工具、主题外观、轻量实用插件 | 将源码放在 `mods/community/<mod-id>/`；合并后由官方 CI 打包发版并自动同步到官方商店，**零 CI 运维成本**。 |
+| **源码 PR 到 `everywhere-mods`** | 搜索引擎、聊天工具、主题外观、轻量实用插件 | 将源码放在 `community-mods/<mod-id>/`；合并后由官方 CI 打包发版并自动同步到官方商店，**零 CI 运维成本**。 |
 | **清单 PR 到 `everywhere-mod-registry`** | 体积较大或需要独立发版节奏的中大型 Mod | 在自己仓库发布不可变 `.zip` Release，提交 [`mod.json` PR](https://github.com/Sylinko/everywhere-mod-registry) 申请收录。 |
 
 <a id="mods-catalog"></a>
@@ -87,7 +87,7 @@ Everywhere 内置了 **Creator** 模组、`everywhere-mod` 开发技能与隔离
 **聊天工具 — 快速笔记**
 
 ```text
-在 mods/community/alice.quick-note/ 下创建一个 id 为 alice.quick-note 的 Mod：
+在 community-mods/alice.quick-note/ 下创建一个 id 为 alice.quick-note 的 Mod：
 提供“快速笔记”聊天工具，把带时间戳的 Markdown 笔记保存到 Mod 数据目录，
 并在 Dev Host 中验证打包与卸载。
 ```
@@ -113,7 +113,7 @@ Everywhere 内置了 **Creator** 模组、`everywhere-mod` 开发技能与隔离
 环境要求：[.NET 11 SDK](https://dotnet.microsoft.com/download) 与 Node.js 24+。
 
 ```bash
-# 1. 在 mods/community/<id>/ 生成社区 Mod 骨架
+# 1. 在 community-mods/<id>/ 生成社区 Mod 骨架
 node scripts/new-mod.mjs \
   --id alice.my-tool \
   --name "My Tool" \
@@ -126,7 +126,7 @@ node scripts/new-mod.mjs \
 
 # 2. 通过 Everywhere.local.props 指向本机安装的 Everywhere
 #    （或初始化 Everywhere 子模块），随后打包
-dotnet build mods/community/alice.my-tool -c Release -t:EverywherePack
+dotnet build community-mods/alice.my-tool -c Release -t:EverywherePack
 
 # 3. 同步目录展示墙与 CODEOWNERS，并通过静态校验
 node scripts/generate-catalog-readme.mjs && node scripts/validate-pr.mjs
@@ -141,4 +141,4 @@ node scripts/generate-catalog-readme.mjs && node scripts/validate-pr.mjs
 - [CONTRIBUTING.md](CONTRIBUTING.md) — 投稿规范、本地构建与 PR 前校验流程。
 - [docs/RELEASING.md](docs/RELEASING.md) — 维护者发版、自动化提 PR 与私钥签名边界说明。
 - [TRADEMARK.md](https://github.com/Sylinko/Everywhere/blob/main/TRADEMARK.md) — 品牌规范与保留命名（禁止使用 `everywhere*` / `sylinko*`）。
-- [LICENSE](LICENSE) — 本仓库官方扩展采用 **AGPL-3.0-only**；`mods/community/<mod-id>/` 下的社区 Mod 适用各自声明的开源协议与 [`EXCEPTIONS`](https://github.com/Sylinko/Everywhere/blob/main/EXCEPTIONS) 模组附加许可。
+- [LICENSE](LICENSE) — 本仓库官方扩展采用 **AGPL-3.0-only**；`community-mods/<mod-id>/` 下的社区 Mod 适用各自声明的开源协议与 [`EXCEPTIONS`](https://github.com/Sylinko/Everywhere/blob/main/EXCEPTIONS) 模组附加许可。

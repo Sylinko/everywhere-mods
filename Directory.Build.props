@@ -7,12 +7,8 @@
     <EverywhereModToolsDirectory Condition="'$(EverywhereModToolsDirectory)' == ''">$(EverywhereRepoRoot)src/Everywhere.Modding.Sdk/bin/$(Configuration)/net11.0</EverywhereModToolsDirectory>
     <EverywhereHost Condition="'$(EverywhereHost)' == ''">$(EverywhereRepoRoot)src/Everywhere.Core/Everywhere.Core.csproj</EverywhereHost>
 
-    <!-- Shared official mod metadata defaults -->
-    <EverywhereModAuthor Condition="'$(EverywhereModAuthor)' == ''">Sylinko Inc.</EverywhereModAuthor>
-    <EverywhereModHomepage Condition="'$(EverywhereModHomepage)' == ''">https://everywhere.sylinko.com</EverywhereModHomepage>
+    <!-- Shared repository-wide mod defaults -->
     <EverywhereModRepository Condition="'$(EverywhereModRepository)' == ''">https://github.com/Sylinko/everywhere-mods</EverywhereModRepository>
-    <EverywhereModLicense Condition="'$(EverywhereModLicense)' == ''">AGPL-3.0-only</EverywhereModLicense>
-    <EverywhereModLicenseFile Condition="'$(EverywhereModLicenseFile)' == ''">LICENSE</EverywhereModLicenseFile>
     <EverywhereHostVersion Condition="'$(EverywhereHostVersion)' == ''">[1.0.0-0,)</EverywhereHostVersion>
   </PropertyGroup>
 

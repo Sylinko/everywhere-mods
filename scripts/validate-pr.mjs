@@ -89,13 +89,13 @@ function main() {
     }
 
     const labels = Array.isArray(mod.entry.labels) ? mod.entry.labels : [];
-    const isUnderCommunityDir = mod.projectRel.startsWith("mods/community/");
+    const isUnderCommunityDir = mod.projectRel.startsWith("community-mods/");
     const hasCommunityLabel = labels.includes("community");
     const isCommunity = isUnderCommunityDir || hasCommunityLabel;
 
     if (isCommunity) {
-      if (!isUnderCommunityDir || mod.projectDirRel !== `mods/community/${id}`) {
-        errors.push(`Community mod '${id}' must reside directly under 'mods/community/${id}/' (found '${mod.projectDirRel}').`);
+      if (!isUnderCommunityDir || mod.projectDirRel !== `community-mods/${id}`) {
+        errors.push(`Community mod '${id}' must reside directly under 'community-mods/${id}/' (found '${mod.projectDirRel}').`);
       }
       if (mod.entry.group !== "community") {
         errors.push(`Community mod '${id}' must declare "group": "community" in mods.json.`);

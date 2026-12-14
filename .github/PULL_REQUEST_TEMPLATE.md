@@ -5,7 +5,7 @@
 
 ## Pre-Submit Checklist
 
-- [ ] Mod lives under `mods/community/<mod-id>/` with an author-scoped ID (no `everywhere*` or `sylinko*`) and its own `LICENSE` + `README.md`
+- [ ] Mod lives under `community-mods/<mod-id>/` with an author-scoped ID (no `everywhere*` or `sylinko*`) and its own `LICENSE` + `README.md`
 - [ ] Declared `<EverywhereModIcon>` exists and is `<= 32 KiB`
 - [ ] Built cleanly with `-c Release -t:EverywherePack` and tested load + disable in Everywhere (attach screenshot or brief note below)
 - [ ] Ran `node scripts/generate-catalog-readme.mjs` and `node scripts/validate-pr.mjs` with zero errors

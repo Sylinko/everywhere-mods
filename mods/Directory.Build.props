@@ -1,0 +1,11 @@
+<Project>
+  <Import Project="$([MSBuild]::GetPathOfFileAbove('Directory.Build.props', '$(MSBuildThisFileDirectory)../'))" />
+
+  <PropertyGroup>
+    <!-- Shared official mod metadata defaults -->
+    <EverywhereModAuthor Condition="'$(EverywhereModAuthor)' == ''">Sylinko Inc.</EverywhereModAuthor>
+    <EverywhereModHomepage Condition="'$(EverywhereModHomepage)' == ''">https://everywhere.sylinko.com</EverywhereModHomepage>
+    <EverywhereModLicense Condition="'$(EverywhereModLicense)' == ''">AGPL-3.0-only</EverywhereModLicense>
+    <EverywhereModLicenseFile Condition="'$(EverywhereModLicenseFile)' == ''">LICENSE</EverywhereModLicenseFile>
+  </PropertyGroup>
+</Project>

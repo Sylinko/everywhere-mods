@@ -128,7 +128,7 @@ function main() {
     throw new Error(`Mod '${options.id}' is already registered in mods.json.`);
   }
 
-  const modRelDir = `mods/community/${options.id}`;
+  const modRelDir = `community-mods/${options.id}`;
   const modAbsDir = path.join(repoRoot, modRelDir);
   if (fs.existsSync(modAbsDir)) {
     throw new Error(`Directory '${modRelDir}' already exists.`);
@@ -150,7 +150,7 @@ function main() {
       csprojRelPath,
       `<Project>
 
-  <Import Project="../../../Everywhere/src/Everywhere.Modding.Sdk/Sdk/Sdk.props"/>
+  <Import Project="../../Everywhere/src/Everywhere.Modding.Sdk/Sdk/Sdk.props"/>
 
   <PropertyGroup>
     <Version>1.0.0</Version>
@@ -187,7 +187,7 @@ function main() {
     <Content Include="LICENSE" CopyToOutputDirectory="PreserveNewest"/>
   </ItemGroup>
 
-  <Import Project="../../../Everywhere/src/Everywhere.Modding.Sdk/Sdk/Sdk.targets"/>
+  <Import Project="../../Everywhere/src/Everywhere.Modding.Sdk/Sdk/Sdk.targets"/>
 
 </Project>
 `,

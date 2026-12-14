@@ -4,7 +4,9 @@ on:
   pull_request:
     paths:
       - 'mods/**'
+      - 'community-mods/**'
       - 'mods.json'
+      - 'Directory.Build.props'
       - 'README.md'
       - 'README.zh-Hans.md'
       - 'scripts/**'
@@ -21,11 +23,17 @@ jobs:
     steps:
       - uses: actions/checkout@v7
         with:
+          submodules: true
+          fetch-depth: 1
           persist-credentials: false
 
       - uses: actions/setup-node@v6
         with:
           node-version: '24'
 
-      - name: Run static metadata & showcase check
+      - uses: actions/setup-dotnet@v6
+        with:
+          global-json-file: global.json
+
+      - name: Run catalog & mod metadata check
         run: node scripts/validate-pr.mjs

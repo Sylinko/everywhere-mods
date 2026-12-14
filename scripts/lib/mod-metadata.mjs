@@ -1,3 +1,4 @@
+import { execFileSync } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
 
@@ -23,25 +24,65 @@ export function normalizePosixPath(value) {
   return String(value || "").replace(/\\/g, "/").replace(/\/+$/, "");
 }
 
-export function readXmlTag(xml, tagName) {
-  const match = new RegExp(`<${tagName}(?:\\s[^>]*)?>\\s*([\\s\\S]*?)\\s*</${tagName}>`, "i").exec(xml);
-  return match ? match[1].trim() : null;
+function nonEmpty(value) {
+  const trimmed = String(value ?? "").trim();
+  return trimmed.length > 0 ? trimmed : null;
 }
 
-export function readLocalizations(xml) {
+function evaluateProjectMetadata(projectAbs, repoRoot) {
+  let rawOutput;
+  try {
+    rawOutput = execFileSync(
+      "dotnet",
+      [
+        "msbuild",
+        projectAbs,
+        "-nologo",
+        "-getProperty:EverywhereModId",
+        "-getProperty:Version",
+        "-getProperty:EverywhereModCategory",
+        "-getProperty:EverywhereModAuthor",
+        "-getProperty:EverywhereModLicense",
+        "-getProperty:EverywhereModRepositoryDirectory",
+        "-getProperty:EverywhereModIcon",
+        "-getItem:EverywhereModLocalization",
+      ],
+      { cwd: repoRoot, encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] },
+    );
+  } catch (error) {
+    const stderr = String(error?.stderr || "").trim();
+    const stdout = String(error?.stdout || "").trim();
+    const detail = stderr || stdout || (error instanceof Error ? error.message : String(error));
+    throw new Error(`Failed to evaluate MSBuild metadata for '${projectAbs}': ${detail}`);
+  }
+
+  const evaluated = JSON.parse(rawOutput);
+  const props = evaluated.Properties ?? {};
+  const locItems = Array.isArray(evaluated.Items?.EverywhereModLocalization)
+    ? evaluated.Items.EverywhereModLocalization
+    : [];
+
   const localizations = new Map();
-  const blockRegex = /<EverywhereModLocalization\b[^>]*\bInclude=["']([^"']+)["'][^>]*>([\s\S]*?)<\/EverywhereModLocalization>/gi;
-  let match;
-  while ((match = blockRegex.exec(xml)) !== null) {
-    const lang = match[1].trim().toLowerCase();
-    const inner = match[2];
+  for (const item of locItems) {
+    const lang = nonEmpty(item.Identity)?.toLowerCase();
+    if (!lang) continue;
     localizations.set(lang, {
-      name: readXmlTag(inner, "Name"),
-      description: readXmlTag(inner, "Description"),
-      readme: readXmlTag(inner, "Readme"),
+      name: nonEmpty(item.Name),
+      description: nonEmpty(item.Description),
+      readme: nonEmpty(item.Readme),
     });
   }
-  return localizations;
+
+  return {
+    csprojId: nonEmpty(props.EverywhereModId),
+    version: nonEmpty(props.Version),
+    category: nonEmpty(props.EverywhereModCategory),
+    author: nonEmpty(props.EverywhereModAuthor),
+    license: nonEmpty(props.EverywhereModLicense),
+    repositoryDirectory: nonEmpty(props.EverywhereModRepositoryDirectory),
+    iconRel: nonEmpty(props.EverywhereModIcon),
+    localizations,
+  };
 }
 
 export function loadCatalog(repoRoot) {
@@ -57,10 +98,21 @@ export function loadCatalog(repoRoot) {
       const projectAbs = path.resolve(repoRoot, projectRel);
       const projectDirRel = normalizePosixPath(path.dirname(projectRel));
       const projectDirAbs = path.dirname(projectAbs);
-      const xml = fs.existsSync(projectAbs) ? fs.readFileSync(projectAbs, "utf8") : null;
-      const localizations = xml ? readLocalizations(xml) : new Map();
+      const exists = fs.existsSync(projectAbs);
+      const metadata = exists
+        ? evaluateProjectMetadata(projectAbs, repoRoot)
+        : {
+            csprojId: null,
+            version: null,
+            category: null,
+            author: null,
+            license: null,
+            repositoryDirectory: null,
+            iconRel: null,
+            localizations: new Map(),
+          };
 
-      const iconRel = xml ? readXmlTag(xml, "EverywhereModIcon") : null;
+      const iconRel = metadata.iconRel;
       const iconRepoRel = iconRel ? normalizePosixPath(path.join(projectDirRel, iconRel)) : null;
       const iconAbs = iconRel ? path.resolve(projectDirAbs, iconRel) : null;
 
@@ -70,17 +122,16 @@ export function loadCatalog(repoRoot) {
         projectAbs,
         projectDirRel,
         projectDirAbs,
-        xml,
-        csprojId: xml ? readXmlTag(xml, "EverywhereModId") : null,
-        version: xml ? readXmlTag(xml, "Version") : null,
-        category: (xml ? readXmlTag(xml, "EverywhereModCategory") : null) || entry.category || "general",
-        author: xml ? readXmlTag(xml, "EverywhereModAuthor") : null,
-        license: xml ? readXmlTag(xml, "EverywhereModLicense") : null,
-        repositoryDirectory: xml ? readXmlTag(xml, "EverywhereModRepositoryDirectory") : null,
+        csprojId: metadata.csprojId,
+        version: metadata.version,
+        category: metadata.category || entry.category || "general",
+        author: metadata.author,
+        license: metadata.license,
+        repositoryDirectory: metadata.repositoryDirectory,
         iconRel,
         iconRepoRel,
         iconAbs,
-        localizations,
+        localizations: metadata.localizations,
       };
     }),
   };
@@ -125,12 +176,13 @@ export function renderShowcaseTable(mods, locale) {
     const modCell = `${iconTag}[**${displayName}**](${mod.projectDirRel})<br/>\`${mod.entry.id}\``;
 
     const maintainers = Array.isArray(mod.entry.maintainers) ? mod.entry.maintainers : [];
+    const officialAuthor = !mod.author || mod.author === "Sylinko Inc." ? "Sylinko" : mod.author;
     const maintainerCell =
       maintainers.length > 0
         ? maintainers.map((handle) => `[@${handle}](https://github.com/${handle})`).join(", ")
         : isZh
-          ? `${escapeTableCell(mod.author || "Sylinko")}（官方）`
-          : `${escapeTableCell(mod.author || "Sylinko")} (Official)`;
+          ? `${escapeTableCell(officialAuthor)}（官方）`
+          : `${escapeTableCell(officialAuthor)} (Official)`;
 
     lines.push(`| ${modCell} | ${summary} | ${category} | ${maintainerCell} |`);
   }
@@ -153,7 +205,7 @@ export function replaceShowcaseSection(content, renderedTable, filePathLabel) {
 export function renderCodeowners(mods) {
   const lines = [
     "# This file is generated by scripts/generate-catalog-readme.mjs. Do not edit directly.",
-    "# Community mods under mods/community/<mod-id>/ that declare `maintainers` in mods.json are listed below.",
+    "# Community mods under community-mods/<mod-id>/ that declare `maintainers` in mods.json are listed below.",
     "",
   ];
 
