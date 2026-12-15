@@ -14,7 +14,7 @@ This document is for repository maintainers managing builds and releases in `Syl
    - Run **Release Official Mods** (`.github/workflows/release-mods.yml`) via `workflow_dispatch` (`targets`: `all`, group name such as `web-search` or `community`, or comma-separated mod IDs; `run_tests` defaults to `false` to conserve Actions minutes); **or**
    - Push tag `mod/<mod-id>/v<version>` pointing to `main`.
 
-Tags containing a prerelease suffix (for example `v1.0.0-beta.1`) publish to the `canary` registry channel; standard SemVer tags publish to `stable`.
+Tags containing a prerelease suffix (for example `v<major>.<minor>.<patch>-<prerelease>`) publish to the `canary` registry channel; standard SemVer tags publish to `stable`.
 
 ## Build Host Target
 

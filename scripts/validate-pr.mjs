@@ -4,7 +4,7 @@ import {
   GITHUB_HANDLE_PATTERN,
   isReservedModId,
   loadCatalog,
-  MAX_INLINE_ICON_BYTES,
+  MAX_MOD_ICON_BYTES,
   MOD_ID_PATTERN,
   normalizePosixPath,
   renderCodeowners,
@@ -58,8 +58,8 @@ function main() {
         errors.push(`Mod '${id}' declared <EverywhereModIcon> '${mod.iconRel}' was not found.`);
       } else {
         const bytes = fs.statSync(mod.iconAbs).size;
-        if (bytes > MAX_INLINE_ICON_BYTES) {
-          errors.push(`Mod '${id}' icon '${mod.iconRel}' is ${bytes} bytes (> ${MAX_INLINE_ICON_BYTES} bytes limit).`);
+        if (bytes > MAX_MOD_ICON_BYTES) {
+          errors.push(`Mod '${id}' icon '${mod.iconRel}' is ${bytes} bytes (> ${MAX_MOD_ICON_BYTES} bytes limit).`);
         }
       }
     }

@@ -16,7 +16,7 @@
   </p>
 
   <p>
-    <a href="https://www.nuget.org/packages/Everywhere.Modding.Sdk"><img alt="Everywhere.Modding.Sdk on NuGet" src="https://img.shields.io/nuget/v/Everywhere.Modding.Sdk?label=SDK&color=3D8EEA" /></a>
+    <a href="https://www.nuget.org/packages/Everywhere.Modding.Sdk"><img alt="Everywhere.Modding.Sdk on NuGet" src="https://img.shields.io/nuget/vpre/Everywhere.Modding.Sdk?label=SDK&color=3D8EEA" /></a>
     <a href="https://github.com/Sylinko/everywhere-mod-registry"><img alt="Official Mod Registry" src="https://img.shields.io/badge/registry-GitHub%20%2B%20CNB-FFBECB?labelColor=1E293B" /></a>
   </p>
 
@@ -49,7 +49,7 @@ flowchart LR
 
 | Distribution Path | Best For | Trust & Publishing Model |
 | :--- | :--- | :--- |
-| **Self-hosted source** | Rapid iteration, niche workflows, or private team feeds | Run `Everywhere.Modding.Sdk build-index`, host anywhere, share URL + Public Key. No official review required. |
+| **Self-hosted source** | Rapid iteration, niche workflows, or private team feeds | Run `Everywhere.Modding.Sdk build-index`, host anywhere, share URL or a [README badge](https://everywhere.sylinko.com/mods/badges). No official review required. |
 | **Source PR to `everywhere-mods`** | Search providers, chat tools, themes, and focused utilities | Add source under [`community-mods/`](community-mods/). Official CI packs releases and syncs PRs to the official registry. |
 | **Manifest PR to `everywhere-mod-registry`** | Larger mods with custom CI or independent release cadences | Publish immutable `.zip` releases in your own repo and open a [`mod.json` PR](https://github.com/Sylinko/everywhere-mod-registry). |
 
@@ -130,7 +130,7 @@ dotnet build community-mods/alice.my-tool -c Release -t:EverywherePack
 node scripts/generate-catalog-readme.mjs && node scripts/validate-pr.mjs
 ```
 
-See [CONTRIBUTING.md](CONTRIBUTING.md) for naming boundaries, icon size limits (`<= 32 KiB`), and PR requirements.
+See [CONTRIBUTING.md](CONTRIBUTING.md) for naming boundaries, icon size limits (`<= 256 KiB`), and PR requirements, or generate README install/source badges at [everywhere.sylinko.com/mods/badges](https://everywhere.sylinko.com/mods/badges).
 
 ---
 

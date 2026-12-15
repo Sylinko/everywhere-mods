@@ -3,7 +3,7 @@ import { execFileSync } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
 
-const MAX_INLINE_ICON_BYTES = 32 * 1024;
+const MAX_MOD_ICON_BYTES = 256 * 1024;
 
 function parseArgs(argv) {
   const options = {
@@ -157,9 +157,9 @@ function main() {
       throw new Error(`Declared <EverywhereModIcon> does not exist: ${iconPath}`);
     }
     const iconSize = fs.statSync(iconPath).size;
-    if (iconSize > MAX_INLINE_ICON_BYTES) {
+    if (iconSize > MAX_MOD_ICON_BYTES) {
       throw new Error(
-        `Icon '${iconRelPath}' for '${modId}' is ${iconSize} bytes, exceeding the ${MAX_INLINE_ICON_BYTES}-byte inline registry limit.`,
+        `Icon '${iconRelPath}' for '${modId}' is ${iconSize} bytes, exceeding the ${MAX_MOD_ICON_BYTES}-byte registry icon limit.`,
       );
     }
   }

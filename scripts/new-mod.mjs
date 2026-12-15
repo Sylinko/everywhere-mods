@@ -233,6 +233,13 @@ public sealed class ${entryClassName} : IMod
       `${modRelDir}/README.md`,
       `# ${options.name}
 
+<a href="https://everywhere.sylinko.com/mods/install/${encodeURIComponent(options.id)}">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://everywhere.sylinko.com/badges/mod.svg?theme=dark&lang=en" />
+    <img alt="Install in Everywhere" src="https://everywhere.sylinko.com/badges/mod.svg?theme=light&lang=en" height="42" />
+  </picture>
+</a>
+
 ${options.description}
 `,
     ],
@@ -249,6 +256,13 @@ Copyright (c) ${new Date().getFullYear()} ${options.author}
     files.set(
       `${modRelDir}/README.zh-Hans.md`,
       `# ${options.nameZh || options.name}
+
+<a href="https://everywhere.sylinko.com/mods/install/${encodeURIComponent(options.id)}">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://everywhere.sylinko.com/badges/mod.svg?theme=dark&lang=zh" />
+    <img alt="一键安装至 Everywhere" src="https://everywhere.sylinko.com/badges/mod.svg?theme=light&lang=zh" height="42" />
+  </picture>
+</a>
 
 ${options.descriptionZh || options.description}
 `,

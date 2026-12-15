@@ -16,7 +16,7 @@
   </p>
 
   <p>
-    <a href="https://www.nuget.org/packages/Everywhere.Modding.Sdk"><img alt="Everywhere.Modding.Sdk on NuGet" src="https://img.shields.io/nuget/v/Everywhere.Modding.Sdk?label=SDK&color=3D8EEA" /></a>
+    <a href="https://www.nuget.org/packages/Everywhere.Modding.Sdk"><img alt="Everywhere.Modding.Sdk on NuGet" src="https://img.shields.io/nuget/vpre/Everywhere.Modding.Sdk?label=SDK&color=3D8EEA" /></a>
     <a href="https://github.com/Sylinko/everywhere-mod-registry"><img alt="Official Mod Registry" src="https://img.shields.io/badge/registry-GitHub%20%2B%20CNB-FFBECB?labelColor=1E293B" /></a>
   </p>
 
@@ -49,7 +49,7 @@ flowchart LR
 
 | 分发路径 | 适合场景 | 维护与审核方式 |
 | :--- | :--- | :--- |
-| **自建第三方源** | 快速实验、垂直场景、团队私有分发 | 用 `Everywhere.Modding.Sdk build-index` 签名生成 `index.json`，放至任意 HTTPS 地址即可订阅，**无需官方审核**。 |
+| **自建第三方源** | 快速实验、垂直场景、团队私有分发 | 用 `Everywhere.Modding.Sdk build-index` 签名生成 `index.json`，放至任意 HTTPS 地址并分享链接或 [README 订阅徽章](https://everywhere.sylinko.com/zh/mods/badges)，**无需官方审核**。 |
 | **源码 PR 到 `everywhere-mods`** | 搜索引擎、聊天工具、主题外观、轻量实用插件 | 将源码放在 `community-mods/<mod-id>/`；合并后由官方 CI 打包发版并自动同步到官方商店，**零 CI 运维成本**。 |
 | **清单 PR 到 `everywhere-mod-registry`** | 体积较大或需要独立发版节奏的中大型 Mod | 在自己仓库发布不可变 `.zip` Release，提交 [`mod.json` PR](https://github.com/Sylinko/everywhere-mod-registry) 申请收录。 |
 
@@ -132,7 +132,7 @@ dotnet build community-mods/alice.my-tool -c Release -t:EverywherePack
 node scripts/generate-catalog-readme.mjs && node scripts/validate-pr.mjs
 ```
 
-命名边界、图标大小限制（`<= 32 KiB`）与完整投稿规范见 [CONTRIBUTING.md](CONTRIBUTING.md)。
+命名边界、图标大小限制（`<= 256 KiB`）与完整投稿规范见 [CONTRIBUTING.md](CONTRIBUTING.md)；也可前往 [everywhere.sylinko.com/zh/mods/badges](https://everywhere.sylinko.com/zh/mods/badges) 生成一键安装与订阅徽章。
 
 ---
 

@@ -6,7 +6,7 @@ Everywhere supports an **open, multi-source mod ecosystem**. Third-party creator
 
 | Path | Best For | Maintenance & Review |
 | :--- | :--- | :--- |
-| **Self-hosted source** | Rapid experimentation, private feeds, or full publishing independence | Build and sign `index.json` via `Everywhere.Modding.Sdk`; users subscribe via URL + Public Key in **Mods → Sources**. No official review needed. |
+| **Self-hosted source** | Rapid experimentation, private feeds, or full publishing independence | Build and sign `index.json` via `Everywhere.Modding.Sdk`; users subscribe via **Mods → Sources** or a one-click badge from [everywhere.sylinko.com/mods/badges](https://everywhere.sylinko.com/mods/badges). No official review needed. |
 | **Source PR to `everywhere-mods`** | Lightweight tools, themes, search providers, and utilities | Place source under `community-mods/<mod-id>/`. After review, official CI builds, releases, and opens the registry PR for you. |
 | **Manifest PR to [`everywhere-mod-registry`](https://github.com/Sylinko/everywhere-mod-registry)** | Complex mods with custom CI or independent release schedules | Publish immutable `.zip` releases in your own repo, then open a PR adding `mods/<mod-id>/mod.json`. |
 
@@ -66,8 +66,8 @@ When submitting source code under `community-mods/<mod-id>/`:
    - Add your GitHub username(s) to `"maintainers"` in `mods.json` so `.github/CODEOWNERS` notifies you on future PRs touching your mod.
    - Do not modify files outside your mod's directory, `mods.json`, generated `CODEOWNERS`, and generated README showcases.
 3. **Icons & Documentation**:
-   - Declare `<EverywhereModIcon>` pointing to a file `<= 32 KiB` (`.svg` or `.png`).
-   - Provide `README.md` with clear setup/usage notes and at least English metadata in `.csproj` (`zh-hans` localization is strongly appreciated).
+   - Declare `<EverywhereModIcon>` pointing to a file `<= 256 KiB` (`.svg`, `.png`, `.jpg`, `.jpeg`, or `.webp`).
+   - Provide `README.md` with clear setup/usage notes and at least English metadata in `.csproj` (`zh-hans` localization is strongly appreciated). You can include an adaptive **Install in Everywhere** badge generated at [everywhere.sylinko.com/mods/badges](https://everywhere.sylinko.com/mods/badges) (pre-filled automatically by `scripts/new-mod.mjs`).
 4. **Runtime Hygiene**:
    - Keep `InitializeAsync` fast and cancellable, register all host handles and `MonoMod.RuntimeDetour` hooks with `context.Register(...)` so disabling releases the collectible `AssemblyLoadContext`, and never hardcode API keys or collect user telemetry without consent.
    - Respect the boundaries in Everywhere's [`mod-policy-and-guidelines.md`](https://github.com/Sylinko/skills/blob/main/skills/everywhere-mod/references/mod-policy-and-guidelines.md) and [`EXCEPTIONS`](https://github.com/Sylinko/Everywhere/blob/main/EXCEPTIONS).
