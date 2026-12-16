@@ -1,0 +1,45 @@
+<Project Sdk="Everywhere.Modding.Sdk/1.0.0-beta.4">
+
+  <PropertyGroup>
+    <Version>1.0.0</Version>
+    <EverywhereHostVersion>[1.0.0-0,2.0.0-0)</EverywhereHostVersion>
+    <EverywhereModId>xionglongztz.window-opacity</EverywhereModId>
+    <EverywhereModCategory>appearance</EverywhereModCategory>
+    <EverywhereModEntryType>xionglongztz.WindowOpacity.WindowOpacityMod</EverywhereModEntryType>
+    <EverywhereModAuthor>xionglongztz</EverywhereModAuthor>
+    <EverywhereModLicense>Apache-2.0</EverywhereModLicense>
+    <EverywhereModLicenseFile>LICENSE</EverywhereModLicenseFile>
+    <EverywhereModIcon>Assets/Icon.svg</EverywhereModIcon>
+    <EverywhereModRepositoryDirectory>community-mods/xionglongztz.window-opacity</EverywhereModRepositoryDirectory>
+    <RootNamespace>xionglongztz.WindowOpacity</RootNamespace>
+    <AssemblyName>xionglongztz.WindowOpacity</AssemblyName>
+    <NoWarn>$(NoWarn);CS1591;MSB3277</NoWarn>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <EverywhereModDependency Include="xionglongztz.chat-titlebar"
+                             Version="[1.0.0,)"
+                             Assemblies="xionglongztz.ChatTitleBar" />
+    <ProjectReference Include="..\xionglongztz.chat-titlebar\ChatTitleBarApi.csproj"
+                      Private="false"
+                      ReferenceOutputAssembly="true" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <EverywhereModLocalization Include="en">
+      <Name>Window Opacity</Name>
+      <Description>Adds a title bar button to the chat window: dim the window when it loses focus, or keep it always transparent with mouse-wheel adjustable opacity.</Description>
+      <Readme>README.md</Readme>
+    </EverywhereModLocalization>
+    <EverywhereModLocalization Include="zh-hans">
+      <Name>窗口透明度</Name>
+      <Description>在聊天窗口标题栏添加一个按钮：窗口失焦时变暗，或让窗口始终透明并用鼠标滚轮调整透明度。</Description>
+      <Readme>README.zh-Hans.md</Readme>
+    </EverywhereModLocalization>
+  </ItemGroup>
+
+  <ItemGroup>
+    <Content Include="LICENSE" CopyToOutputDirectory="PreserveNewest"/>
+  </ItemGroup>
+
+</Project>

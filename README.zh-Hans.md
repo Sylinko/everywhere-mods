@@ -70,6 +70,9 @@ flowchart LR
 | <img src="mods/web-search/Everywhere.Mods.WebSearch.Serply/Assets/Serply.svg" width="18" height="18" alt="" /> [**Serply 网络搜索**](mods/web-search/Everywhere.Mods.WebSearch.Serply)<br/>`everywhere.websearch.serply` | 将 Serply Google SERP API 添加为可选的网络搜索引擎提供商。 | `search` | Sylinko（官方） |
 | <img src="mods/web-search/Everywhere.Mods.WebSearch.Sofya/Assets/Sofya.svg" width="18" height="18" alt="" /> [**Sofya 网络搜索**](mods/web-search/Everywhere.Mods.WebSearch.Sofya)<br/>`everywhere.websearch.sofya` | 将 Sofya 添加为可选的网络搜索引擎提供商。 | `search` | Sylinko（官方） |
 | <img src="mods/web-search/Everywhere.Mods.WebSearch.UniFuncs/Assets/UniFuncs.png" width="18" height="18" alt="" /> [**UniFuncs 网络搜索**](mods/web-search/Everywhere.Mods.WebSearch.UniFuncs)<br/>`everywhere.websearch.unifuncs` | 将 UniFuncs 添加为可选的网络搜索引擎提供商。 | `search` | Sylinko（官方） |
+| <img src="community-mods/xionglongztz.chat-titlebar/Assets/Icon.svg" width="18" height="18" alt="" /> [**聊天标题栏按钮扩展 API**](community-mods/xionglongztz.chat-titlebar)<br/>`xionglongztz.chat-titlebar` | 允许其它模组在 Everywhere 聊天窗口右上角（内置按钮左侧）添加自定义标题栏按钮。 | `general` | [@xionglongztz](https://github.com/xionglongztz) |
+| <img src="community-mods/xionglongztz.chat-titlebar-demo/Assets/Icon.svg" width="18" height="18" alt="" /> [**聊天标题栏按钮演示**](community-mods/xionglongztz.chat-titlebar-demo)<br/>`xionglongztz.chat-titlebar-demo` | 演示消费模组：在聊天窗口标题栏新增一个示例按钮。 | `general` | [@xionglongztz](https://github.com/xionglongztz) |
+| <img src="community-mods/xionglongztz.window-opacity/Assets/Icon.svg" width="18" height="18" alt="" /> [**窗口透明度**](community-mods/xionglongztz.window-opacity)<br/>`xionglongztz.window-opacity` | 在聊天窗口标题栏添加一个按钮：窗口失焦时变暗，或让窗口始终透明并用鼠标滚轮调整透明度。 | `appearance` | [@xionglongztz](https://github.com/xionglongztz) |
 
 <!-- MODS_SHOWCASE:END -->
 

@@ -1,0 +1,45 @@
+<Project Sdk="Everywhere.Modding.Sdk/1.0.0-beta.4">
+
+  <PropertyGroup>
+    <Version>1.0.0</Version>
+    <EverywhereHostVersion>[1.0.0-0,2.0.0-0)</EverywhereHostVersion>
+    <EverywhereModId>xionglongztz.chat-titlebar-demo</EverywhereModId>
+    <EverywhereModCategory>general</EverywhereModCategory>
+    <EverywhereModEntryType>xionglongztz.ChatTitleBarDemo.DemoMod</EverywhereModEntryType>
+    <EverywhereModAuthor>xionglongztz</EverywhereModAuthor>
+    <EverywhereModLicense>Apache-2.0</EverywhereModLicense>
+    <EverywhereModLicenseFile>LICENSE</EverywhereModLicenseFile>
+    <EverywhereModIcon>Assets/Icon.svg</EverywhereModIcon>
+    <EverywhereModRepositoryDirectory>community-mods/xionglongztz.chat-titlebar-demo</EverywhereModRepositoryDirectory>
+    <RootNamespace>xionglongztz.ChatTitleBarDemo</RootNamespace>
+    <AssemblyName>xionglongztz.ChatTitleBarDemo</AssemblyName>
+    <NoWarn>$(NoWarn);CS1591;MSB3277</NoWarn>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <EverywhereModDependency Include="xionglongztz.chat-titlebar"
+                             Version="[1.0.0,)"
+                             Assemblies="xionglongztz.ChatTitleBar" />
+    <ProjectReference Include="..\xionglongztz.chat-titlebar\ChatTitleBarApi.csproj"
+                      Private="false"
+                      ReferenceOutputAssembly="true" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <EverywhereModLocalization Include="en">
+      <Name>Chat Title Bar Demo</Name>
+      <Description>Demo consumer mod that adds one sample button to the chat window title bar.</Description>
+      <Readme>README.md</Readme>
+    </EverywhereModLocalization>
+    <EverywhereModLocalization Include="zh-hans">
+      <Name>聊天标题栏按钮演示</Name>
+      <Description>演示消费模组：在聊天窗口标题栏新增一个示例按钮。</Description>
+      <Readme>README.zh-Hans.md</Readme>
+    </EverywhereModLocalization>
+  </ItemGroup>
+
+  <ItemGroup>
+    <Content Include="LICENSE" CopyToOutputDirectory="PreserveNewest"/>
+  </ItemGroup>
+
+</Project>
