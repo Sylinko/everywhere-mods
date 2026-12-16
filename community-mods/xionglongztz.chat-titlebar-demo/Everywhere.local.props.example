@@ -1,0 +1,6 @@
+<Project>
+  <PropertyGroup>
+    <!-- Optional: point to an installed Everywhere folder instead of building the full Everywhere submodule -->
+    <EverywhereHost>C:\Program Files\Everywhere</EverywhereHost>
+  </PropertyGroup>
+</Project>

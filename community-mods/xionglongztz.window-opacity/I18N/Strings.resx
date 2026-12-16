@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <data name="WindowOpacity_Tooltip" xml:space="preserve"><value>Window opacity: {0}%&#10;{1}&#10;Scroll to adjust by 5%, click to switch mode</value></data>
+  <data name="WindowOpacity_State_Off" xml:space="preserve"><value>Off</value></data>
+  <data name="WindowOpacity_State_Focus" xml:space="preserve"><value>Dim when unfocused</value></data>
+  <data name="WindowOpacity_State_Always" xml:space="preserve"><value>Always transparent</value></data>
+</root>
