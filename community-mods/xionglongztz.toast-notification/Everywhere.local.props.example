@@ -1,0 +1,7 @@
+<Project>
+  <PropertyGroup>
+    <!-- Path to an installed Everywhere directory containing mod-host.json -->
+    <EverywhereHost>C:\Program Files\Everywhere</EverywhereHost>
+    <EverywhereHostVersion>[1.0.0-0,2.0.0-0)</EverywhereHostVersion>
+  </PropertyGroup>
+</Project>

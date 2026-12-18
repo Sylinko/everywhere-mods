@@ -70,6 +70,7 @@ flowchart LR
 | <img src="mods/web-search/Everywhere.Mods.WebSearch.Serply/Assets/Serply.svg" width="18" height="18" alt="" /> [**Serply 网络搜索**](mods/web-search/Everywhere.Mods.WebSearch.Serply)<br/>`everywhere.websearch.serply` | 将 Serply Google SERP API 添加为可选的网络搜索引擎提供商。 | `search` | Sylinko（官方） |
 | <img src="mods/web-search/Everywhere.Mods.WebSearch.Sofya/Assets/Sofya.svg" width="18" height="18" alt="" /> [**Sofya 网络搜索**](mods/web-search/Everywhere.Mods.WebSearch.Sofya)<br/>`everywhere.websearch.sofya` | 将 Sofya 添加为可选的网络搜索引擎提供商。 | `search` | Sylinko（官方） |
 | <img src="mods/web-search/Everywhere.Mods.WebSearch.UniFuncs/Assets/UniFuncs.png" width="18" height="18" alt="" /> [**UniFuncs 网络搜索**](mods/web-search/Everywhere.Mods.WebSearch.UniFuncs)<br/>`everywhere.websearch.unifuncs` | 将 UniFuncs 添加为可选的网络搜索引擎提供商。 | `search` | Sylinko（官方） |
+| <img src="community-mods/xionglongztz.toast-notification/Assets/Icon.svg" width="18" height="18" alt="" /> [**系统通知（Toast）**](community-mods/xionglongztz.toast-notification)<br/>`xionglongztz.toast-notification` | 发送 Windows 系统 Toast 通知；Everywhere 不在前台时，在回答完成或需要审批操作时弹出通知；并向其它模组开放通知接口。 | `general` | [@xionglongztz](https://github.com/xionglongztz) |
 
 <!-- MODS_SHOWCASE:END -->
 

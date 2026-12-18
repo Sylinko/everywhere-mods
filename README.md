@@ -70,6 +70,7 @@ flowchart LR
 | <img src="mods/web-search/Everywhere.Mods.WebSearch.Serply/Assets/Serply.svg" width="18" height="18" alt="" /> [**Serply Web Search**](mods/web-search/Everywhere.Mods.WebSearch.Serply)<br/>`everywhere.websearch.serply` | Adds Serply Google SERP API as an optional web search engine provider. | `search` | Sylinko (Official) |
 | <img src="mods/web-search/Everywhere.Mods.WebSearch.Sofya/Assets/Sofya.svg" width="18" height="18" alt="" /> [**Sofya Web Search**](mods/web-search/Everywhere.Mods.WebSearch.Sofya)<br/>`everywhere.websearch.sofya` | Adds Sofya as an optional web search engine provider. | `search` | Sylinko (Official) |
 | <img src="mods/web-search/Everywhere.Mods.WebSearch.UniFuncs/Assets/UniFuncs.png" width="18" height="18" alt="" /> [**UniFuncs Web Search**](mods/web-search/Everywhere.Mods.WebSearch.UniFuncs)<br/>`everywhere.websearch.unifuncs` | Adds UniFuncs as an optional web search engine provider. | `search` | Sylinko (Official) |
+| <img src="community-mods/xionglongztz.toast-notification/Assets/Icon.svg" width="18" height="18" alt="" /> [**Toast Notifications**](community-mods/xionglongztz.toast-notification)<br/>`xionglongztz.toast-notification` | Sends Windows system toast notifications, notifies you when a reply finishes or an approval is needed while Everywhere is in the background, and exposes a toast API for other mods. | `general` | [@xionglongztz](https://github.com/xionglongztz) |
 
 <!-- MODS_SHOWCASE:END -->
 
