@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <data name="ToastNotification_Plugin_Header" xml:space="preserve"><value>系统通知</value></data>
+  <data name="ToastNotification_Plugin_Description" xml:space="preserve"><value>发送 Windows 系统 Toast 通知；聊天窗口不在前台时，在回答完成或需要审批操作时提醒你。</value></data>
+  <data name="ToastNotification_SendNotification_Header" xml:space="preserve"><value>发送系统通知</value></data>
+  <data name="ToastNotification_SendNotification_Description" xml:space="preserve"><value>立即向用户发送一条 Windows 系统 Toast 通知。</value></data>
+  <data name="ToastNotification_Approval_Title" xml:space="preserve"><value>需要审批操作</value></data>
+  <data name="ToastNotification_Approval_Wants" xml:space="preserve"><value>Everywhere 想要：{0}</value></data>
+  <data name="ToastNotification_Approval_ViewDetails" xml:space="preserve"><value>点击此处查看详情 &gt;&gt;</value></data>
+  <data name="ToastNotification_Approval_Allow" xml:space="preserve"><value>允许</value></data>
+  <data name="ToastNotification_Approval_Deny" xml:space="preserve"><value>拒绝</value></data>
+  <data name="ToastNotification_Approval_UnknownAction" xml:space="preserve"><value>某个操作</value></data>
+  <data name="ToastNotification_Question_Title" xml:space="preserve"><value>需要你的回答</value></data>
+  <data name="ToastNotificationSettings_NotifyOnResponseCompleted_Header" xml:space="preserve"><value>回答完成时通知</value></data>
+  <data name="ToastNotificationSettings_NotifyOnResponseCompleted_Description" xml:space="preserve"><value>Everywhere 不在前台时，回答生成完毕后弹出系统通知。</value></data>
+  <data name="ToastNotificationSettings_NotifyOnApprovalRequired_Header" xml:space="preserve"><value>需要审批操作时通知</value></data>
+  <data name="ToastNotificationSettings_NotifyOnApprovalRequired_Description" xml:space="preserve"><value>Everywhere 不在前台时，等待你审批操作会弹出带“允许 / 拒绝”按钮的通知。</value></data>
+  <data name="ToastNotificationSettings_NotifyOnUserQuestion_Header" xml:space="preserve"><value>需要回答提问时通知</value></data>
+  <data name="ToastNotificationSettings_NotifyOnUserQuestion_Description" xml:space="preserve"><value>Everywhere 不在前台时，助手向你提问会弹出提醒通知。</value></data>
+  <data name="ToastNotificationSettings_OnlyWhenEverywhereNotFocused_Header" xml:space="preserve"><value>仅在 Everywhere 不在前台时通知</value></data>
+  <data name="ToastNotificationSettings_OnlyWhenEverywhereNotFocused_Description" xml:space="preserve"><value>关闭后，即使 Everywhere 窗口处于焦点也会弹出上述通知。</value></data>
+</root>

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <data name="ToastNotification_Plugin_Header" xml:space="preserve"><value>System Notifications</value></data>
+  <data name="ToastNotification_Plugin_Description" xml:space="preserve"><value>Send Windows system toast notifications, and remind you when a reply finishes or an approval is needed while the chat window is in the background.</value></data>
+  <data name="ToastNotification_SendNotification_Header" xml:space="preserve"><value>Send System Notification</value></data>
+  <data name="ToastNotification_SendNotification_Description" xml:space="preserve"><value>Immediately displays a Windows system toast notification to the user.</value></data>
+  <data name="ToastNotification_Approval_Title" xml:space="preserve"><value>Approval required</value></data>
+  <data name="ToastNotification_Approval_Wants" xml:space="preserve"><value>Everywhere wants: {0}</value></data>
+  <data name="ToastNotification_Approval_ViewDetails" xml:space="preserve"><value>Click here for details &gt;&gt;</value></data>
+  <data name="ToastNotification_Approval_Allow" xml:space="preserve"><value>Allow</value></data>
+  <data name="ToastNotification_Approval_Deny" xml:space="preserve"><value>Deny</value></data>
+  <data name="ToastNotification_Approval_UnknownAction" xml:space="preserve"><value>an operation</value></data>
+  <data name="ToastNotification_Question_Title" xml:space="preserve"><value>Your answer is needed</value></data>
+  <data name="ToastNotificationSettings_NotifyOnResponseCompleted_Header" xml:space="preserve"><value>Notify when a reply finishes</value></data>
+  <data name="ToastNotificationSettings_NotifyOnResponseCompleted_Description" xml:space="preserve"><value>Shows a system notification when a reply finishes while Everywhere is not in the foreground.</value></data>
+  <data name="ToastNotificationSettings_NotifyOnApprovalRequired_Header" xml:space="preserve"><value>Notify when approval is needed</value></data>
+  <data name="ToastNotificationSettings_NotifyOnApprovalRequired_Description" xml:space="preserve"><value>Shows a toast with Allow / Deny buttons when Everywhere is waiting for your approval while Everywhere is not in the foreground.</value></data>
+  <data name="ToastNotificationSettings_NotifyOnUserQuestion_Header" xml:space="preserve"><value>Notify when an answer is needed</value></data>
+  <data name="ToastNotificationSettings_NotifyOnUserQuestion_Description" xml:space="preserve"><value>Shows a notification when the assistant asks you a question while Everywhere is not in the foreground.</value></data>
+  <data name="ToastNotificationSettings_OnlyWhenEverywhereNotFocused_Header" xml:space="preserve"><value>Only when Everywhere is not in the foreground</value></data>
+  <data name="ToastNotificationSettings_OnlyWhenEverywhereNotFocused_Description" xml:space="preserve"><value>When disabled, the notifications above are also shown while an Everywhere window is focused.</value></data>
+</root>

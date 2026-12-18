@@ -1,0 +1,55 @@
+<Project Sdk="Everywhere.Modding.Sdk/1.0.0-beta.4">
+
+  <PropertyGroup>
+    <!--
+      WinRT toast APIs (Windows.UI.Notifications) come from the Windows SDK projections.
+      Targeting the Windows TFM makes the .NET SDK supply Microsoft.Windows.SDK.NET / WinRT.Runtime at
+      compile time; the mod SDK keeps these platform runtime-pack assemblies out of the package and
+      the Everywhere host provides them at runtime.
+    -->
+    <TargetFramework>net11.0-windows10.0.19041.0</TargetFramework>
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+    <!--
+      Pin the Windows SDK projection to the same revision the Everywhere host ships
+      (Microsoft.Windows.SDK.NET 10.0.19041.38); the host resolves this assembly from its own
+      deployment catalog, which requires the host version to be >= the requested version.
+    -->
+    <WindowsSdkPackageVersion>10.0.19041.38</WindowsSdkPackageVersion>
+    <!-- Required by the WinRT CsWinRT source generator. -->
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <CsWinRTAotOptimizerEnabled>false</CsWinRTAotOptimizerEnabled>
+    <Version>1.0.0</Version>
+    <EverywhereHostVersion>[1.0.0-0,2.0.0-0)</EverywhereHostVersion>
+    <EverywhereModId>xionglongztz.toast-notification</EverywhereModId>
+    <EverywhereModCategory>general</EverywhereModCategory>
+    <EverywhereModEntryType>xionglongztz.ToastNotification.ToastNotificationMod</EverywhereModEntryType>
+    <EverywhereModAuthor>xionglongztz</EverywhereModAuthor>
+    <EverywhereModLicense>Apache-2.0</EverywhereModLicense>
+    <EverywhereModLicenseFile>LICENSE</EverywhereModLicenseFile>
+    <EverywhereModIcon>Assets/Icon.svg</EverywhereModIcon>
+    <EverywhereModRepository>https://github.com/Sylinko/everywhere-mods</EverywhereModRepository>
+    <EverywhereModRepositoryDirectory>community-mods/xionglongztz.toast-notification</EverywhereModRepositoryDirectory>
+    <RootNamespace>xionglongztz.ToastNotification</RootNamespace>
+    <AssemblyName>xionglongztz.ToastNotification</AssemblyName>
+    <NoWarn>$(NoWarn);CS1591;MSB3277;CA1416</NoWarn>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <EverywhereModLocalization Include="en">
+      <Name>Toast Notifications</Name>
+      <Description>Sends Windows system toast notifications, notifies you when a reply finishes or an approval is needed while Everywhere is in the background, and exposes a toast API for other mods.</Description>
+      <Readme>README.md</Readme>
+    </EverywhereModLocalization>
+    <EverywhereModLocalization Include="zh-hans">
+      <Name>系统通知（Toast）</Name>
+      <Description>发送 Windows 系统 Toast 通知；Everywhere 不在前台时，在回答完成或需要审批操作时弹出通知；并向其它模组开放通知接口。</Description>
+      <Readme>README.zh-Hans.md</Readme>
+    </EverywhereModLocalization>
+  </ItemGroup>
+
+  <ItemGroup>
+    <Content Include="LICENSE" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="Assets/Icons/*.png" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+</Project>
