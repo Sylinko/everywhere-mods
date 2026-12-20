@@ -100,6 +100,16 @@
       "category": "search",
       "labels": ["official"],
       "keywords": ["web-search", "unifuncs", "search"]
+    },
+    {
+      "id": "xionglongztz.window-opacity",
+      "group": "community",
+      "project": "community-mods/xionglongztz.window-opacity/WindowOpacity.csproj",
+      "runner": "ubuntu-24.04",
+      "category": "appearance",
+      "labels": ["community"],
+      "keywords": ["window", "opacity", "transparent", "blur", "titlebar"],
+      "maintainers": ["xionglongztz"]
     }
   ]
 }
