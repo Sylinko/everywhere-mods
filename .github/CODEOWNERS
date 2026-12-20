@@ -2,3 +2,4 @@
 # Community mods under community-mods/<mod-id>/ that declare `maintainers` in mods.json are listed below.
 
 /community-mods/xionglongztz.window-opacity/ @xionglongztz
+/community-mods/xionglongztz.file-context-menu/ @xionglongztz

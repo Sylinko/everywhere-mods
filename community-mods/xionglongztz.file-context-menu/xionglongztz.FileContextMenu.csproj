@@ -1,0 +1,36 @@
+<Project Sdk="Everywhere.Modding.Sdk/1.0.0-beta.5">
+
+  <PropertyGroup>
+    <Version>1.0.0</Version>
+    <EverywhereHostVersion>[1.0.0-0,2.0.0-0)</EverywhereHostVersion>
+    <EverywhereModId>xionglongztz.file-context-menu</EverywhereModId>
+    <EverywhereModCategory>productivity</EverywhereModCategory>
+    <EverywhereModEntryType>xionglongztz.FileContextMenu.FileContextMenuMod</EverywhereModEntryType>
+    <EverywhereModAuthor>xionglongztz</EverywhereModAuthor>
+    <EverywhereModLicense>Apache-2.0</EverywhereModLicense>
+    <EverywhereModLicenseFile>LICENSE</EverywhereModLicenseFile>
+    <EverywhereModIcon>Assets/Icon.svg</EverywhereModIcon>
+    <EverywhereModRepositoryDirectory>community-mods/xionglongztz.file-context-menu</EverywhereModRepositoryDirectory>
+    <RootNamespace>xionglongztz.FileContextMenu</RootNamespace>
+    <AssemblyName>xionglongztz.FileContextMenu</AssemblyName>
+    <NoWarn>$(NoWarn);CS1591;MSB3277;CA1416</NoWarn>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <EverywhereModLocalization Include="en">
+      <Name>Ask Everywhere File Menu</Name>
+      <Description>Adds “Ask Everywhere” to the file right-click menu and attaches files passed to Everywhere (context menu or command line) to a new chat.</Description>
+      <Readme>README.md</Readme>
+    </EverywhereModLocalization>
+    <EverywhereModLocalization Include="zh-hans">
+      <Name>文件右键菜单（问问 Everywhere）</Name>
+      <Description>在文件右键菜单里添加“问问 Everywhere”，并把通过右键菜单或命令行参数传入的文件直接附到新的聊天里。</Description>
+      <Readme>README.zh-Hans.md</Readme>
+    </EverywhereModLocalization>
+  </ItemGroup>
+
+  <ItemGroup>
+    <Content Include="LICENSE" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+</Project>

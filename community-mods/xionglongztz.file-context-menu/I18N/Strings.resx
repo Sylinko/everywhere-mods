@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="FileContextMenuSettings_Header" xml:space="preserve"><value>File context menu item</value></data>
+  <data name="FileContextMenuSettings_Description" xml:space="preserve"><value>Adds “Ask Everywhere” to the file right-click menu. The selected file is attached to a new chat.</value></data>
+  <data name="FileContextMenu_MenuText" xml:space="preserve"><value>Ask Everywhere</value></data>
+  <data name="FileContextMenu_Toast_Enabled_Title" xml:space="preserve"><value>Added to the file right-click menu</value></data>
+  <data name="FileContextMenu_Toast_Enabled_Machine" xml:space="preserve"><value>“Ask Everywhere” is now available for all users.</value></data>
+  <data name="FileContextMenu_Toast_Enabled_User" xml:space="preserve"><value>“Ask Everywhere” is now available for the current user. Administrator permission was not granted, so the entry was registered per user instead.</value></data>
+  <data name="FileContextMenu_Toast_Disabled_Title" xml:space="preserve"><value>Removed from the file right-click menu</value></data>
+  <data name="FileContextMenu_Toast_Failed_Title" xml:space="preserve"><value>Could not update the file right-click menu</value></data>
+  <data name="FileContextMenu_Toast_Failed_Content" xml:space="preserve"><value>The Windows registry could not be updated. Please check registry permissions and try again.</value></data>
+  <data name="FileContextMenu_Toast_FileMissing_Title" xml:space="preserve"><value>Could not attach the file</value></data>
+  <data name="FileContextMenu_Toast_FileMissing_Content" xml:space="preserve"><value>The file no longer exists: {0}</value></data>
+  <data name="FileContextMenu_Toast_NoModel_Title" xml:space="preserve"><value>Could not open a new chat</value></data>
+  <data name="FileContextMenu_Toast_NoModel_Content" xml:space="preserve"><value>The chat service is not available in this host.</value></data>
+</root>
