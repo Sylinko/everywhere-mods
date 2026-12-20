@@ -102,26 +102,6 @@
       "keywords": ["web-search", "unifuncs", "search"]
     },
     {
-      "id": "xionglongztz.chat-titlebar",
-      "group": "community",
-      "project": "community-mods/xionglongztz.chat-titlebar/ChatTitleBarApi.csproj",
-      "runner": "ubuntu-24.04",
-      "category": "general",
-      "labels": ["community"],
-      "keywords": ["titlebar", "button", "extension", "api", "ui"],
-      "maintainers": ["xionglongztz"]
-    },
-    {
-      "id": "xionglongztz.chat-titlebar-demo",
-      "group": "community",
-      "project": "community-mods/xionglongztz.chat-titlebar-demo/ChatTitleBarDemo.csproj",
-      "runner": "ubuntu-24.04",
-      "category": "general",
-      "labels": ["community"],
-      "keywords": ["titlebar", "button", "demo", "sample", "ui"],
-      "maintainers": ["xionglongztz"]
-    },
-    {
       "id": "xionglongztz.window-opacity",
       "group": "community",
       "project": "community-mods/xionglongztz.window-opacity/WindowOpacity.csproj",

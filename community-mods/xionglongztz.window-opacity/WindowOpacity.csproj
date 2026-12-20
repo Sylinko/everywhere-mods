@@ -1,4 +1,4 @@
-<Project Sdk="Everywhere.Modding.Sdk/1.0.0-beta.4">
+<Project Sdk="Everywhere.Modding.Sdk/1.0.0-beta.5">
 
   <PropertyGroup>
     <Version>1.0.0</Version>
@@ -13,27 +13,26 @@
     <EverywhereModRepositoryDirectory>community-mods/xionglongztz.window-opacity</EverywhereModRepositoryDirectory>
     <RootNamespace>xionglongztz.WindowOpacity</RootNamespace>
     <AssemblyName>xionglongztz.WindowOpacity</AssemblyName>
-    <NoWarn>$(NoWarn);CS1591;MSB3277</NoWarn>
+    <NoWarn>$(NoWarn);CS1591;MSB3277;CA1416</NoWarn>
   </PropertyGroup>
 
   <ItemGroup>
-    <EverywhereModDependency Include="xionglongztz.chat-titlebar"
-                             Version="[1.0.0,)"
-                             Assemblies="xionglongztz.ChatTitleBar" />
-    <ProjectReference Include="..\xionglongztz.chat-titlebar\ChatTitleBarApi.csproj"
-                      Private="false"
-                      ReferenceOutputAssembly="true" />
+    <!--
+      官方标准扩展 API（everywhere.api）：通过 titlebar.extensions 扩展区向标题栏贡献按钮，
+      并由 SDK 在编译期 / 打包期自动解析其程序集与 XML 文档。
+    -->
+    <EverywhereModDependency Include="everywhere.api" />
   </ItemGroup>
 
   <ItemGroup>
     <EverywhereModLocalization Include="en">
       <Name>Window Opacity</Name>
-      <Description>Adds a title bar button to the chat window: dim the window when it loses focus, or keep it always transparent with mouse-wheel adjustable opacity.</Description>
+      <Description>Adds a chat window title bar extension button: dim the window when it loses focus, or keep it always transparent with mouse-wheel adjustable opacity.</Description>
       <Readme>README.md</Readme>
     </EverywhereModLocalization>
     <EverywhereModLocalization Include="zh-hans">
       <Name>窗口透明度</Name>
-      <Description>在聊天窗口标题栏添加一个按钮：窗口失焦时变暗，或让窗口始终透明并用鼠标滚轮调整透明度。</Description>
+      <Description>在聊天窗口标题栏扩展区添加一个按钮：窗口失焦时变暗，或让窗口始终透明并用鼠标滚轮调整透明度。</Description>
       <Readme>README.zh-Hans.md</Readme>
     </EverywhereModLocalization>
   </ItemGroup>

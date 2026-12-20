@@ -4,14 +4,15 @@ using Everywhere.Configuration;
 using Everywhere.Configuration.Engine;
 using Everywhere.I18N;
 using Everywhere.Modding.Abstractions;
+using Everywhere.Mods.Api;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
-using xionglongztz.ChatTitleBar;
 
 namespace xionglongztz.WindowOpacity;
 
 /// <summary>
-/// 窗口透明度模组：在聊天窗口标题栏右上角添加一个三态按钮，用于设置聊天窗口的透明度。
+/// 窗口透明度模组：通过 everywhere.api 的标题栏扩展区（titlebar.extensions）向聊天窗口标题栏添加一个三态按钮，
+/// 用于设置聊天窗口的透明度（关闭 / 失焦时变暗 / 始终透明，滚轮调整 50%–100%）。
 /// </summary>
 public sealed class WindowOpacityMod : IMod, IAsyncDisposable
 {
@@ -20,7 +21,7 @@ public sealed class WindowOpacityMod : IMod, IAsyncDisposable
     private IModContext? _context;
     private ILogger? _logger;
     private SettingsEngine<OpacitySettings>? _settingsEngine;
-    private OpacityTitleBarButton? _button;
+    private OpacityController? _controller;
 
     /// <inheritdoc />
     public async ValueTask InitializeAsync(IModContext context, CancellationToken cancellationToken)
@@ -45,20 +46,41 @@ public sealed class WindowOpacityMod : IMod, IAsyncDisposable
                 cancellationToken: cancellationToken)
             .ConfigureAwait(false);
 
-        // 按钮是 Avalonia 控件（有 UI 线程亲和性），必须在 UI 线程创建、注册并绑定窗口事件。
+        // 防御性归一化：例如用户手工编辑 settings.json 写入了越界值。
+        settings.Normalize();
+
+        // 控件与窗口都是 Avalonia UI 线程亲和的：必须在 UI 线程创建控制器、接管窗口并向 everywhere.api 注册贡献。
         await Dispatcher.UIThread.InvokeAsync(() =>
         {
             cancellationToken.ThrowIfCancellationRequested();
-            var button = new OpacityTitleBarButton(settings);
-            _button = button;
-            context.Register(ChatWindowTitleBar.Register(button));
-        });
 
-        logger.LogInformation(
-            "Window opacity button registered (state={State}, opacity={Opacity}%, available={Available}).",
-            settings.State,
-            settings.OpacityPercent,
-            ChatWindowTitleBar.IsAvailable);
+            if (!EverywhereApi.TryGetChat(out var chat))
+            {
+                logger.LogWarning("everywhere.api is not active; the window opacity title bar button will not be added.");
+                return;
+            }
+
+            var controller = new OpacityController(settings);
+            _controller = controller;
+
+            var extension = new OpacityTitleBarExtension(settings, controller);
+
+            if (chat.Window.ActiveWindow is { } window)
+            {
+                controller.Attach(window);
+            }
+
+            // 贡献句柄交给 IModContext.Register：禁用 / 热卸载模组时由 everywhere.api 移除按钮并回收所有委托。
+            context.Register(chat.UI.Contribute(
+                ChatSlotIds.TitleBarExtensions,
+                extension.Contribution));
+
+            logger.LogInformation(
+                "Window opacity title bar extension registered (state={State}, opacity={Opacity}%, windowAttached={WindowAttached}).",
+                settings.State,
+                settings.OpacityPercent,
+                chat.Window.ActiveWindow is not null);
+        });
     }
 
     /// <inheritdoc />
@@ -72,21 +94,20 @@ public sealed class WindowOpacityMod : IMod, IAsyncDisposable
                 // 进程退出时 UI 线程可能已经停止：不要触碰 Dispatcher，
                 // 也不要把窗口透明度再写回 UI；只丢弃引用并刷盘设置。
             }
-            else
+            else if (_controller is { } controller)
             {
-                await Dispatcher.UIThread.InvokeAsync(() =>
-                {
-                    _button?.DetachFromWindow();
-                });
+                // 解除对聊天窗口的接管：恢复 100% 不透明并还原宿主的透明级别（丙烯酸模糊）。
+                // 传给 IModContext.Register 的贡献句柄随后由撤销队列释放（移除标题栏按钮）。
+                await Dispatcher.UIThread.InvokeAsync(() => controller.Dispose());
             }
         }
         catch (Exception exception)
         {
-            _logger?.LogWarning(exception, "Failed to detach the window opacity button cleanly.");
+            _logger?.LogWarning(exception, "Failed to restore the chat window opacity cleanly.");
         }
         finally
         {
-            _button = null;
+            _controller = null;
             try
             {
                 if (_settingsEngine is not null)

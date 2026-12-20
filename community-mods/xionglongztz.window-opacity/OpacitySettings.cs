@@ -9,8 +9,32 @@ namespace xionglongztz.WindowOpacity;
 /// </summary>
 public sealed class OpacitySettings : ObservableObject
 {
+    /// <summary>关闭：窗口保持宿主默认的完全不透明外观。</summary>
+    public const int StateOff = 0;
+
+    /// <summary>失焦时变暗：窗口失去焦点时变为设定的透明度，恢复焦点时恢复不透明。</summary>
+    public const int StateDimWhenUnfocused = 1;
+
+    /// <summary>始终透明：无论窗口是否有焦点都保持设定的透明度。</summary>
+    public const int StateAlwaysTransparent = 2;
+
+    /// <summary>按钮状态总数（点击按钮在三种状态间循环）。</summary>
+    public const int StateCount = 3;
+
+    /// <summary>透明度下限（百分比）。</summary>
+    public const int MinPercent = 50;
+
+    /// <summary>透明度上限（百分比）。</summary>
+    public const int MaxPercent = 100;
+
+    /// <summary>每次滚轮调整的步长（百分比）。</summary>
+    public const int StepPercent = 5;
+
+    /// <summary>默认透明度（百分比）。</summary>
+    public const int DefaultPercent = 70;
+
     private int _state;
-    private int _opacityPercent = OpacityTitleBarButton.DefaultPercent;
+    private int _opacityPercent = DefaultPercent;
 
     /// <summary>
     /// 获取或设置按钮状态：0 = 关闭，1 = 失焦时变暗，2 = 始终透明。
@@ -28,6 +52,28 @@ public sealed class OpacitySettings : ObservableObject
     {
         get => _opacityPercent;
         set => SetProperty(ref _opacityPercent, value);
+    }
+
+    /// <summary>
+    /// 返回点击按钮后的下一个状态（0 → 1 → 2 → 0）。
+    /// </summary>
+    /// <param name="state">当前状态。</param>
+    public static int GetNextState(int state) =>
+        (Math.Clamp(state, StateOff, StateAlwaysTransparent) + 1) % StateCount;
+
+    /// <summary>
+    /// 把透明度百分比钳位到允许的范围（50–100）。
+    /// </summary>
+    /// <param name="percent">待钳位的透明度百分比。</param>
+    public static int ClampPercent(int percent) => Math.Clamp(percent, MinPercent, MaxPercent);
+
+    /// <summary>
+    /// 把可能被手工编辑越界的状态与透明度钳位回合法范围。
+    /// </summary>
+    public void Normalize()
+    {
+        State = Math.Clamp(State, StateOff, StateAlwaysTransparent);
+        OpacityPercent = ClampPercent(OpacityPercent);
     }
 }
 

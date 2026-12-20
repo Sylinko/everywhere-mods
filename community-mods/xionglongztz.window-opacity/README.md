@@ -9,21 +9,23 @@
 
 Mod ID: `xionglongztz.window-opacity`
 
-Adds a button to the top-right corner of the Everywhere chat window title bar (to the left of the built-in buttons) that controls the window's opacity.
+Adds a button to the Everywhere chat window title bar (through the title bar extensions zone of the official `everywhere.api` mod) that controls the window's opacity.
+
+The button is pinned to the title bar by default: it sits to the left of the built-in title bar buttons, right next to the 🧩 Extensions button. You can unpin it at any time from the 🧩 Extensions drawer — it then stays in the drawer as a "Window Opacity" row and can be pinned back the same way.
 
 ## Button states
 
 Click the button to cycle through three states:
 
-1. **Off** (crossed-out eye): the window keeps its normal, fully opaque appearance.
-2. **Dim when unfocused** (solid eye with an accent-colored outline ring around the button, like the pinned state of the window pin button): the chat window becomes the configured opacity (default 70%) while it is not focused, and returns to fully opaque when it gets focus back.
-3. **Always transparent** (solid accent-colored circle behind a solid eye whose foreground adapts to the accent background): the chat window stays at the configured opacity whether it is focused or not.
+1. **Off** (crossed-out eye, dimmed icon): the window keeps its normal, fully opaque appearance.
+2. **Dim when unfocused** (hollow eye on the highlighted button): the chat window becomes the configured opacity (default 70%) while it is not focused, and returns to fully opaque when it gets focus back.
+3. **Always transparent** (solid eye on the highlighted button): the chat window stays at the configured opacity whether it is focused or not.
 
 While the button is in the "dim when unfocused" or "always transparent" state, scroll the mouse wheel over it to adjust the opacity by 5% per notch.
 
 - Both adjustable states share the same opacity value (default **70%**).
 - The value is clamped between **50%** and **100%**; scrolling past either limit silently does nothing (no popup, no sound).
-- The tooltip always shows the current opacity value, and follows Everywhere's UI language (English and Simplified Chinese are included).
+- The tooltip always shows the current opacity value and state, and follows Everywhere's UI language (English and Simplified Chinese are included).
 
 The last selected state and opacity value are remembered across restarts (stored in the mod's data directory as `settings.json`).
 
@@ -35,7 +37,7 @@ The last selected state and opacity value are remembered across restarts (stored
 
 ## Dependencies
 
-This mod requires the **Chat Title Bar API** mod (`xionglongztz.chat-titlebar`).
+This mod uses the official **Everywhere API** built-in mod (`everywhere.api`), which is enabled by default. No third-party dependency is required.
 
 ## Build
 
