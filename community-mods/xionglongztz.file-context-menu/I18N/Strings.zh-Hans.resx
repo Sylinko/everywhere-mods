@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="FileContextMenuSettings_Header" xml:space="preserve"><value>文件添加菜单项</value></data>
+  <data name="FileContextMenuSettings_Description" xml:space="preserve"><value>在文件右键菜单里添加“问问 Everywhere”，点击后在新聊天里附上该文件。</value></data>
+  <data name="FileContextMenu_MenuText" xml:space="preserve"><value>问问 Everywhere</value></data>
+  <data name="FileContextMenu_Toast_Enabled_Title" xml:space="preserve"><value>已添加到文件右键菜单</value></data>
+  <data name="FileContextMenu_Toast_Enabled_Machine" xml:space="preserve"><value>所有用户现在都可以在文件右键菜单中看到“问问 Everywhere”。</value></data>
+  <data name="FileContextMenu_Toast_Enabled_User" xml:space="preserve"><value>已为当前用户添加右键菜单项（未获得管理员权限，已改为按用户注册，同样可用）。</value></data>
+  <data name="FileContextMenu_Toast_Disabled_Title" xml:space="preserve"><value>已从文件右键菜单移除</value></data>
+  <data name="FileContextMenu_Toast_Failed_Title" xml:space="preserve"><value>无法更新文件右键菜单</value></data>
+  <data name="FileContextMenu_Toast_Failed_Content" xml:space="preserve"><value>无法写入 Windows 注册表，请检查注册表访问权限后重试。</value></data>
+  <data name="FileContextMenu_Toast_FileMissing_Title" xml:space="preserve"><value>无法附加文件</value></data>
+  <data name="FileContextMenu_Toast_FileMissing_Content" xml:space="preserve"><value>文件不存在：{0}</value></data>
+  <data name="FileContextMenu_Toast_NoModel_Title" xml:space="preserve"><value>无法打开新聊天</value></data>
+  <data name="FileContextMenu_Toast_NoModel_Content" xml:space="preserve"><value>当前宿主中无法使用聊天服务。</value></data>
+</root>

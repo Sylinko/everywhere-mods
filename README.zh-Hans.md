@@ -71,6 +71,7 @@ flowchart LR
 | <img src="mods/web-search/Everywhere.Mods.WebSearch.Sofya/Assets/Sofya.svg" width="18" height="18" alt="" /> [**Sofya 网络搜索**](mods/web-search/Everywhere.Mods.WebSearch.Sofya)<br/>`everywhere.websearch.sofya` | 将 Sofya 添加为可选的网络搜索引擎提供商。 | `search` | Sylinko（官方） |
 | <img src="mods/web-search/Everywhere.Mods.WebSearch.UniFuncs/Assets/UniFuncs.png" width="18" height="18" alt="" /> [**UniFuncs 网络搜索**](mods/web-search/Everywhere.Mods.WebSearch.UniFuncs)<br/>`everywhere.websearch.unifuncs` | 将 UniFuncs 添加为可选的网络搜索引擎提供商。 | `search` | Sylinko（官方） |
 | <img src="community-mods/xionglongztz.window-opacity/Assets/Icon.svg" width="18" height="18" alt="" /> [**窗口透明度**](community-mods/xionglongztz.window-opacity)<br/>`xionglongztz.window-opacity` | 在聊天窗口标题栏扩展区添加一个按钮：窗口失焦时变暗，或让窗口始终透明并用鼠标滚轮调整透明度。 | `appearance` | [@xionglongztz](https://github.com/xionglongztz) |
+| <img src="community-mods/xionglongztz.file-context-menu/Assets/Icon.svg" width="18" height="18" alt="" /> [**文件右键菜单（问问 Everywhere）**](community-mods/xionglongztz.file-context-menu)<br/>`xionglongztz.file-context-menu` | 在文件右键菜单里添加“问问 Everywhere”，并把通过右键菜单或命令行参数传入的文件直接附到新的聊天里。 | `productivity` | [@xionglongztz](https://github.com/xionglongztz) |
 
 <!-- MODS_SHOWCASE:END -->
 

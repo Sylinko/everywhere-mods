@@ -110,6 +110,16 @@
       "labels": ["community"],
       "keywords": ["window", "opacity", "transparent", "blur", "titlebar"],
       "maintainers": ["xionglongztz"]
+    },
+    {
+      "id": "xionglongztz.file-context-menu",
+      "group": "community",
+      "project": "community-mods/xionglongztz.file-context-menu/xionglongztz.FileContextMenu.csproj",
+      "runner": "windows-latest",
+      "category": "productivity",
+      "labels": ["community"],
+      "keywords": ["context-menu", "registry", "file", "chat", "attachment", "url-protocol"],
+      "maintainers": ["xionglongztz"]
     }
   ]
 }
