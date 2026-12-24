@@ -12,6 +12,8 @@ function parseArgs(argv) {
     output: "dist",
     configuration: "Release",
     platform: null,
+    runtimeIdentifier: null,
+    isVariant: false,
     category: null,
     labels: [],
     keywords: [],
@@ -35,6 +37,12 @@ function parseArgs(argv) {
       case "--platform":
         options.platform = argv[++i] || null;
         break;
+      case "--runtime-identifier":
+        options.runtimeIdentifier = argv[++i] || null;
+        break;
+      case "--variant":
+        options.isVariant = true;
+        break;
       case "--category":
         options.category = argv[++i] || null;
         break;
@@ -51,6 +59,9 @@ function parseArgs(argv) {
 
   if (!options.project) {
     throw new Error("--project is required.");
+  }
+  if (options.isVariant && !options.platform) {
+    throw new Error("--variant requires --platform.");
   }
 
   return options;
@@ -93,7 +104,7 @@ function sha256Hex(filePath) {
   return hash.digest("hex");
 }
 
-function findPackageZip(projectDir, configuration, modId, version, platform) {
+function findPackageZip(projectDir, configuration, modId, version, runtimeIdentifier) {
   const expectedFileName = `${modId}-${version}.zip`;
   const binRoot = path.join(projectDir, "bin", configuration);
   if (!fs.existsSync(binRoot)) {
@@ -118,10 +129,10 @@ function findPackageZip(projectDir, configuration, modId, version, platform) {
     throw new Error(`Could not locate packed archive '${expectedFileName}' under '${binRoot}'.`);
   }
 
-  if (platform) {
+  if (runtimeIdentifier) {
     const normalizedMatches = matches.filter((candidate) => {
       const posix = candidate.replace(/\\/g, "/");
-      return posix.includes(`/${platform}/`);
+      return posix.includes(`/${runtimeIdentifier}/`);
     });
     if (normalizedMatches.length > 0) {
       return normalizedMatches[0];
@@ -171,8 +182,10 @@ function main() {
     options.configuration,
     "-t:EverywherePack",
   ];
+  if (options.runtimeIdentifier) {
+    buildArgs.push(`-p:RuntimeIdentifier=${options.runtimeIdentifier}`);
+  }
   if (options.platform) {
-    buildArgs.push(`-p:RuntimeIdentifier=${options.platform}`);
     buildArgs.push(`-p:EverywhereModPlatform=${options.platform}`);
   }
   if (options.host) {
@@ -185,10 +198,10 @@ function main() {
 
   execFileSync("dotnet", buildArgs, { stdio: "inherit" });
 
-  const packagePath = findPackageZip(projectDir, options.configuration, modId, version, options.platform);
+  const packagePath = findPackageZip(projectDir, options.configuration, modId, version, options.runtimeIdentifier);
   const sha256 = sha256Hex(packagePath);
 
-  if (options.platform) {
+  if (options.isVariant) {
     const variantDir = path.join(outputDir, "variants", modId);
     fs.mkdirSync(variantDir, { recursive: true });
     const variantArchiveName = `${modId}-${version}-${options.platform}.zip`;
@@ -220,6 +233,7 @@ function main() {
   const metadata = {
     id: modId,
     version,
+    platform: options.platform || undefined,
     releaseTag: `mod/${modId}/v${version}`,
     archiveName,
     sha256,

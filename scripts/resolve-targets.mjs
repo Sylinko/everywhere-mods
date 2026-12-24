@@ -1,3 +1,4 @@
+import { execFileSync } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
 
@@ -6,6 +7,8 @@ function parseArgs(argv) {
     manifest: "mods.json",
     targets: null,
     tag: null,
+    changedBase: null,
+    changedHead: null,
     githubOutput: null,
   };
 
@@ -20,6 +23,12 @@ function parseArgs(argv) {
         break;
       case "--tag":
         options.tag = argv[++i] || null;
+        break;
+      case "--changed-base":
+        options.changedBase = argv[++i] || null;
+        break;
+      case "--changed-head":
+        options.changedHead = argv[++i] || null;
         break;
       case "--github-output":
         options.githubOutput = argv[++i] || null;
@@ -73,6 +82,71 @@ function readCsprojVersion(csprojPath) {
   return { id, version };
 }
 
+function normalizePosixPath(value) {
+  return String(value || "").replace(/\\/g, "/").replace(/\/+$/, "");
+}
+
+function getModOwnedDirectories(mod) {
+  const dirs = new Set([normalizePosixPath(path.posix.dirname(normalizePosixPath(mod.project)))]);
+  if (Array.isArray(mod.targets)) {
+    for (const target of mod.targets) {
+      if (target?.project) {
+        dirs.add(normalizePosixPath(path.posix.dirname(normalizePosixPath(target.project))));
+      }
+    }
+  }
+  return [...dirs];
+}
+
+function readModsByIdAtRef(ref, manifestPath) {
+  try {
+    const raw = execFileSync("git", ["show", `${ref}:${normalizePosixPath(manifestPath)}`], {
+      encoding: "utf8",
+      stdio: ["ignore", "pipe", "ignore"],
+    });
+    const parsed = JSON.parse(raw);
+    const entries = Array.isArray(parsed.mods) ? parsed.mods : [];
+    return new Map(entries.map((entry) => [entry.id, JSON.stringify(entry)]));
+  } catch {
+    return new Map();
+  }
+}
+
+function resolveChangedMods(allMods, manifestPath, baseRef, headRef) {
+  const diffOutput = execFileSync("git", ["diff", "--name-only", baseRef, headRef], {
+    encoding: "utf8",
+    stdio: ["ignore", "pipe", "pipe"],
+  });
+  const changedFiles = diffOutput
+    .split(/\r?\n/)
+    .map((line) => normalizePosixPath(line.trim()))
+    .filter(Boolean);
+
+  if (changedFiles.length === 0) {
+    return [];
+  }
+
+  const manifestPosix = normalizePosixPath(manifestPath);
+  const hasManifestChanged = changedFiles.includes(manifestPosix);
+  const previousModsById = hasManifestChanged ? readModsByIdAtRef(baseRef, manifestPosix) : new Map();
+
+  return allMods.filter((mod) => {
+    const ownedDirs = getModOwnedDirectories(mod);
+    if (changedFiles.some((file) => ownedDirs.some((dir) => file.startsWith(`${dir}/`)))) {
+      return true;
+    }
+
+    if (hasManifestChanged) {
+      const previousJson = previousModsById.get(mod.id);
+      if (previousJson !== JSON.stringify(mod)) {
+        return true;
+      }
+    }
+
+    return false;
+  });
+}
+
 function resolveSelection(manifest, options) {
   const allMods = manifest.mods || [];
   if (allMods.length === 0) {
@@ -80,7 +154,10 @@ function resolveSelection(manifest, options) {
   }
 
   let selected;
-  if (options.tag) {
+  if (options.changedBase) {
+    const headRef = options.changedHead || "HEAD";
+    selected = resolveChangedMods(allMods, options.manifest, options.changedBase, headRef);
+  } else if (options.tag) {
     const match = /^mod\/([^/]+)\/v(.+)$/.exec(options.tag);
     if (!match) {
       throw new Error(`Release tag '${options.tag}' must match 'mod/<mod-id>/v<version>'.`);
@@ -142,6 +219,8 @@ function resolveSelection(manifest, options) {
           project: target.project || mod.project,
           runner,
           platform: target.platform,
+          runtimeIdentifier: target.platform,
+          isVariant: true,
           category: mod.category || "",
           labels: mod.labels || [],
           keywords: mod.keywords || [],
@@ -161,7 +240,9 @@ function resolveSelection(manifest, options) {
         id: mod.id,
         project: mod.project,
         runner,
-        platform: null,
+        platform: mod.platform || null,
+        runtimeIdentifier: null,
+        isVariant: false,
         category: mod.category || "",
         labels: mod.labels || [],
         keywords: mod.keywords || [],
@@ -178,6 +259,7 @@ function resolveSelection(manifest, options) {
 
   return {
     registryRepo: manifest.registryRepo,
+    hasMods: selected.length > 0,
     mods: selected,
     packTasks,
     hasMultiPlatform,
@@ -194,6 +276,7 @@ function main() {
   if (options.githubOutput) {
     const lines = [
       `registry_repo=${result.registryRepo}`,
+      `has_mods=${result.hasMods}`,
       `runners=${JSON.stringify(result.runners)}`,
       `mods=${JSON.stringify(result.mods)}`,
       `pack_tasks=${JSON.stringify(result.packTasks)}`,

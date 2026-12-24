@@ -170,9 +170,21 @@ async function main() {
     }).trim();
 
     const stamp = new Date().toISOString().replace(/[:.]/g, "-");
+    const hasOfficial = entries.some((e) => Array.isArray(e.labels) && e.labels.includes("official"));
+    const hasCommunity = entries.some((e) => Array.isArray(e.labels) && e.labels.includes("community"));
+    const batchSlug = hasOfficial && !hasCommunity
+      ? "official-mods"
+      : hasCommunity && !hasOfficial
+        ? "community-mods"
+        : "mods";
+    const batchLabel = hasOfficial && !hasCommunity
+      ? "official mods"
+      : hasCommunity && !hasOfficial
+        ? "community mods"
+        : "mods";
     const branchName = entries.length === 1
       ? `publish/${entries[0].id}-${entries[0].version}-${stamp}`
-      : `publish/official-mods-${stamp}`;
+      : `publish/${batchSlug}-${stamp}`;
 
     execFileSync("git", ["-C", workDir, "checkout", "-b", branchName], { stdio: "inherit" });
 
@@ -190,7 +202,7 @@ async function main() {
     const summaryList = entries.map((e) => `- \`${e.id}\` \`${e.version}\` (\`${e.sha256}\`)`).join("\n");
     const commitTitle = entries.length === 1
       ? `chore(mods): publish ${entries[0].id} ${entries[0].version}`
-      : `chore(mods): publish ${entries.length} official mods (${entries.map((e) => e.id).join(", ")})`;
+      : `chore(mods): publish ${entries.length} ${batchLabel} (${entries.map((e) => e.id).join(", ")})`;
 
     execFileSync("git", ["-C", workDir, "commit", "-m", commitTitle], { stdio: "inherit" });
     execFileSync("git", ["-C", workDir, "push", "origin", branchName], { stdio: "inherit" });

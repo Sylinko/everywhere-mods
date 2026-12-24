@@ -64,6 +64,15 @@ function main() {
       }
     }
 
+    if (mod.entry.platform !== undefined) {
+      if (typeof mod.entry.platform !== "string" || mod.entry.platform.trim().length === 0) {
+        errors.push(`Mod '${id}' 'platform' in mods.json must be a non-empty string when declared.`);
+      }
+      if (mod.entry.targets !== undefined) {
+        errors.push(`Mod '${id}' cannot declare both 'platform' and 'targets' in mods.json.`);
+      }
+    }
+
     if (mod.entry.targets !== undefined) {
       if (!Array.isArray(mod.entry.targets) || mod.entry.targets.length === 0) {
         errors.push(`Mod '${id}' 'targets' in mods.json must be a non-empty array when declared.`);

@@ -4,7 +4,7 @@
     <Version>1.0.0</Version>
     <EverywhereHostVersion>[1.0.0-0,2.0.0-0)</EverywhereHostVersion>
     <EverywhereModId>xionglongztz.file-context-menu</EverywhereModId>
-    <EverywhereModCategory>productivity</EverywhereModCategory>
+    <EverywhereModCategory>utilities</EverywhereModCategory>
     <EverywhereModEntryType>xionglongztz.FileContextMenu.FileContextMenuMod</EverywhereModEntryType>
     <EverywhereModAuthor>xionglongztz</EverywhereModAuthor>
     <EverywhereModLicense>Apache-2.0</EverywhereModLicense>

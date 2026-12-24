@@ -1,4 +1,4 @@
-name: PR Static Check
+name: PR Check
 
 on:
   pull_request:
@@ -20,11 +20,15 @@ jobs:
   validate:
     name: Validate catalog & mod boundaries
     runs-on: ubuntu-24.04
+    outputs:
+      has_mods: ${{ steps.changed.outputs.has_mods }}
+      runners: ${{ steps.changed.outputs.runners }}
+      pack_tasks: ${{ steps.changed.outputs.pack_tasks }}
     steps:
       - uses: actions/checkout@v7
         with:
           submodules: true
-          fetch-depth: 1
+          fetch-depth: 2
           persist-credentials: false
 
       - uses: actions/setup-node@v6
@@ -37,3 +41,104 @@ jobs:
 
       - name: Run catalog & mod metadata check
         run: node scripts/validate-pr.mjs
+
+      - name: Resolve changed mods for pack check
+        id: changed
+        shell: bash
+        run: node scripts/resolve-targets.mjs --changed-base HEAD^1 --changed-head HEAD --github-output "$GITHUB_OUTPUT"
+
+  pack-changed:
+    name: Pack changed mods (${{ matrix.runner }})
+    needs: validate
+    if: needs.validate.outputs.has_mods == 'true'
+    runs-on: ${{ matrix.runner }}
+    strategy:
+      fail-fast: false
+      matrix:
+        runner: ${{ fromJSON(needs.validate.outputs.runners) }}
+    steps:
+      - name: Prepare Windows build
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          git config --global core.longpaths true
+          git config --global core.autocrlf false
+          "MSBuildEnableWorkloadResolver=false" >> $env:GITHUB_ENV
+
+      - uses: actions/checkout@v7
+        with:
+          submodules: recursive
+          fetch-depth: 1
+          persist-credentials: false
+
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+
+      - uses: actions/setup-dotnet@v6
+        with:
+          global-json-file: global.json
+
+      - name: Select Xcode 27.2
+        if: runner.os == 'macOS'
+        uses: maxim-lobanov/setup-xcode@v1
+        with:
+          xcode-version: '27.2'
+
+      - name: Install macOS workload
+        if: runner.os == 'macOS'
+        shell: bash
+        run: dotnet workload install macos --version 11.0.101
+
+      - name: Restore solution dependencies
+        shell: bash
+        env:
+          PACK_TASKS_JSON: ${{ needs.validate.outputs.pack_tasks }}
+          CURRENT_RUNNER: ${{ matrix.runner }}
+        run: |
+          set -euo pipefail
+          has_solution_mod=$(node -e '
+            const tasks = JSON.parse(process.env.PACK_TASKS_JSON)
+              .filter(item => item.runner === process.env.CURRENT_RUNNER);
+            console.log(tasks.some(item => item.project.replace(/\\/g, "/").startsWith("mods/")) ? "true" : "false");
+          ')
+          if [[ "$has_solution_mod" == "true" ]]; then
+            dotnet restore Everywhere.Mods.slnx
+          else
+            echo "Skipping Everywhere.Mods.slnx restore; all changed mods on this runner are standalone."
+          fi
+
+      - name: Pack changed mods
+        shell: bash
+        env:
+          PACK_TASKS_JSON: ${{ needs.validate.outputs.pack_tasks }}
+          CURRENT_RUNNER: ${{ matrix.runner }}
+        run: |
+          set -euo pipefail
+          node -e '
+            const { execFileSync } = require("node:child_process");
+            const tasks = JSON.parse(process.env.PACK_TASKS_JSON)
+              .filter(item => item.runner === process.env.CURRENT_RUNNER);
+            for (const task of tasks) {
+              const label = task.platform ? `${task.id} (${task.platform})` : task.id;
+              console.log(`==> Packing changed mod: ${label}`);
+              const args = [
+                "scripts/pack-and-verify.mjs",
+                "--project", task.project,
+                "--output", "dist",
+                "--category", task.category || "",
+                "--labels", (task.labels || []).join(","),
+                "--keywords", (task.keywords || []).join(","),
+              ];
+              if (task.platform) {
+                args.push("--platform", task.platform);
+              }
+              if (task.runtimeIdentifier) {
+                args.push("--runtime-identifier", task.runtimeIdentifier);
+              }
+              if (task.isVariant) {
+                args.push("--variant");
+              }
+              execFileSync("node", args, { stdio: "inherit" });
+            }
+          '

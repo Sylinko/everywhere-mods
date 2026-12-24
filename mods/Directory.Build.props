@@ -2,6 +2,9 @@
   <Import Project="$([MSBuild]::GetPathOfFileAbove('Directory.Build.props', '$(MSBuildThisFileDirectory)../'))" />
 
   <PropertyGroup>
+    <!-- Official mods build against the submodule's mod SDK tool output. -->
+    <EverywhereModToolsDirectory Condition="'$(EverywhereModToolsDirectory)' == ''">$(EverywhereRepoRoot)src/Everywhere.Modding.Sdk/bin/$(Configuration)/net11.0</EverywhereModToolsDirectory>
+
     <!-- Shared official mod metadata defaults -->
     <EverywhereModAuthor Condition="'$(EverywhereModAuthor)' == ''">Sylinko Inc.</EverywhereModAuthor>
     <EverywhereModHomepage Condition="'$(EverywhereModHomepage)' == ''">https://everywhere.sylinko.com</EverywhereModHomepage>

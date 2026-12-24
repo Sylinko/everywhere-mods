@@ -116,7 +116,8 @@
       "group": "community",
       "project": "community-mods/xionglongztz.file-context-menu/xionglongztz.FileContextMenu.csproj",
       "runner": "windows-latest",
-      "category": "productivity",
+      "platform": "win",
+      "category": "utilities",
       "labels": ["community"],
       "keywords": ["context-menu", "registry", "file", "chat", "attachment", "url-protocol"],
       "maintainers": ["xionglongztz"]

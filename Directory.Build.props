@@ -4,7 +4,6 @@
     <WarningsAsErrors>nullable</WarningsAsErrors>
     <NoWarn>$(NoWarn),CS1591</NoWarn>
     <EverywhereRepoRoot>$(MSBuildThisFileDirectory)Everywhere/</EverywhereRepoRoot>
-    <EverywhereModToolsDirectory Condition="'$(EverywhereModToolsDirectory)' == ''">$(EverywhereRepoRoot)src/Everywhere.Modding.Sdk/bin/$(Configuration)/net11.0</EverywhereModToolsDirectory>
     <EverywhereHost Condition="'$(EverywhereHost)' == ''">$(EverywhereRepoRoot)src/Everywhere.Core/Everywhere.Core.csproj</EverywhereHost>
 
     <!-- Shared repository-wide mod defaults -->
