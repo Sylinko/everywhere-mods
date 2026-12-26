@@ -62,6 +62,7 @@ flowchart LR
 | Mod | 简介 | 分类 | 维护者 |
 | :--- | :--- | :--- | :--- |
 | <img src="mods/ai-providers/Everywhere.Mods.OpenAIOAuth/Assets/OpenAI.svg" width="18" height="18" alt="" /> [**OpenAI OAuth**](mods/ai-providers/Everywhere.Mods.OpenAIOAuth)<br/>`everywhere.openai-oauth` | 通过 OpenAI OAuth 使用 ChatGPT 账号登录，在 Everywhere 中直接调用 GPT 与 Codex 模型。 | `ai-providers` | Sylinko（官方） |
+| <img src="mods/chat/Everywhere.Mods.InputPrediction/Assets/InputPrediction.svg" width="18" height="18" alt="" /> [**输入预测**](mods/chat/Everywhere.Mods.InputPrediction)<br/>`everywhere.input-prediction` | 根据对话和你的语气预测下一句，按 Tab 填入草稿。 | `productivity` | Sylinko（官方） |
 | <img src="mods/speech/Everywhere.Mods.Speech/Assets/Speech.svg" width="18" height="18" alt="" /> [**语音识别**](mods/speech/Everywhere.Mods.Speech)<br/>`everywhere.speech` | 为聊天输入框和划词工具栏提供可扩展的语音输入能力、统一麦克风采集与系统原生语音识别引擎。 | `general` | Sylinko（官方） |
 | <img src="mods/speech/Everywhere.Mods.Speech.SherpaOnnx/Assets/SherpaOnnx.svg" width="18" height="18" alt="" /> [**Sherpa-ONNX 离线语音识别**](mods/speech/Everywhere.Mods.Speech.SherpaOnnx)<br/>`everywhere.speech.sherpa-onnx` | 基于 sherpa-onnx 的离线流式 Zipformer 语音识别引擎扩展，作为基础“语音识别”模组的引擎插件。 | `general` | Sylinko（官方） |
 | <img src="mods/web-search/Everywhere.Mods.WebSearch.Jina/Assets/Jina.svg" width="18" height="18" alt="" /> [**Jina 网络搜索**](mods/web-search/Everywhere.Mods.WebSearch.Jina)<br/>`everywhere.websearch.jina` | 将 Jina Search 添加为可选的网络搜索引擎提供商。 | `search` | Sylinko（官方） |

@@ -12,6 +12,16 @@
       "keywords": ["openai", "chatgpt", "oauth", "codex", "ai-provider"]
     },
     {
+      "id": "everywhere.input-prediction",
+      "group": "chat",
+      "project": "mods/chat/Everywhere.Mods.InputPrediction/Everywhere.Mods.InputPrediction.csproj",
+      "testProject": "mods/chat/Everywhere.Mods.InputPrediction.Tests/Everywhere.Mods.InputPrediction.Tests.csproj",
+      "runner": "ubuntu-24.04",
+      "category": "productivity",
+      "labels": ["official"],
+      "keywords": ["chat", "input-prediction", "prediction", "suggestion", "autocomplete"]
+    },
+    {
       "id": "everywhere.speech",
       "group": "speech",
       "project": "mods/speech/Everywhere.Mods.Speech/Everywhere.Mods.Speech.csproj",

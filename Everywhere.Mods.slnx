@@ -4,6 +4,10 @@
     <Project Path="mods/ai-providers/Everywhere.Mods.OpenAIOAuth/Everywhere.Mods.OpenAIOAuth.csproj" />
     <Project Path="mods/ai-providers/Everywhere.Mods.OpenAIOAuth.Tests/Everywhere.Mods.OpenAIOAuth.Tests.csproj" />
   </Folder>
+  <Folder Name="/mods/chat/">
+    <Project Path="mods/chat/Everywhere.Mods.InputPrediction/Everywhere.Mods.InputPrediction.csproj" />
+    <Project Path="mods/chat/Everywhere.Mods.InputPrediction.Tests/Everywhere.Mods.InputPrediction.Tests.csproj" />
+  </Folder>
   <Folder Name="/mods/speech/">
     <Project Path="mods/speech/Everywhere.Mods.Speech/Everywhere.Mods.Speech.csproj" />
     <Project Path="mods/speech/Everywhere.Mods.Speech.MacOS/Everywhere.Mods.Speech.MacOS.csproj" />
