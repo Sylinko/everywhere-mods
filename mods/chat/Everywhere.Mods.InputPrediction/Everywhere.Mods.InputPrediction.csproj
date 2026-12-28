@@ -4,7 +4,7 @@
 
   <PropertyGroup>
     <Version>1.0.0</Version>
-    <EverywhereHostVersion>[1.0.0,)</EverywhereHostVersion>
+    <EverywhereHostVersion>[1.0.0-canary.20261228.45,)</EverywhereHostVersion>
     <EverywhereModId>everywhere.input-prediction</EverywhereModId>
     <EverywhereModCategory>productivity</EverywhereModCategory>
     <EverywhereModDefaultEnabled>false</EverywhereModDefaultEnabled>
