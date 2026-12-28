@@ -6,7 +6,7 @@
     <Version>1.0.0</Version>
     <EverywhereHostVersion>[1.0.0-canary.20261228.45,)</EverywhereHostVersion>
     <EverywhereModId>everywhere.input-prediction</EverywhereModId>
-    <EverywhereModCategory>productivity</EverywhereModCategory>
+    <EverywhereModCategory>utilities</EverywhereModCategory>
     <EverywhereModDefaultEnabled>false</EverywhereModDefaultEnabled>
     <EverywhereModEntryType>Everywhere.Mods.InputPrediction.InputPredictionMod</EverywhereModEntryType>
     <EverywhereModIcon>Assets/InputPrediction.svg</EverywhereModIcon>

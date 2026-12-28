@@ -17,7 +17,7 @@
       "project": "mods/chat/Everywhere.Mods.InputPrediction/Everywhere.Mods.InputPrediction.csproj",
       "testProject": "mods/chat/Everywhere.Mods.InputPrediction.Tests/Everywhere.Mods.InputPrediction.Tests.csproj",
       "runner": "ubuntu-24.04",
-      "category": "productivity",
+      "category": "utilities",
       "labels": ["official"],
       "keywords": ["chat", "input-prediction", "prediction", "suggestion", "autocomplete"]
     },
